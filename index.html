@@ -56,6 +56,13 @@
     background:var(--card);border:1.5px solid var(--line);border-radius:8px;overflow-wrap:anywhere}
     .opt .k{flex:0 0 auto;font-weight:700;color:var(--muted);min-width:1.2em}
     .opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+    .opt.is-correct{border:2px solid var(--ok);background:var(--ok-soft)}
+    .opt.is-wrong{border:2px solid var(--bad);background:var(--bad-soft)}
+    .opt:disabled{cursor:default;opacity:1;color:inherit}
+    .answer-feedback{margin:10px 0 0;padding:9px 10px;border-radius:8px;font-weight:600}
+    .answer-feedback.correct{background:var(--ok-soft);color:var(--ok)}
+    .answer-feedback.wrong{background:var(--bad-soft);color:var(--bad)}
+    .answer-feedback small{display:block;margin-top:3px;font-weight:400;color:var(--ink)}
     .nav{display:flex;gap:8px;margin-top:6px}
     .nav .btn{flex:1}
     .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;margin-top:6px}
@@ -325,11 +332,26 @@
     const total = S.ids.length, id = S.ids[S.cur], q = byId[id];
     const answered = Object.keys(S.ans).length;
     const perm = S.opts[id];
+    const picked = S.ans[id];
+    const locked = picked !== undefined;
 
-    const opts = perm.map((oi, pos) =>
-        el('button',{class:'opt','aria-pressed':String(S.ans[id] === oi),onclick:()=>{ S.ans[id]=oi; save(); renderQuiz(); }},
-        el('span',{class:'k',text:LET[pos]+'.'}), el('span',{text:q.o[oi]}))
-    );
+    const opts = perm.map((oi, pos) => {
+        const classes = ['opt'];
+        if (locked && oi === q.a) classes.push('is-correct');
+        if (locked && oi === picked && oi !== q.a) classes.push('is-wrong');
+        return el('button',{
+            class:classes.join(' '),
+            'aria-pressed':String(picked === oi),
+            disabled:locked,
+            onclick:()=>{ if (S.ans[id] === undefined){ S.ans[id]=oi; save(); renderQuiz(); } }
+        }, el('span',{class:'k',text:LET[pos]+'.'}), el('span',{text:q.o[oi]}));
+    });
+
+    const feedback = locked
+        ? el('div',{class:'answer-feedback '+(picked === q.a ? 'correct' : 'wrong'),
+            text:picked === q.a ? 'Correct!' : 'Wrong answer'},
+            el('small',{text:q.e}))
+        : null;
 
     const grid = el('div',{class:'grid'}, S.ids.map((qid,i)=>
         el('button',{class:(S.ans[qid]!==undefined?'done ':'')+(i===S.cur?'cur':''),'aria-label':'Go to question '+(i+1),
@@ -346,7 +368,8 @@
         el('div',{class:'card'},
         el('div',{class:'src',text:S.label + ' · ' + q.src}),
         el('p',{class:'qtext',text:q.q}),
-        opts),
+        opts,
+        feedback),
         el('div',{class:'nav'},
         el('button',{class:'btn alt',disabled:S.cur===0,onclick:()=>{S.cur--;save();renderQuiz();window.scrollTo(0,0);},text:'Previous'}),
         last
