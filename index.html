@@ -1,442 +1,441 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IT2511 Exam Practice Quiz</title>
-<style>
-:root{
-  --bg:#f4f6f8; --card:#ffffff; --ink:#1b2530; --muted:#5b6876; --line:#d6dde4;
-  --accent:#0f6e66; --accent-ink:#ffffff; --accent-soft:#dff1ee;
-  --ok:#17803d; --ok-soft:#dcf3e3; --bad:#b42318; --bad-soft:#fde4e1;
-  --warn:#9a5b00; --warn-soft:#fdeccd;
-}
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#10161c; --card:#19212a; --ink:#e7edf2; --muted:#9aa8b5; --line:#2c3844;
-    --accent:#3fb8ac; --accent-ink:#06201d; --accent-soft:#17332f;
-    --ok:#52c27a; --ok-soft:#173824; --bad:#ff8a7d; --bad-soft:#40201c;
-    --warn:#f2b14d; --warn-soft:#3b2d12;
-  }
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);
-  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  font-size:16px;line-height:1.5}
-.wrap{max-width:760px;margin:0 auto;padding:12px}
-h1{font-size:1.45rem;line-height:1.2;margin:.2rem 0 .4rem}
-h2{font-size:1.15rem;margin:0 0 .5rem}
-p{margin:.3rem 0}
-.muted{color:var(--muted)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
-button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.btn{display:block;width:100%;min-height:46px;padding:10px 14px;border-radius:8px;border:1px solid var(--accent);
-  background:var(--accent);color:var(--accent-ink);font-weight:600;text-align:center}
-.btn.alt{background:transparent;color:var(--accent)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.row{display:flex;flex-wrap:wrap;gap:8px}
-.row>*{flex:1 1 130px}
-.stack>*+*{margin-top:8px}
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>IT2511 Exam Practice Quiz</title>
+    <style>
+    :root{
+    --bg:#f4f6f8; --card:#ffffff; --ink:#1b2530; --muted:#5b6876; --line:#d6dde4;
+    --accent:#0f6e66; --accent-ink:#ffffff; --accent-soft:#dff1ee;
+    --ok:#17803d; --ok-soft:#dcf3e3; --bad:#b42318; --bad-soft:#fde4e1;
+    --warn:#9a5b00; --warn-soft:#fdeccd;
+    }
+    @media (prefers-color-scheme: dark){
+    :root{
+        --bg:#10161c; --card:#19212a; --ink:#e7edf2; --muted:#9aa8b5; --line:#2c3844;
+        --accent:#3fb8ac; --accent-ink:#06201d; --accent-soft:#17332f;
+        --ok:#52c27a; --ok-soft:#173824; --bad:#ff8a7d; --bad-soft:#40201c;
+        --warn:#f2b14d; --warn-soft:#3b2d12;
+    }
+    }
+    *{box-sizing:border-box}
+    html{-webkit-text-size-adjust:100%}
+    body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:16px;line-height:1.5}
+    .wrap{max-width:760px;margin:0 auto;padding:12px}
+    h1{font-size:1.45rem;line-height:1.2;margin:.2rem 0 .4rem}
+    h2{font-size:1.15rem;margin:0 0 .5rem}
+    p{margin:.3rem 0}
+    .muted{color:var(--muted)}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+    button{font:inherit;color:inherit;cursor:pointer}
+    button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+    .btn{display:block;width:100%;min-height:46px;padding:10px 14px;border-radius:8px;border:1px solid var(--accent);
+    background:var(--accent);color:var(--accent-ink);font-weight:600;text-align:center}
+    .btn.alt{background:transparent;color:var(--accent)}
+    .btn:disabled{opacity:.45;cursor:not-allowed}
+    .row{display:flex;flex-wrap:wrap;gap:8px}
+    .row>*{flex:1 1 130px}
+    .stack>*+*{margin-top:8px}
 
-/* start screen */
-.toggle{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:10px 0}
-.toggle button{flex:1;border:0;background:transparent;padding:10px 6px;min-height:46px;font-weight:600;color:var(--muted)}
-.toggle button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
-.hint{font-size:.88rem;color:var(--muted)}
+    /* start screen */
+    .toggle{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:10px 0}
+    .toggle button{flex:1;border:0;background:transparent;padding:10px 6px;min-height:46px;font-weight:600;color:var(--muted)}
+    .toggle button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+    .hint{font-size:.88rem;color:var(--muted)}
 
-/* quiz */
-.top{display:flex;justify-content:space-between;gap:8px;font-size:.92rem;color:var(--muted);flex-wrap:wrap}
-.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 12px}
-.bar>div{height:100%;background:var(--accent);width:0;transition:width .2s}
-.src{font-size:.82rem;color:var(--muted);margin-bottom:4px}
-.qtext{font-size:1.05rem;font-weight:600;margin:0 0 12px;overflow-wrap:anywhere}
-.opt{display:flex;gap:10px;width:100%;text-align:left;margin-bottom:8px;padding:11px 12px;min-height:46px;
-  background:var(--card);border:1.5px solid var(--line);border-radius:8px;overflow-wrap:anywhere}
-.opt .k{flex:0 0 auto;font-weight:700;color:var(--muted);min-width:1.2em}
-.opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
-.nav{display:flex;gap:8px;margin-top:6px}
-.nav .btn{flex:1}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;margin-top:6px}
-.grid button{min-height:38px;padding:0;border-radius:6px;border:1px solid var(--line);background:var(--card);font-size:.85rem}
-.grid button.done{background:var(--accent-soft);border-color:var(--accent)}
-.grid button.cur{outline:3px solid var(--ink);outline-offset:1px;font-weight:700}
-details summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:center}
+    /* quiz */
+    .top{display:flex;justify-content:space-between;gap:8px;font-size:.92rem;color:var(--muted);flex-wrap:wrap}
+    .bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 12px}
+    .bar>div{height:100%;background:var(--accent);width:0;transition:width .2s}
+    .src{font-size:.82rem;color:var(--muted);margin-bottom:4px}
+    .qtext{font-size:1.05rem;font-weight:600;margin:0 0 12px;overflow-wrap:anywhere}
+    .opt{display:flex;gap:10px;width:100%;text-align:left;margin-bottom:8px;padding:11px 12px;min-height:46px;
+    background:var(--card);border:1.5px solid var(--line);border-radius:8px;overflow-wrap:anywhere}
+    .opt .k{flex:0 0 auto;font-weight:700;color:var(--muted);min-width:1.2em}
+    .opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+    .nav{display:flex;gap:8px;margin-top:6px}
+    .nav .btn{flex:1}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;margin-top:6px}
+    .grid button{min-height:38px;padding:0;border-radius:6px;border:1px solid var(--line);background:var(--card);font-size:.85rem}
+    .grid button.done{background:var(--accent-soft);border-color:var(--accent)}
+    .grid button.cur{outline:3px solid var(--ink);outline-offset:1px;font-weight:700}
+    details summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:center}
 
-/* summary */
-.score{font-size:2.6rem;font-weight:800;line-height:1.1}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:10px 0}
-.stat{border:1px solid var(--line);border-radius:8px;padding:8px 10px}
-.stat b{display:block;font-size:1.2rem}
-.badge{display:inline-block;padding:6px 12px;border-radius:99px;font-weight:700;margin-top:4px}
-.badge.ready{background:var(--ok-soft);color:var(--ok)}
-.badge.almost{background:var(--warn-soft);color:var(--warn)}
-.badge.review{background:var(--bad-soft);color:var(--bad)}
+    /* summary */
+    .score{font-size:2.6rem;font-weight:800;line-height:1.1}
+    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:10px 0}
+    .stat{border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+    .stat b{display:block;font-size:1.2rem}
+    .badge{display:inline-block;padding:6px 12px;border-radius:99px;font-weight:700;margin-top:4px}
+    .badge.ready{background:var(--ok-soft);color:var(--ok)}
+    .badge.almost{background:var(--warn-soft);color:var(--warn)}
+    .badge.review{background:var(--bad-soft);color:var(--bad)}
 
-/* review */
-.filters{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
-.filters button{flex:1 1 90px;min-height:42px;border:1px solid var(--line);background:var(--card);border-radius:8px;font-weight:600}
-.filters button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.ritem{border-left:5px solid var(--line)}
-.ritem.right{border-left-color:var(--ok)}
-.ritem.wrong{border-left-color:var(--bad)}
-.ro{padding:9px 10px;border:1.5px solid var(--line);border-radius:8px;margin-bottom:6px;overflow-wrap:anywhere}
-.ro.pick-ok{background:var(--ok-soft);border-color:var(--ok)}
-.ro.pick-bad{background:var(--bad-soft);border-color:var(--bad)}
-.ro.is-ans{border-color:var(--ok);border-width:2px}
-.tag{display:inline-block;font-size:.75rem;font-weight:700;margin-left:6px;padding:1px 7px;border-radius:99px;border:1px solid currentColor}
-.why{margin-top:8px;padding:9px 10px;background:var(--accent-soft);border-radius:8px;font-size:.93rem}
-.hide{display:none!important}
-@media (max-width:340px){
-  .wrap{padding:8px} .card{padding:10px} h1{font-size:1.25rem} .score{font-size:2.1rem}
-  .qtext{font-size:1rem}
-}
-@media (prefers-reduced-motion:reduce){.bar>div{transition:none}}
-</style>
-</head>
-<body>
-<div class="wrap" id="app"></div>
+    /* review */
+    .filters{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+    .filters button{flex:1 1 90px;min-height:42px;border:1px solid var(--line);background:var(--card);border-radius:8px;font-weight:600}
+    .filters button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+    .ritem{border-left:5px solid var(--line)}
+    .ritem.right{border-left-color:var(--ok)}
+    .ritem.wrong{border-left-color:var(--bad)}
+    .ro{padding:9px 10px;border:1.5px solid var(--line);border-radius:8px;margin-bottom:6px;overflow-wrap:anywhere}
+    .ro.pick-ok{background:var(--ok-soft);border-color:var(--ok)}
+    .ro.pick-bad{background:var(--bad-soft);border-color:var(--bad)}
+    .ro.is-ans{border-color:var(--ok);border-width:2px}
+    .tag{display:inline-block;font-size:.75rem;font-weight:700;margin-left:6px;padding:1px 7px;border-radius:99px;border:1px solid currentColor}
+    .why{margin-top:8px;padding:9px 10px;background:var(--accent-soft);border-radius:8px;font-size:.93rem}
+    .hide{display:none!important}
+    @media (max-width:340px){
+    .wrap{padding:8px} .card{padding:10px} h1{font-size:1.25rem} .score{font-size:2.1rem}
+    .qtext{font-size:1rem}
+    }
+    @media (prefers-reduced-motion:reduce){.bar>div{transition:none}}
+    </style>
+    </head>
+    <body>
+    <div class="wrap" id="app"></div>
 
-<script>
-/* Format: { id, src, q, o:[A,B,C,D], a:index of correct option (0=A,1=B,2=C,3=D), e:short rationale } */
-const quizData = [
-/* ===== PRELIMINARY EXAMINATION (ids 1-35) ===== */
-{id:1,src:`Prelim #1`,q:`This is a Bluetooth attack where oversized ping packets crash the target system.`,o:[`BluePrinting`,`Bluesnarfing`,`Bluesmacking`,`Bluedebugging`],a:2,e:`Bluesmacking is a Bluetooth denial-of-service attack that floods a device with oversized ping packets until it crashes.`},
-{id:2,src:`Prelim #2`,q:`This is the amount of information broadcast over a connection and is measured in terms of "number of bits per second (bps)".`,o:[`Bandwidth`,`Association`,`Access Point`,`Basic Service Set Identifier`],a:0,e:`Bandwidth is the amount of data a connection can carry, measured in bits per second.`},
-{id:3,src:`Prelim #3`,q:`It is a phishing fraud in which an attacker uses SMS to send text messages containing deceptive links to malicious websites or telephone numbers to a victim.`,o:[`Rooting`,`SMiShing`,`Clickjacking`,`OS Data Caching`],a:1,e:`SMiShing is phishing carried out through SMS text messages.`},
-{id:4,src:`Prelim #4`,q:`This type of mobile attack exploits vulnerabilities in dynamic web pages and injects malicious content that other users can view.`,o:[`Man-in-the-middle`,`Brute-force Attack`,`Cross-Site Scripting (XSS)`,`Server Misconfiguration`],a:2,e:`XSS injects malicious scripts into dynamic web pages that are then served to other users.`},
-{id:5,src:`Prelim #5`,q:`This mobile risk category captures notions of authenticating the end user or bad session management.`,o:[`Insecure Authentication`,`Extraneous Functionality`,`Insufficient Cryptography`,`Insecure Communication`],a:0,e:`Insecure Authentication covers failures in identifying the user and in managing sessions.`},
-{id:6,src:`Prelim #6`,q:`This mobile risk category covers the analysis of the final core binary to determine its source code, libraries, algorithms, and other assets.`,o:[`Client Code Quality`,`Reverse Engineering`,`Extraneous Functionality`,`Insecure Communication`],a:1,e:`Reverse Engineering analyzes the final compiled binary to recover its code, libraries, and algorithms.`},
-{id:7,src:`Prelim #7`,q:`It is a component of a wireless network used to connect wireless devices to a wireless/wired network and serves as a switch between a wired LAN and a wireless network.`,o:[`Bandwidth`,`Association`,`Access Point`,`Basic Service Set Identifier`],a:2,e:`An Access Point bridges wireless clients to the wired LAN, acting like a switch between the two.`},
-{id:8,src:`Prelim #8`,q:`This Bluetooth mode rejects connection requests sent by any device in the vicinity.`,o:[`Discoverable`,`Non-pairable Mode`,`Non-discoverable Mode`,`Limited Discoverable Mode`],a:1,e:`In non-pairable mode the device refuses every pairing or connection request from nearby devices.`},
-{id:9,src:`Prelim #9`,q:`This wireless standards guides prioritizing data, voice, and video transmissions, enabling QoS.`,o:[`802.11e`,`802.11g`,`802.11n`,`802.11d`],a:0,e:`IEEE 802.11e adds Quality of Service so data, voice, and video traffic can be prioritized.`},
-{id:10,src:`Prelim #10`,q:`This network-based attack eavesdrops on existing network connections to intrude, read, and modify the data or insert fraudulent data into the intercepted communication.`,o:[`SSLStrip`,`OS Data Caching`,`Man-in-the-Middle`,`Weak Input Validation`],a:2,e:`A Man-in-the-Middle attacker sits between two parties to read, alter, or inject data.`},
-{id:11,src:`Prelim #11`,q:`This method allows users to attain privileged control within Android's subsystem, resulting in sensitive data exposure.`,o:[`SMiShing`,`Buffer Overflow`,`Android Rooting`,`OS Data Caching`],a:2,e:`Rooting gives privileged (root) control of Android's subsystem and can expose sensitive data.`},
-{id:12,src:`Prelim #12`,q:`This mobile risk category covers binary patching, local resource modification, method hooking, method swizzling, and dynamic memory modification.`,o:[`Code Tampering`,`Reverse Engineering`,`Insecure Authentication`,`Insecure Communication`],a:0,e:`Code Tampering involves modifying the app's binary, resources, methods, or memory.`},
-{id:13,src:`Prelim #13`,q:`This tool from Aircrack-ng Suite decrypts WEP/WPA/WPA2 and can be used to strip wireless headers from Wi-Fi packets.`,o:[`Airmon-ng`,`Easside-ng`,`Airgraph-ng`,`Airdecap-ng`],a:3,e:`Airdecap-ng decrypts WEP/WPA/WPA2 capture files and strips the wireless headers.`},
-{id:14,src:`Prelim #14`,q:`This tool creates a virtual tunnel interface to monitor encrypted traffic and inject arbitrary traffic into a network.`,o:[`Airtun-ng`,`Aircrack-ng`,`Easside-ng`,`Packetforge-ng`],a:0,e:`Airtun-ng creates a virtual tunnel interface for monitoring encrypted traffic and injecting traffic.`},
-{id:15,src:`Prelim #15`,q:`It defines standards for a wireless personal area network (WPAN) and describes the specifications for wireless connectivity with fixed or portable devices.`,o:[`802.12`,`802.15`,`802.11i`,`802.15.4`],a:1,e:`IEEE 802.15 is the family of standards for wireless personal area networks (WPANs).`},
-{id:16,src:`Prelim #16`,q:`Which of the following practices can make mobile devices vulnerable to online attacks?`,o:[`Maintain configuration control and management`,`Always share the information within GPS-enabled apps`,`Disable wireless access, such as Wi-Fi and Bluetooth, if not in use`,`Never connect two separate networks, such as Wi-Fi and Bluetooth, simultaneously`],a:1,e:`Oversharing location data through GPS-enabled apps exposes the user; the other options are protective practices.`},
-{id:17,src:`Prelim #17`,q:`A malicious page is embedded inside a legitimate web page using an iFrame, and users are tricked into clicking controls that steal their credentials. Which of the following attacks BEST matches the scenario?`,o:[`Framing`,`SMiShing`,`Data Cashing`,`Session Hijacking`],a:0,e:`Framing embeds a malicious page inside a legitimate one via an iFrame to trick users.`},
-{id:18,src:`Prelim #18`,q:`Which of the following guidelines helps users identify and protect sensitive data on their mobile devices?`,o:[`Maintain configuration control and management`,`Do not install applications from trusted application stores`,`Safely keep the data when disposing of the device`,`Load too many applications, and avoid auto-upload of photos to social networks`],a:2,e:`Handling data safely when disposing of a device protects sensitive information; the other options are either unsafe or unrelated.`},
-{id:19,src:`Prelim #19`,q:`Which of the following practices should be followed while configuring a wireless network to defend against potential wireless attacks?`,o:[`Enable SSID broadcasts`,`Enable MAC address filtering on APs or routers`,`Keep the default ID as it is after WLAN configuration`,`Enable remote router login and wireless administration`],a:1,e:`MAC address filtering limits which devices can join the network; the other options weaken security.`},
-{id:20,src:`Prelim #20`,q:`Jack, a professional hacker, has performed an attack on Bluetooth paired devices. He leveraged a vulnerability in Bluetooth and breached the security mechanisms to eavesdrop on all the data being shared. Jack managed to intercept the data transfer between devices and gained access to chats and documents being shared. Which of the following attacks did Jack perform?`,o:[`BlueSniff`,`BluePrinting`,`KNOB Attack`,`MAC Spoofing Attack`],a:2,e:`The KNOB attack weakens Bluetooth encryption key negotiation so the attacker can eavesdrop on paired devices.`},
-{id:21,src:`Prelim #21`,q:`A user believes they are clicking a harmless button on a mobile webpage, but the click performs a different action than expected. Which of the following attacks is demonstrated?`,o:[`Clickjacking`,`SQL Injection`,`DNS Poisoning`,`Baseband Attack`],a:0,e:`Clickjacking hides a malicious action under a seemingly harmless element the user clicks.`},
-{id:22,src:`Prelim #22`,q:`Walter, a professional hacker, was trying to exploit nascent vulnerabilities in a target mobile application. He utilized a technique to analyze the final core binary to determine its source code and libraries. Further, this analysis gave him insights into the inner workings of the application. Which of the following mobile risks is exploited?`,o:[`Code Tampering`,`Reverse Engineering`,`Insecure Authentication`,`Insufficient Cryptography`],a:1,e:`Analyzing the final binary to learn its source code and libraries is Reverse Engineering.`},
-{id:23,src:`Prelim #23`,q:`Ashley, a security professional, analyzed the authentication and wireless encryption techniques implemented in her organization to support its BYOD policy. While doing so, she noticed that certain techniques were outdated. In this regard, she implemented a Wi-Fi security protocol using GCMP-256 for encryption and HMAC-SHA-384 for authentication. Which of the following protocols is employed?`,o:[`WEP`,`LEAP`,`WPA3`,`CCMP`],a:2,e:`WPA3 (Enterprise/192-bit) uses GCMP-256 for encryption and HMAC-SHA-384 for authentication.`},
-{id:24,src:`Prelim #24`,q:`Which of the following mobile risks can be raised from failure to identify the user, failure to maintain the user's identity, or weaknesses in session management?`,o:[`Insecure Data Storage`,`Insecure Authentication`,`Improper Platform Usage`,`Insufficient Cryptography`],a:1,e:`Failing to identify users or maintain their identity and sessions is Insecure Authentication.`},
-{id:25,src:`Prelim #25`,q:`James, a software developer at an organization, handed over a fully developed mobile application to the testing team for validation. During validation, the testing team disabled the two-factor authentication implemented on it and forgot to enable it before deployment. This oversight allowed attackers to penetrate the server just by cracking users' credentials, as the two-factor authentication was turned off on the application. Which of the following mobile security risks is demonstrated?`,o:[`M9 – Reverse Engineering`,`M2 – Insecure Data Storage`,`M5 – Insufficient Cryptography`,`M10 – Extraneous Functionality`],a:3,e:`Test or hidden functionality (such as disabled 2FA) left in the released app is Extraneous Functionality.`},
-{id:26,src:`Prelim #26`,q:`Which of the following practices should be followed while configuring a wireless network to defend against potential wireless attacks?`,o:[`Disable SSID broadcasts`,`Enable unused ports to prevent attacks on APs`,`Disable MAC address filtering on APs or routers`,`Enable remote router login and wireless administration`],a:0,e:`Disabling SSID broadcast hides the network name from casual scanning; the other options weaken security.`},
-{id:27,src:`Prelim #27`,q:`An attacker exploits vulnerabilities in a phone's GSM/3GPP baseband processor to compromise the device through radio communication. Which of the following types of attack is this?`,o:[`Baseband Attack`,`Man-In-The-Mobile`,`Cross-Site Scripting`,`Platform Vulnerability`],a:0,e:`Attacking the GSM/3GPP baseband processor over radio is a Baseband Attack.`},
-{id:28,src:`Prelim #28`,q:`In which of the following attacks do attackers exploit web page vulnerabilities to force an unsuspecting user's browser to send unintended malicious requests?`,o:[`SQL Injection`,`Brute-force Attack`,`Privilege Escalation`,`Cross-Site Request Forgery`],a:3,e:`CSRF forces a victim's browser to send unintended requests to a site where they are authenticated.`},
-{id:29,src:`Prelim #29`,q:`In which of the following attacks does an attacker create a soft AP, typically on a laptop, by running a tool that makes the laptop's NIC appear as a legitimate AP?`,o:[`Rogue AP Attack`,`AP MAC Spoofing`,`Unauthorized Association`,`Ad-hoc Connection Attack`],a:0,e:`A soft AP made to look like a legitimate access point is a Rogue AP attack.`},
-{id:30,src:`Prelim #30`,q:`Which of the following practices helps security professionals secure the network from wireless threats?`,o:[`Avoid using SSID cloaking`,`Always use the network name in passphrases`,`Limit the strength of the wireless network`,`Enable remote router login and wireless administration`],a:2,e:`Limiting signal strength keeps the network from reaching outside the intended area; the others weaken security.`},
-{id:31,src:`Prelim #31`,q:`A company handling classified data wants to prevent brute-force attacks against its Wi-Fi network and ensure stronger encryption. Which protocol should be implemented?`,o:[`WPA with TKIP`,`WPA2 using AES`,`WEP with 128-bit keys`,`WPA3 using GCMP-256 and HMAC-SHA-384`],a:3,e:`WPA3 with GCMP-256 and HMAC-SHA-384 is the strongest option and resists offline brute-force attacks.`},
-{id:32,src:`Prelim #32`,q:`A user receives a text message claiming to be from their bank, containing a link that steals login credentials when clicked. Which of the following actions BEST prevents this?`,o:[`Block all incoming network traffic`,`Ignore links from unknown senders`,`Update the browser cache manually`,`Change the phone's wallpaper to reset the link`],a:1,e:`Ignoring links from unknown senders avoids SMiShing; the other options do not address the threat.`},
-{id:33,src:`Prelim #33`,q:`A user wants the device hidden from discovery scans but still connectable by paired devices. What should the user do next with the Bluetooth device?`,o:[`Enable non-discoverable mode`,`Block all requests for pairing`,`Set the device to limited discoverable`,`Disable all the connected Bluetooth devices`],a:0,e:`Non-discoverable mode hides the device from scans while already paired devices can still connect.`},
-{id:34,src:`Prelim #34`,q:`A wireless office environment frequently experiences signal disruption and denial of connectivity due to intentional radio interference. Which defensive measure minimizes the impact of such attacks?`,o:[`Increase antenna gain for higher power`,`Use multiple routers with the same channel`,`Disable encryption to reduce processing time`,`Implement frequency-hopping and channel diversity to avoid jammed frequencies`],a:3,e:`Frequency hopping and channel diversity let the network move away from jammed frequencies.`},
-{id:35,src:`Prelim #35`,q:`Employees store company passwords in plain-text notes on their smartphones. Which guideline should the organization enforce?`,o:[`Set custom wallpapers for official devices`,`Use SMS instead of encrypted messaging`,`Keep sensitive data off shared or personal mobile devices`,`Store credentials in browser history for quick access and deletion`],a:2,e:`Keeping sensitive data off shared or personal devices prevents plain-text credential exposure.`},
+    <script>
+    /* Format: { id, src, q, o:[A,B,C,D], a:index of correct option (0=A,1=B,2=C,3=D), e:short rationale } */
+    const quizData = [
+    /* ===== PRELIMINARY EXAMINATION (ids 1-35) ===== */
+    {id:1,src:`Prelim #1`,q:`This is a Bluetooth attack where oversized ping packets crash the target system.`,o:[`BluePrinting`,`Bluesnarfing`,`Bluesmacking`,`Bluedebugging`],a:2,e:`Bluesmacking is a Bluetooth denial-of-service attack that floods a device with oversized ping packets until it crashes.`},
+    {id:2,src:`Prelim #2`,q:`This is the amount of information broadcast over a connection and is measured in terms of "number of bits per second (bps)".`,o:[`Bandwidth`,`Association`,`Access Point`,`Basic Service Set Identifier`],a:0,e:`Bandwidth is the amount of data a connection can carry, measured in bits per second.`},
+    {id:3,src:`Prelim #3`,q:`It is a phishing fraud in which an attacker uses SMS to send text messages containing deceptive links to malicious websites or telephone numbers to a victim.`,o:[`Rooting`,`SMiShing`,`Clickjacking`,`OS Data Caching`],a:1,e:`SMiShing is phishing carried out through SMS text messages.`},
+    {id:4,src:`Prelim #4`,q:`This type of mobile attack exploits vulnerabilities in dynamic web pages and injects malicious content that other users can view.`,o:[`Man-in-the-middle`,`Brute-force Attack`,`Cross-Site Scripting (XSS)`,`Server Misconfiguration`],a:2,e:`XSS injects malicious scripts into dynamic web pages that are then served to other users.`},
+    {id:5,src:`Prelim #5`,q:`This mobile risk category captures notions of authenticating the end user or bad session management.`,o:[`Insecure Authentication`,`Extraneous Functionality`,`Insufficient Cryptography`,`Insecure Communication`],a:0,e:`Insecure Authentication covers failures in identifying the user and in managing sessions.`},
+    {id:6,src:`Prelim #6`,q:`This mobile risk category covers the analysis of the final core binary to determine its source code, libraries, algorithms, and other assets.`,o:[`Client Code Quality`,`Reverse Engineering`,`Extraneous Functionality`,`Insecure Communication`],a:1,e:`Reverse Engineering analyzes the final compiled binary to recover its code, libraries, and algorithms.`},
+    {id:7,src:`Prelim #7`,q:`It is a component of a wireless network used to connect wireless devices to a wireless/wired network and serves as a switch between a wired LAN and a wireless network.`,o:[`Bandwidth`,`Association`,`Access Point`,`Basic Service Set Identifier`],a:2,e:`An Access Point bridges wireless clients to the wired LAN, acting like a switch between the two.`},
+    {id:8,src:`Prelim #8`,q:`This Bluetooth mode rejects connection requests sent by any device in the vicinity.`,o:[`Discoverable`,`Non-pairable Mode`,`Non-discoverable Mode`,`Limited Discoverable Mode`],a:1,e:`In non-pairable mode the device refuses every pairing or connection request from nearby devices.`},
+    {id:9,src:`Prelim #9`,q:`This wireless standards guides prioritizing data, voice, and video transmissions, enabling QoS.`,o:[`802.11e`,`802.11g`,`802.11n`,`802.11d`],a:0,e:`IEEE 802.11e adds Quality of Service so data, voice, and video traffic can be prioritized.`},
+    {id:10,src:`Prelim #10`,q:`This network-based attack eavesdrops on existing network connections to intrude, read, and modify the data or insert fraudulent data into the intercepted communication.`,o:[`SSLStrip`,`OS Data Caching`,`Man-in-the-Middle`,`Weak Input Validation`],a:2,e:`A Man-in-the-Middle attacker sits between two parties to read, alter, or inject data.`},
+    {id:11,src:`Prelim #11`,q:`This method allows users to attain privileged control within Android's subsystem, resulting in sensitive data exposure.`,o:[`SMiShing`,`Buffer Overflow`,`Android Rooting`,`OS Data Caching`],a:2,e:`Rooting gives privileged (root) control of Android's subsystem and can expose sensitive data.`},
+    {id:12,src:`Prelim #12`,q:`This mobile risk category covers binary patching, local resource modification, method hooking, method swizzling, and dynamic memory modification.`,o:[`Code Tampering`,`Reverse Engineering`,`Insecure Authentication`,`Insecure Communication`],a:0,e:`Code Tampering involves modifying the app's binary, resources, methods, or memory.`},
+    {id:13,src:`Prelim #13`,q:`This tool from Aircrack-ng Suite decrypts WEP/WPA/WPA2 and can be used to strip wireless headers from Wi-Fi packets.`,o:[`Airmon-ng`,`Easside-ng`,`Airgraph-ng`,`Airdecap-ng`],a:3,e:`Airdecap-ng decrypts WEP/WPA/WPA2 capture files and strips the wireless headers.`},
+    {id:14,src:`Prelim #14`,q:`This tool creates a virtual tunnel interface to monitor encrypted traffic and inject arbitrary traffic into a network.`,o:[`Airtun-ng`,`Aircrack-ng`,`Easside-ng`,`Packetforge-ng`],a:0,e:`Airtun-ng creates a virtual tunnel interface for monitoring encrypted traffic and injecting traffic.`},
+    {id:15,src:`Prelim #15`,q:`It defines standards for a wireless personal area network (WPAN) and describes the specifications for wireless connectivity with fixed or portable devices.`,o:[`802.12`,`802.15`,`802.11i`,`802.15.4`],a:1,e:`IEEE 802.15 is the family of standards for wireless personal area networks (WPANs).`},
+    {id:16,src:`Prelim #16`,q:`Which of the following practices can make mobile devices vulnerable to online attacks?`,o:[`Maintain configuration control and management`,`Always share the information within GPS-enabled apps`,`Disable wireless access, such as Wi-Fi and Bluetooth, if not in use`,`Never connect two separate networks, such as Wi-Fi and Bluetooth, simultaneously`],a:1,e:`Oversharing location data through GPS-enabled apps exposes the user; the other options are protective practices.`},
+    {id:17,src:`Prelim #17`,q:`A malicious page is embedded inside a legitimate web page using an iFrame, and users are tricked into clicking controls that steal their credentials. Which of the following attacks BEST matches the scenario?`,o:[`Framing`,`SMiShing`,`Data Cashing`,`Session Hijacking`],a:0,e:`Framing embeds a malicious page inside a legitimate one via an iFrame to trick users.`},
+    {id:18,src:`Prelim #18`,q:`Which of the following guidelines helps users identify and protect sensitive data on their mobile devices?`,o:[`Maintain configuration control and management`,`Do not install applications from trusted application stores`,`Safely keep the data when disposing of the device`,`Load too many applications, and avoid auto-upload of photos to social networks`],a:2,e:`Handling data safely when disposing of a device protects sensitive information; the other options are either unsafe or unrelated.`},
+    {id:19,src:`Prelim #19`,q:`Which of the following practices should be followed while configuring a wireless network to defend against potential wireless attacks?`,o:[`Enable SSID broadcasts`,`Enable MAC address filtering on APs or routers`,`Keep the default ID as it is after WLAN configuration`,`Enable remote router login and wireless administration`],a:1,e:`MAC address filtering limits which devices can join the network; the other options weaken security.`},
+    {id:20,src:`Prelim #20`,q:`Jack, a professional hacker, has performed an attack on Bluetooth paired devices. He leveraged a vulnerability in Bluetooth and breached the security mechanisms to eavesdrop on all the data being shared. Jack managed to intercept the data transfer between devices and gained access to chats and documents being shared. Which of the following attacks did Jack perform?`,o:[`BlueSniff`,`BluePrinting`,`KNOB Attack`,`MAC Spoofing Attack`],a:2,e:`The KNOB attack weakens Bluetooth encryption key negotiation so the attacker can eavesdrop on paired devices.`},
+    {id:21,src:`Prelim #21`,q:`A user believes they are clicking a harmless button on a mobile webpage, but the click performs a different action than expected. Which of the following attacks is demonstrated?`,o:[`Clickjacking`,`SQL Injection`,`DNS Poisoning`,`Baseband Attack`],a:0,e:`Clickjacking hides a malicious action under a seemingly harmless element the user clicks.`},
+    {id:22,src:`Prelim #22`,q:`Walter, a professional hacker, was trying to exploit nascent vulnerabilities in a target mobile application. He utilized a technique to analyze the final core binary to determine its source code and libraries. Further, this analysis gave him insights into the inner workings of the application. Which of the following mobile risks is exploited?`,o:[`Code Tampering`,`Reverse Engineering`,`Insecure Authentication`,`Insufficient Cryptography`],a:1,e:`Analyzing the final binary to learn its source code and libraries is Reverse Engineering.`},
+    {id:23,src:`Prelim #23`,q:`Ashley, a security professional, analyzed the authentication and wireless encryption techniques implemented in her organization to support its BYOD policy. While doing so, she noticed that certain techniques were outdated. In this regard, she implemented a Wi-Fi security protocol using GCMP-256 for encryption and HMAC-SHA-384 for authentication. Which of the following protocols is employed?`,o:[`WEP`,`LEAP`,`WPA3`,`CCMP`],a:2,e:`WPA3 (Enterprise/192-bit) uses GCMP-256 for encryption and HMAC-SHA-384 for authentication.`},
+    {id:24,src:`Prelim #24`,q:`Which of the following mobile risks can be raised from failure to identify the user, failure to maintain the user's identity, or weaknesses in session management?`,o:[`Insecure Data Storage`,`Insecure Authentication`,`Improper Platform Usage`,`Insufficient Cryptography`],a:1,e:`Failing to identify users or maintain their identity and sessions is Insecure Authentication.`},
+    {id:25,src:`Prelim #25`,q:`James, a software developer at an organization, handed over a fully developed mobile application to the testing team for validation. During validation, the testing team disabled the two-factor authentication implemented on it and forgot to enable it before deployment. This oversight allowed attackers to penetrate the server just by cracking users' credentials, as the two-factor authentication was turned off on the application. Which of the following mobile security risks is demonstrated?`,o:[`M9 – Reverse Engineering`,`M2 – Insecure Data Storage`,`M5 – Insufficient Cryptography`,`M10 – Extraneous Functionality`],a:3,e:`Test or hidden functionality (such as disabled 2FA) left in the released app is Extraneous Functionality.`},
+    {id:26,src:`Prelim #26`,q:`Which of the following practices should be followed while configuring a wireless network to defend against potential wireless attacks?`,o:[`Disable SSID broadcasts`,`Enable unused ports to prevent attacks on APs`,`Disable MAC address filtering on APs or routers`,`Enable remote router login and wireless administration`],a:0,e:`Disabling SSID broadcast hides the network name from casual scanning; the other options weaken security.`},
+    {id:27,src:`Prelim #27`,q:`An attacker exploits vulnerabilities in a phone's GSM/3GPP baseband processor to compromise the device through radio communication. Which of the following types of attack is this?`,o:[`Baseband Attack`,`Man-In-The-Mobile`,`Cross-Site Scripting`,`Platform Vulnerability`],a:0,e:`Attacking the GSM/3GPP baseband processor over radio is a Baseband Attack.`},
+    {id:28,src:`Prelim #28`,q:`In which of the following attacks do attackers exploit web page vulnerabilities to force an unsuspecting user's browser to send unintended malicious requests?`,o:[`SQL Injection`,`Brute-force Attack`,`Privilege Escalation`,`Cross-Site Request Forgery`],a:3,e:`CSRF forces a victim's browser to send unintended requests to a site where they are authenticated.`},
+    {id:29,src:`Prelim #29`,q:`In which of the following attacks does an attacker create a soft AP, typically on a laptop, by running a tool that makes the laptop's NIC appear as a legitimate AP?`,o:[`Rogue AP Attack`,`AP MAC Spoofing`,`Unauthorized Association`,`Ad-hoc Connection Attack`],a:0,e:`A soft AP made to look like a legitimate access point is a Rogue AP attack.`},
+    {id:30,src:`Prelim #30`,q:`Which of the following practices helps security professionals secure the network from wireless threats?`,o:[`Avoid using SSID cloaking`,`Always use the network name in passphrases`,`Limit the strength of the wireless network`,`Enable remote router login and wireless administration`],a:2,e:`Limiting signal strength keeps the network from reaching outside the intended area; the others weaken security.`},
+    {id:31,src:`Prelim #31`,q:`A company handling classified data wants to prevent brute-force attacks against its Wi-Fi network and ensure stronger encryption. Which protocol should be implemented?`,o:[`WPA with TKIP`,`WPA2 using AES`,`WEP with 128-bit keys`,`WPA3 using GCMP-256 and HMAC-SHA-384`],a:3,e:`WPA3 with GCMP-256 and HMAC-SHA-384 is the strongest option and resists offline brute-force attacks.`},
+    {id:32,src:`Prelim #32`,q:`A user receives a text message claiming to be from their bank, containing a link that steals login credentials when clicked. Which of the following actions BEST prevents this?`,o:[`Block all incoming network traffic`,`Ignore links from unknown senders`,`Update the browser cache manually`,`Change the phone's wallpaper to reset the link`],a:1,e:`Ignoring links from unknown senders avoids SMiShing; the other options do not address the threat.`},
+    {id:33,src:`Prelim #33`,q:`A user wants the device hidden from discovery scans but still connectable by paired devices. What should the user do next with the Bluetooth device?`,o:[`Enable non-discoverable mode`,`Block all requests for pairing`,`Set the device to limited discoverable`,`Disable all the connected Bluetooth devices`],a:0,e:`Non-discoverable mode hides the device from scans while already paired devices can still connect.`},
+    {id:34,src:`Prelim #34`,q:`A wireless office environment frequently experiences signal disruption and denial of connectivity due to intentional radio interference. Which defensive measure minimizes the impact of such attacks?`,o:[`Increase antenna gain for higher power`,`Use multiple routers with the same channel`,`Disable encryption to reduce processing time`,`Implement frequency-hopping and channel diversity to avoid jammed frequencies`],a:3,e:`Frequency hopping and channel diversity let the network move away from jammed frequencies.`},
+    {id:35,src:`Prelim #35`,q:`Employees store company passwords in plain-text notes on their smartphones. Which guideline should the organization enforce?`,o:[`Set custom wallpapers for official devices`,`Use SMS instead of encrypted messaging`,`Keep sensitive data off shared or personal mobile devices`,`Store credentials in browser history for quick access and deletion`],a:2,e:`Keeping sensitive data off shared or personal devices prevents plain-text credential exposure.`},
 
-/* ===== MIDTERM EXAMINATION (ids 36-70) ===== */
-{id:36,src:`Midterm #1`,q:`This happens when an attacker masquerades as a legitimate smart device/server using a malicious device and compromises an IoT client device.`,o:[`SQL Injection Attack`,`Client Impersonation`,`Man-in-the-Middle Attack`,`Remote Access using Telnet`],a:1,e:`Client Impersonation means a malicious device poses as a legitimate smart device or server to compromise IoT clients.`},
-{id:37,src:`Midterm #2`,q:`It is the outermost boundary of a network zone.`,o:[`Enterprise Zone`,`Business Network`,`Network Perimeter`,`Zones and Conduits`],a:2,e:`The Network Perimeter is the outermost boundary of a network zone.`},
-{id:38,src:`Midterm #3`,q:`This Purdue Model level contains control systems such as DCSs, SCADA software, HMIs, real-time software, and other supervisory systems to control the physical processes.`,o:[`Level 1`,`Level 2`,`Level 3`,`Level 5`],a:1,e:`Level 2 is the supervisory control level, which holds DCS, SCADA software, and HMIs.`},
-{id:39,src:`Midterm #4`,q:`This IoT architecture layer consists of all the hardware components, including sensors, RFID tags, and readers, and plays an important part in data collection and connecting devices within the network.`,o:[`Internet Layer`,`Application Layer`,`Access Gateway Layer`,`Edge Technology Layer`],a:3,e:`The Edge Technology Layer holds the physical hardware (sensors, RFID tags, readers) that collects data and connects devices.`},
-{id:40,src:`Midterm #5`,q:`This IoT architecture layer is responsible for bridging the gap between two endpoints and performing functions such as message routing, message identification, and subscribing.`,o:[`Internet Layer`,`Application Layer`,`Access Gateway Layer`,`Edge Technology Layer`],a:2,e:`The Access Gateway Layer bridges two endpoints and handles message routing, identification, and subscribing.`},
-{id:41,src:`Midterm #6`,q:`This occurs when attackers send fake emails containing malicious links or attachments.`,o:[`Spear Phishing`,`Malware Attack`,`Buffer Overflow Attack`,`Reconnaissance Attack`],a:0,e:`Spear phishing uses fake emails with malicious links or attachments to compromise a target.`},
-{id:42,src:`Midterm #7`,q:`This level is a corporate-level network where business operations such as B2B and B2C services are performed.`,o:[`Level 1`,`Level 2`,`Level 3`,`Level 5`],a:3,e:`Level 5 is the enterprise (corporate) network where business operations such as B2B and B2C take place.`},
-{id:43,src:`Midterm #8`,q:`They are a network segregation technique used to isolate networks and assets to impose and maintain strong access control mechanisms.`,o:[`Network Perimeter`,`Industrial Protocols`,`Zones and Conduits`,`Critical Infrastructure`],a:2,e:`Zones and Conduits segregate networks and assets so strict access control can be enforced between them.`},
-{id:44,src:`Midterm #9`,q:`This happens when attackers exploit communication protocols to perform DoS attacks on OT systems.`,o:[`Spear Phishing`,`Malware Attack`,`Side-Channel Attack`,`Denial-of-Service Attack`],a:3,e:`Abusing communication protocols to make OT systems unavailable is a Denial-of-Service attack.`},
-{id:45,src:`Midterm #10`,q:`It consists of all the hardware components, including sensors, radio-frequency identification (RFID) tags, readers, or other soft sensors, and the device itself.`,o:[`Application Layer`,`Middleware Layer`,`Access Gateway Layer`,`Edge Technology Layer`],a:3,e:`The Edge Technology Layer is the hardware layer: sensors, RFID tags, readers, and the devices themselves.`},
-{id:46,src:`Midterm #11`,q:`This occurs when attackers perform scanning on OT infrastructure to gather information.`,o:[`Malware Attacks`,`Buffer Overflow Attack`,`Reconnaissance Attack`,`Denial-of-Service Attack`],a:2,e:`Scanning OT infrastructure to gather information is a Reconnaissance attack.`},
-{id:47,src:`Midterm #12`,q:`This IoT architecture layer serves as the main component in communication between two endpoints, device-to-device, device-to-cloud, device-to-gateway, or backend data sharing.`,o:[`Internet Layer`,`Application Layer`,`Middleware Layer`,`Edge Technology Layer`],a:0,e:`The Internet Layer carries communication between endpoints (device-to-device, device-to-cloud, device-to-gateway, back-end sharing); the Middleware Layer handles device management and data processing.`},
-{id:48,src:`Midterm #13`,q:`It is a malicious script used by the attackers to exploit poorly patched vulnerabilities in an IoT device.`,o:[`Exploit Kits`,`DDoS Attack`,`Client Impersonation`,`Man-in-the-Middle Attack`],a:0,e:`Exploit kits are malicious scripts that target poorly patched vulnerabilities in devices.`},
-{id:49,src:`Midterm #14`,q:`This happens when attackers intercept legitimate messages from valid communication and continuously send the intercepted message to the target device to perform a denial-of-service attack or crash the target device.`,o:[`Exploit Kits`,`Sybil Attack`,`Replay Attack`,`Man-in-the-Middle Attack`],a:2,e:`A Replay attack captures valid messages and resends them repeatedly to the target.`},
-{id:50,src:`Midterm #15`,q:`This happens when attackers exploit IT systems connected to the OT network to steal configuration files.`,o:[`Data Leakage`,`Protocol Abuse`,`Packet Sniffing`,`Reconnaissance Attack`],a:0,e:`Stealing configuration files through IT systems linked to the OT network is Data Leakage.`},
-{id:51,src:`Midterm #16`,q:`Which of the following OT threats is demonstrated when attackers exploit zero-day vulnerabilities to spread malware into SCADA systems?`,o:[`Protocol Abuse`,`Denial-of-Service Attack`,`Reconnaissance Attacks`,`Maintenance and Administrative Threat`],a:3,e:`Per the answer key, exploiting zero-day vulnerabilities to push malware into SCADA falls under Maintenance and Administrative Threat.`},
-{id:52,src:`Midterm #17`,q:`Which of the following attacks is demonstrated when a compromised IoT device secretly provides unauthorized network access to attackers?`,o:[`Exploit Kits`,`Client Impersonation`,`Remote Access using Telnet`,`Remote Access using a Backdoor`],a:3,e:`A compromised device that secretly gives attackers network access is Remote Access using a Backdoor.`},
-{id:53,src:`Midterm #18`,q:`Which of the following countermeasures MOST directly mitigates risks associated with default factory credentials?`,o:[`Regularly scan systems and networks using anti-malware tools`,`Implement incident response and business continuity plans`,`Train employees on the latest security policies and raise awareness`,`Use strong and secure passwords using hashing, and change the default factory-set passwords`],a:3,e:`Changing default factory passwords to strong ones directly removes the default-credential risk.`},
-{id:54,src:`Midterm #19`,q:`Which of the following security strategies is being applied when networks are segregated to enforce strict access control between systems?`,o:[`Enterprise Zone`,`Industrial Network`,`Zones and Conduits`,`Industrial Demilitarized Zone`],a:2,e:`Segregating networks to enforce strict access control is the Zones and Conduits strategy.`},
-{id:55,src:`Midterm #20`,q:`Austen, a professional hacker, has targeted the IoT devices of an organization and plans to dig up the encryption details used by the devices. He uses a technique to extract information about the encryption keys used by the IoT devices by observing the emission of signals. Which of the following attack techniques is employed by Austen above?`,o:[`DDoS Attack`,`Replay Attack`,`SDR-based Attack`,`Side-channel Attack`],a:3,e:`Extracting keys by observing signal emissions from hardware is a Side-channel attack.`},
-{id:56,src:`Midterm #21`,q:`Which of the following countermeasures BEST applies when an organization wants to reduce its current exposure before deploying additional OT security controls?`,o:[`Regularly conduct a risk assessment to reduce the current risk exposure`,`Update systems to the latest technologies and patch systems regularly`,`Incorporate threat intelligence to uncover threats and protect assets`,`Use purpose-built sensors to discover the vulnerabilities in the network inactively`],a:0,e:`A regular risk assessment identifies and reduces current risk exposure before adding more controls.`},
-{id:57,src:`Midterm #22`,q:`Joseph, a professional hacker, targeted an employee of an organization to intrude and gain access to the network. He initiated the attack using sniffers to capture packets and authentication tokens between the employee and the server he was communicating with. After intercepting the messages, he started continuously sending the intercepted messages to the server. Which of the following types of attack is identified in the scenario?`,o:[`Replay Attack`,`Dictionary Attack`,`Brute-force Attack`,`Rainbow Table Attack`],a:0,e:`Capturing authentication messages and resending them to the server is a Replay attack.`},
-{id:58,src:`Midterm #23`,q:`Which of the following countermeasures is MOST appropriate when vulnerabilities must be identified without actively disrupting OT operations?`,o:[`Regularly conduct a risk assessment to reduce the current risk exposure`,`Update systems to the latest technologies and patch systems regularly`,`Incorporate threat intelligence to uncover threats and protect assets`,`Use purpose-built sensors to discover the vulnerabilities in the network inactively`],a:3,e:`Purpose-built passive sensors find vulnerabilities without sending traffic that could disrupt OT operations.`},
-{id:59,src:`Midterm #24`,q:`Which of the following countermeasures is MOST effective when OT systems are exposed due to missing vendor updates?`,o:[`Regularly conduct a risk assessment to reduce the current risk exposure`,`Update systems to the latest technologies and patch systems regularly`,`Incorporate threat intelligence to uncover threats and protect assets`,`Use purpose-built sensors to discover the vulnerabilities in the network inactively`],a:1,e:`Missing vendor updates are fixed by updating and patching systems regularly.`},
-{id:60,src:`Midterm #25`,q:`Which of the following attacks occurs when an attacker creates multiple fake identities to simulate heavy traffic congestion in a network?`,o:[`Exploit Kits`,`Sybil Attack`,`Man-in-the-Middle Attack`,`Remote Access using Telnet`],a:1,e:`A Sybil attack uses many fake identities to simulate traffic congestion and disrupt the network.`},
-{id:61,src:`Midterm #26`,q:`Which of the following attacks involves extracting encryption keys by observing signal emissions from IoT hardware?`,o:[`SQL Injection Attack`,`Side-Channel Attack`,`Fault Injection Attack`,`Client Impersonation`],a:1,e:`Observing signal emissions to extract encryption keys is a Side-channel attack.`},
-{id:62,src:`Midterm #27`,q:`Bob has recently installed smart CCTV devices outside his home. These smart CCTV devices send alerts to his mobile over the Internet whenever the camera encounters suspicious activity. When Bob was at his workspace, he received a cautionary MMS alert via email related to CCTV displaying footage of unusual activity. Which of the following components of IoT technology collected the incident data from CCTV devices and forwarded the information to Bob in the above scenario?`,o:[`Hubs`,`Bridges`,`Switches`,`Gateways`],a:3,e:`IoT gateways collect data from devices and forward it over the Internet to the user.`},
-{id:63,src:`Midterm #28`,q:`Which of the following attacks BEST describes overwhelming wireless interference that prevents legitimate IoT devices from communicating?`,o:[`Sybil Attack`,`Replay Attack`,`Jamming Attack`,`Man-in-the-Middle Attack`],a:2,e:`A Jamming attack floods the wireless channel with interference so devices cannot communicate.`},
-{id:64,src:`Midterm #29`,q:`Don, a professional hacker, targeted the server of an e-commerce giant to disrupt its services to customers. To achieve this, Don gathered all the vulnerable IoT devices across different locations and created an army of bots to use against the target server. Upon receiving instructions from Don, the bots flooded the target with numerous requests, making the target server unavailable to legitimate users. Which of the following types of attack is performed by Don?`,o:[`DDoS Attack`,`Replay Attack`,`SDR-based Attack`,`Side-channel Attack`],a:0,e:`A botnet of IoT devices flooding a server to make it unavailable is a DDoS attack.`},
-{id:65,src:`Midterm #30`,q:`Which of the following countermeasures BEST supports prioritizing OT patching decisions based on known attack trends?`,o:[`Regularly conduct a risk assessment to reduce the current risk exposure`,`Update systems to the latest technologies and patch systems regularly`,`Incorporate threat intelligence to uncover threats and protect assets`,`Use purpose-built sensors to discover the vulnerabilities in the network inactively`],a:2,e:`Threat intelligence shows which threats are active, so patching can be prioritized by known attack trends.`},
-{id:66,src:`Midterm #31`,q:`A manufacturing plant relies heavily on obsolete OT hardware that cannot support modern security controls. Which countermeasure addresses the root issue?`,o:[`Disable unused ports`,`Restrict network traffic`,`Secure remote access`,`Upgrade OT hardware and software`],a:3,e:`The root issue is obsolete hardware, so upgrading OT hardware and software addresses it directly.`},
-{id:67,src:`Midterm #32`,q:`A smart manufacturing facility experiences multiple unauthorized access attempts through its IoT sensors because it still uses default login credentials. Which of the following should be implemented first to mitigate this issue?`,o:[`Disable the guest network access`,`Install additional temperature sensors`,`Encrypt all data transmissions between devices`,`Change all default usernames and passwords to strong credentials`],a:3,e:`The cause is default credentials, so replacing them with strong ones comes first.`},
-{id:68,src:`Midterm #33`,q:`Attackers were able to discover and control IoT devices through automatic device discovery features on routers. Which countermeasure would have reduced this risk?`,o:[`Disable the UPnP port on routers`,`Implement IPS and IDS in the network`,`Use VPN architecture for secure communication`,`Patch vulnerabilities and update the device firmware regularly`],a:0,e:`UPnP provides automatic device discovery on routers, so disabling it closes that path.`},
-{id:69,src:`Midterm #34`,q:`An OT environment contains multiple undocumented controllers, and security teams cannot determine which systems are outdated or unsupported. Which countermeasure should be prioritized first?`,o:[`Upgrade OT hardware`,`Perform periodic audits`,`Maintain an asset register`,`Regularly conduct a risk assessment`],a:2,e:`You cannot protect or assess what is not documented, so an asset register comes first.`},
-{id:70,src:`Midterm #35`,q:`Attackers gained entry through services that were enabled but never used after deployment. Which countermeasure MOST directly prevents this?`,o:[`Periodic audits`,`Continuous monitoring`,`Network perimeter security`,`Disable unused ports and services`],a:3,e:`Disabling unused ports and services removes the entry points attackers used.`},
+    /* ===== MIDTERM EXAMINATION (ids 36-70) ===== */
+    {id:36,src:`Midterm #1`,q:`This happens when an attacker masquerades as a legitimate smart device/server using a malicious device and compromises an IoT client device.`,o:[`SQL Injection Attack`,`Client Impersonation`,`Man-in-the-Middle Attack`,`Remote Access using Telnet`],a:1,e:`Client Impersonation means a malicious device poses as a legitimate smart device or server to compromise IoT clients.`},
+    {id:37,src:`Midterm #2`,q:`It is the outermost boundary of a network zone.`,o:[`Enterprise Zone`,`Business Network`,`Network Perimeter`,`Zones and Conduits`],a:2,e:`The Network Perimeter is the outermost boundary of a network zone.`},
+    {id:38,src:`Midterm #3`,q:`This Purdue Model level contains control systems such as DCSs, SCADA software, HMIs, real-time software, and other supervisory systems to control the physical processes.`,o:[`Level 1`,`Level 2`,`Level 3`,`Level 5`],a:1,e:`Level 2 is the supervisory control level, which holds DCS, SCADA software, and HMIs.`},
+    {id:39,src:`Midterm #4`,q:`This IoT architecture layer consists of all the hardware components, including sensors, RFID tags, and readers, and plays an important part in data collection and connecting devices within the network.`,o:[`Internet Layer`,`Application Layer`,`Access Gateway Layer`,`Edge Technology Layer`],a:3,e:`The Edge Technology Layer holds the physical hardware (sensors, RFID tags, readers) that collects data and connects devices.`},
+    {id:40,src:`Midterm #5`,q:`This IoT architecture layer is responsible for bridging the gap between two endpoints and performing functions such as message routing, message identification, and subscribing.`,o:[`Internet Layer`,`Application Layer`,`Access Gateway Layer`,`Edge Technology Layer`],a:2,e:`The Access Gateway Layer bridges two endpoints and handles message routing, identification, and subscribing.`},
+    {id:41,src:`Midterm #6`,q:`This occurs when attackers send fake emails containing malicious links or attachments.`,o:[`Spear Phishing`,`Malware Attack`,`Buffer Overflow Attack`,`Reconnaissance Attack`],a:0,e:`Spear phishing uses fake emails with malicious links or attachments to compromise a target.`},
+    {id:42,src:`Midterm #7`,q:`This level is a corporate-level network where business operations such as B2B and B2C services are performed.`,o:[`Level 1`,`Level 2`,`Level 3`,`Level 5`],a:3,e:`Level 5 is the enterprise (corporate) network where business operations such as B2B and B2C take place.`},
+    {id:43,src:`Midterm #8`,q:`They are a network segregation technique used to isolate networks and assets to impose and maintain strong access control mechanisms.`,o:[`Network Perimeter`,`Industrial Protocols`,`Zones and Conduits`,`Critical Infrastructure`],a:2,e:`Zones and Conduits segregate networks and assets so strict access control can be enforced between them.`},
+    {id:44,src:`Midterm #9`,q:`This happens when attackers exploit communication protocols to perform DoS attacks on OT systems.`,o:[`Spear Phishing`,`Malware Attack`,`Side-Channel Attack`,`Denial-of-Service Attack`],a:3,e:`Abusing communication protocols to make OT systems unavailable is a Denial-of-Service attack.`},
+    {id:45,src:`Midterm #10`,q:`It consists of all the hardware components, including sensors, radio-frequency identification (RFID) tags, readers, or other soft sensors, and the device itself.`,o:[`Application Layer`,`Middleware Layer`,`Access Gateway Layer`,`Edge Technology Layer`],a:3,e:`The Edge Technology Layer is the hardware layer: sensors, RFID tags, readers, and the devices themselves.`},
+    {id:46,src:`Midterm #11`,q:`This occurs when attackers perform scanning on OT infrastructure to gather information.`,o:[`Malware Attacks`,`Buffer Overflow Attack`,`Reconnaissance Attack`,`Denial-of-Service Attack`],a:2,e:`Scanning OT infrastructure to gather information is a Reconnaissance attack.`},
+    {id:47,src:`Midterm #12`,q:`This IoT architecture layer serves as the main component in communication between two endpoints, device-to-device, device-to-cloud, device-to-gateway, or backend data sharing.`,o:[`Internet Layer`,`Application Layer`,`Middleware Layer`,`Edge Technology Layer`],a:0,e:`The Internet Layer carries communication between endpoints (device-to-device, device-to-cloud, device-to-gateway, back-end sharing); the Middleware Layer handles device management and data processing.`},
+    {id:48,src:`Midterm #13`,q:`It is a malicious script used by the attackers to exploit poorly patched vulnerabilities in an IoT device.`,o:[`Exploit Kits`,`DDoS Attack`,`Client Impersonation`,`Man-in-the-Middle Attack`],a:0,e:`Exploit kits are malicious scripts that target poorly patched vulnerabilities in devices.`},
+    {id:49,src:`Midterm #14`,q:`This happens when attackers intercept legitimate messages from valid communication and continuously send the intercepted message to the target device to perform a denial-of-service attack or crash the target device.`,o:[`Exploit Kits`,`Sybil Attack`,`Replay Attack`,`Man-in-the-Middle Attack`],a:2,e:`A Replay attack captures valid messages and resends them repeatedly to the target.`},
+    {id:50,src:`Midterm #15`,q:`This happens when attackers exploit IT systems connected to the OT network to steal configuration files.`,o:[`Data Leakage`,`Protocol Abuse`,`Packet Sniffing`,`Reconnaissance Attack`],a:0,e:`Stealing configuration files through IT systems linked to the OT network is Data Leakage.`},
+    {id:51,src:`Midterm #16`,q:`Which of the following OT threats is demonstrated when attackers exploit zero-day vulnerabilities to spread malware into SCADA systems?`,o:[`Protocol Abuse`,`Denial-of-Service Attack`,`Reconnaissance Attacks`,`Maintenance and Administrative Threat`],a:3,e:`Per the answer key, exploiting zero-day vulnerabilities to push malware into SCADA falls under Maintenance and Administrative Threat.`},
+    {id:52,src:`Midterm #17`,q:`Which of the following attacks is demonstrated when a compromised IoT device secretly provides unauthorized network access to attackers?`,o:[`Exploit Kits`,`Client Impersonation`,`Remote Access using Telnet`,`Remote Access using a Backdoor`],a:3,e:`A compromised device that secretly gives attackers network access is Remote Access using a Backdoor.`},
+    {id:53,src:`Midterm #18`,q:`Which of the following countermeasures MOST directly mitigates risks associated with default factory credentials?`,o:[`Regularly scan systems and networks using anti-malware tools`,`Implement incident response and business continuity plans`,`Train employees on the latest security policies and raise awareness`,`Use strong and secure passwords using hashing, and change the default factory-set passwords`],a:3,e:`Changing default factory passwords to strong ones directly removes the default-credential risk.`},
+    {id:54,src:`Midterm #19`,q:`Which of the following security strategies is being applied when networks are segregated to enforce strict access control between systems?`,o:[`Enterprise Zone`,`Industrial Network`,`Zones and Conduits`,`Industrial Demilitarized Zone`],a:2,e:`Segregating networks to enforce strict access control is the Zones and Conduits strategy.`},
+    {id:55,src:`Midterm #20`,q:`Austen, a professional hacker, has targeted the IoT devices of an organization and plans to dig up the encryption details used by the devices. He uses a technique to extract information about the encryption keys used by the IoT devices by observing the emission of signals. Which of the following attack techniques is employed by Austen above?`,o:[`DDoS Attack`,`Replay Attack`,`SDR-based Attack`,`Side-channel Attack`],a:3,e:`Extracting keys by observing signal emissions from hardware is a Side-channel attack.`},
+    {id:56,src:`Midterm #21`,q:`Which of the following countermeasures BEST applies when an organization wants to reduce its current exposure before deploying additional OT security controls?`,o:[`Regularly conduct a risk assessment to reduce the current risk exposure`,`Update systems to the latest technologies and patch systems regularly`,`Incorporate threat intelligence to uncover threats and protect assets`,`Use purpose-built sensors to discover the vulnerabilities in the network inactively`],a:0,e:`A regular risk assessment identifies and reduces current risk exposure before adding more controls.`},
+    {id:57,src:`Midterm #22`,q:`Joseph, a professional hacker, targeted an employee of an organization to intrude and gain access to the network. He initiated the attack using sniffers to capture packets and authentication tokens between the employee and the server he was communicating with. After intercepting the messages, he started continuously sending the intercepted messages to the server. Which of the following types of attack is identified in the scenario?`,o:[`Replay Attack`,`Dictionary Attack`,`Brute-force Attack`,`Rainbow Table Attack`],a:0,e:`Capturing authentication messages and resending them to the server is a Replay attack.`},
+    {id:58,src:`Midterm #23`,q:`Which of the following countermeasures is MOST appropriate when vulnerabilities must be identified without actively disrupting OT operations?`,o:[`Regularly conduct a risk assessment to reduce the current risk exposure`,`Update systems to the latest technologies and patch systems regularly`,`Incorporate threat intelligence to uncover threats and protect assets`,`Use purpose-built sensors to discover the vulnerabilities in the network inactively`],a:3,e:`Purpose-built passive sensors find vulnerabilities without sending traffic that could disrupt OT operations.`},
+    {id:59,src:`Midterm #24`,q:`Which of the following countermeasures is MOST effective when OT systems are exposed due to missing vendor updates?`,o:[`Regularly conduct a risk assessment to reduce the current risk exposure`,`Update systems to the latest technologies and patch systems regularly`,`Incorporate threat intelligence to uncover threats and protect assets`,`Use purpose-built sensors to discover the vulnerabilities in the network inactively`],a:1,e:`Missing vendor updates are fixed by updating and patching systems regularly.`},
+    {id:60,src:`Midterm #25`,q:`Which of the following attacks occurs when an attacker creates multiple fake identities to simulate heavy traffic congestion in a network?`,o:[`Exploit Kits`,`Sybil Attack`,`Man-in-the-Middle Attack`,`Remote Access using Telnet`],a:1,e:`A Sybil attack uses many fake identities to simulate traffic congestion and disrupt the network.`},
+    {id:61,src:`Midterm #26`,q:`Which of the following attacks involves extracting encryption keys by observing signal emissions from IoT hardware?`,o:[`SQL Injection Attack`,`Side-Channel Attack`,`Fault Injection Attack`,`Client Impersonation`],a:1,e:`Observing signal emissions to extract encryption keys is a Side-channel attack.`},
+    {id:62,src:`Midterm #27`,q:`Bob has recently installed smart CCTV devices outside his home. These smart CCTV devices send alerts to his mobile over the Internet whenever the camera encounters suspicious activity. When Bob was at his workspace, he received a cautionary MMS alert via email related to CCTV displaying footage of unusual activity. Which of the following components of IoT technology collected the incident data from CCTV devices and forwarded the information to Bob in the above scenario?`,o:[`Hubs`,`Bridges`,`Switches`,`Gateways`],a:3,e:`IoT gateways collect data from devices and forward it over the Internet to the user.`},
+    {id:63,src:`Midterm #28`,q:`Which of the following attacks BEST describes overwhelming wireless interference that prevents legitimate IoT devices from communicating?`,o:[`Sybil Attack`,`Replay Attack`,`Jamming Attack`,`Man-in-the-Middle Attack`],a:2,e:`A Jamming attack floods the wireless channel with interference so devices cannot communicate.`},
+    {id:64,src:`Midterm #29`,q:`Don, a professional hacker, targeted the server of an e-commerce giant to disrupt its services to customers. To achieve this, Don gathered all the vulnerable IoT devices across different locations and created an army of bots to use against the target server. Upon receiving instructions from Don, the bots flooded the target with numerous requests, making the target server unavailable to legitimate users. Which of the following types of attack is performed by Don?`,o:[`DDoS Attack`,`Replay Attack`,`SDR-based Attack`,`Side-channel Attack`],a:0,e:`A botnet of IoT devices flooding a server to make it unavailable is a DDoS attack.`},
+    {id:65,src:`Midterm #30`,q:`Which of the following countermeasures BEST supports prioritizing OT patching decisions based on known attack trends?`,o:[`Regularly conduct a risk assessment to reduce the current risk exposure`,`Update systems to the latest technologies and patch systems regularly`,`Incorporate threat intelligence to uncover threats and protect assets`,`Use purpose-built sensors to discover the vulnerabilities in the network inactively`],a:2,e:`Threat intelligence shows which threats are active, so patching can be prioritized by known attack trends.`},
+    {id:66,src:`Midterm #31`,q:`A manufacturing plant relies heavily on obsolete OT hardware that cannot support modern security controls. Which countermeasure addresses the root issue?`,o:[`Disable unused ports`,`Restrict network traffic`,`Secure remote access`,`Upgrade OT hardware and software`],a:3,e:`The root issue is obsolete hardware, so upgrading OT hardware and software addresses it directly.`},
+    {id:67,src:`Midterm #32`,q:`A smart manufacturing facility experiences multiple unauthorized access attempts through its IoT sensors because it still uses default login credentials. Which of the following should be implemented first to mitigate this issue?`,o:[`Disable the guest network access`,`Install additional temperature sensors`,`Encrypt all data transmissions between devices`,`Change all default usernames and passwords to strong credentials`],a:3,e:`The cause is default credentials, so replacing them with strong ones comes first.`},
+    {id:68,src:`Midterm #33`,q:`Attackers were able to discover and control IoT devices through automatic device discovery features on routers. Which countermeasure would have reduced this risk?`,o:[`Disable the UPnP port on routers`,`Implement IPS and IDS in the network`,`Use VPN architecture for secure communication`,`Patch vulnerabilities and update the device firmware regularly`],a:0,e:`UPnP provides automatic device discovery on routers, so disabling it closes that path.`},
+    {id:69,src:`Midterm #34`,q:`An OT environment contains multiple undocumented controllers, and security teams cannot determine which systems are outdated or unsupported. Which countermeasure should be prioritized first?`,o:[`Upgrade OT hardware`,`Perform periodic audits`,`Maintain an asset register`,`Regularly conduct a risk assessment`],a:2,e:`You cannot protect or assess what is not documented, so an asset register comes first.`},
+    {id:70,src:`Midterm #35`,q:`Attackers gained entry through services that were enabled but never used after deployment. Which countermeasure MOST directly prevents this?`,o:[`Periodic audits`,`Continuous monitoring`,`Network perimeter security`,`Disable unused ports and services`],a:3,e:`Disabling unused ports and services removes the entry points attackers used.`},
 
-/* ===== PREFINAL EXAMINATION (ids 71-104) =====
-   Note: the source PDF has no Prefinal #32, so this section has 34 items. */
-{id:71,src:`Prefinal #1`,q:`It is the NIST cloud actor that manages and integrates cloud services for consumers.`,o:[`Cloud Broker`,`Cloud Carrier`,`Cloud Auditor`,`Cloud Provider`],a:0,e:`The Cloud Broker manages, integrates, and negotiates cloud services on behalf of consumers.`},
-{id:72,src:`Prefinal #2`,q:`This is a feature of containers that allows applications to run across different environments.`,o:[`Security`,`Scalability`,`Robustness`,`Portability and Consistency`],a:3,e:`Portability and Consistency let containerized applications run the same way in different environments.`},
-{id:73,src:`Prefinal #3`,q:`This is a cloud deployment model operated by a single organization within a corporate firewall.`,o:[`Multi Cloud`,`Public Cloud`,`Private Cloud`,`Community Cloud`],a:2,e:`A Private Cloud is operated by one organization, typically behind its corporate firewall.`},
-{id:74,src:`Prefinal #4`,q:`This is triggered by managed service providers (MSPs) and their customers using spear-phishing emails with custom malware.`,o:[`Wrapping Attack`,`Cloud Hopper Attack`,`Cloud Cryptojacking`,`Cross-Guest VM Breaches`],a:1,e:`Cloud Hopper attacks target MSPs and their customers with spear-phishing emails and custom malware.`},
-{id:75,src:`Prefinal #5`,q:`It is an attack where attackers can compromise the cloud by placing a malicious virtual machine near a target cloud server.`,o:[`MITM Attack`,`Cloud Cryptojacking`,`Cloud Hopper Attack`,`Side-channel Attacks`],a:3,e:`Side-channel attacks place a malicious VM next to the target server to extract information.`},
-{id:76,src:`Prefinal #6`,q:`This cloud computing service provides a platform for developing, running, and managing application functionalities without the complexity of building and maintaining necessary infrastructure (serverless architecture).`,o:[`Security-as-a-service`,`Platform-as-a-service`,`Function-as-a-service`,`Infrastructure-as-a-service`],a:2,e:`"Serverless architecture" describes Function-as-a-service (FaaS), which runs application functions without managing infrastructure.`},
-{id:77,src:`Prefinal #7`,q:`This occurs due to the vulnerability in a bare-metal cloud server that enables attackers to implant malicious backdoors in its firmware.`,o:[`MITM Attack`,`Cloudborne Attack`,`Cloud Hopper Attack`,`Side-channel Attacks`],a:1,e:`Cloudborne exploits a bare-metal server vulnerability to plant a backdoor in its firmware.`},
-{id:78,src:`Prefinal #8`,q:`This tier in the container technology architecture operates and manages containers as instructed by the orchestrator.`,o:[`Tier-5: Hosts`,`Tier-3: Registries`,`Tier-1: Developing machines`,`Tier-2: Testing and accreditation systems`],a:0,e:`Tier-5 Hosts run and manage containers as instructed by the orchestrator.`},
-{id:79,src:`Prefinal #9`,q:`This is a cloud environment that combines two or more cloud deployment models.`,o:[`Multi Cloud`,`Public Cloud`,`Hybrid Cloud`,`Private Cloud`],a:2,e:`A Hybrid Cloud combines two or more deployment models, such as private and public.`},
-{id:80,src:`Prefinal #10`,q:`This is the unauthorized use of the victim's computer to stealthily mine digital currency.`,o:[`Cloudborne Attack`,`Cloud Cryptojacking`,`Cloud Hopper Attack`,`Cross-Guest VM Breaches`],a:1,e:`Cryptojacking secretly uses a victim's computing resources to mine cryptocurrency.`},
-{id:81,src:`Prefinal #11`,q:`This is a package for an application that includes all its dependencies.`,o:[`Cluster`,`Container`,`Microservice`,`Virtual Machine`],a:1,e:`A container packages an application together with all its dependencies.`},
-{id:82,src:`Prefinal #12`,q:`This is a container feature that allows rapid creation and destruction of containers.`,o:[`Security`,`Robustness`,`Cost Effectiveness`,`Portability and Consistency`],a:2,e:`Per the answer key, lightweight containers that can be created and destroyed rapidly make them cost effective.`},
-{id:83,src:`Prefinal #13`,q:`This cloud-based attack involves an adversary interrupting the SOAP message in the TLS layer, duplicating the body of the message, and sending it to the server as a legitimate user, resulting in intrusion into the cloud and execution of malicious code.`,o:[`Wrapping Attack`,`Cloudborne Attack`,`Cloud Hopper Attack`,`Side-channel Attacks`],a:0,e:`A Wrapping attack duplicates and wraps the SOAP message body to be accepted as a legitimate request.`},
-{id:84,src:`Prefinal #14`,q:`This tier in the container technology architecture transforms images into containers and deploys containers to hosts.`,o:[`Tier-5: Hosts`,`Tier-3: Registries`,`Tier-4: Orchestrators`,`Tier-2: Testing and accreditation systems`],a:2,e:`Tier-4 Orchestrators turn images into containers and deploy them to hosts; hosts only run the containers.`},
-{id:85,src:`Prefinal #15`,q:`It is an on-demand delivery of IT capabilities, in which IT infrastructure and applications are provided to subscribers as metered services over networks.`,o:[`Web Hosting`,`Virtualization`,`Cloud Computing`,`Distributed Systems`],a:2,e:`Cloud computing delivers IT capabilities on demand as metered services over a network.`},
-{id:86,src:`Prefinal #16`,q:`Applications run reliably on different operating systems and cloud platforms without modification. Which of the following container features enables this behavior?`,o:[`Security`,`Scalability`,`Robustness`,`Portability and Consistency`],a:3,e:`Running unchanged across operating systems and cloud platforms is Portability and Consistency.`},
-{id:87,src:`Prefinal #17`,q:`Sam, a programmer, has developed an application himself and wants to host it in the cloud. He searches for the best cloud service providers to host his application at low-cost maintenance and make it available to users across the globe. Which of the following cloud deployment models would help Sam in the scenario above?`,o:[`Multi Cloud`,`Public Cloud`,`Private Cloud`,`Community Cloud`],a:1,e:`A Public Cloud offers low-cost hosting that is available to users worldwide.`},
-{id:88,src:`Prefinal #18`,q:`Which of the following cloud services provides a platform for developing, running, and managing application functionality without the complexity of building and maintaining the necessary infrastructure (serverless architecture)?`,o:[`Identity-as-a-service`,`Security-as-a-service`,`Function-as-a-service`,`Infrastructure-as-a-service`],a:2,e:`Serverless architecture is Function-as-a-service (FaaS).`},
-{id:89,src:`Prefinal #19`,q:`Which of the following countermeasures help administrators secure the cloud network from sidechannel attacks?`,o:[`Check for repeated access attempts to local memory.`,`Do not implement random encryption and decryption.`,`Never implement a virtual firewall in the cloud server backend.`,`Never code the applications and OS components to restrict access to shared resources.`],a:0,e:`Repeated access attempts to local memory can signal a side-channel probe; the other options weaken defenses.`},
-{id:90,src:`Prefinal #20`,q:`Multiple containers running on the same host compete for CPU and memory resources, degrading performance. Which of the following container security challenges is illustrated?`,o:[`Bypassing Isolation`,`Ecosystem Complexity`,`Compromising secrets`,`Noisy Neighboring Containers`],a:3,e:`Containers competing for shared CPU and memory on one host are Noisy Neighboring Containers.`},
-{id:91,src:`Prefinal #21`,q:`Which of the following practices can make cloud infrastructure susceptible to man-in-the-cloud attacks?`,o:[`Harden the policies of token expiration.`,`Implement a cloud access security broker (CASB).`,`Ensure encryption keys are stored within the same cloud service.`,`Monitor employee activity to detect any significant signs of abuse of the cloud synchronization token.`],a:2,e:`Storing encryption keys in the same cloud service means one compromise exposes both data and keys; the other options are defenses.`},
-{id:92,src:`Prefinal #22`,q:`William, a professional hacker, has targeted a deprovisioned bare-metal cloud server that is being sanitized for the next allocation. He exploited a vulnerability in super-micro hardware that allowed him to overwrite the firmware. Then, Williams could directly access the hardware and bypass the security mechanisms whenever the server is deployed to different customers in the future. Which of the following attacks did William perform in the above scenario?`,o:[`MITC Attack`,`Cryptojacking`,`Cloudborne Attack`,`Cloud Hopper Attack`],a:2,e:`Overwriting firmware on a bare-metal server to persist across customers is a Cloudborne attack.`},
-{id:93,src:`Prefinal #23`,q:`Smith, a professional hacker, was tasked with attacking a target company's cloud server. He placed a malicious virtual machine on the same physical host as the target cloud server. Then he launched timing, data remanence, acoustic cryptanalysis, and power-monitoring attacks to extract cryptographic keys and steal the victim's credentials. Which of the types of attack was performed by Smith?`,o:[`Wrapping Attack`,`Side-channel Attack`,`Cloud Hopper Attack`,`Man-in-the-Cloud attack`],a:1,e:`A co-located VM using timing and power monitoring to extract keys is a Side-channel attack.`},
-{id:94,src:`Prefinal #24`,q:`Given below is the list of tiers present in container technology architecture:
-1. Orchestrators
-2. Hosts
-3. Developer machines
-4. Registries
-5. Testing and accreditation systems
-Identify the CORRECT order of the tiers.`,o:[`4 -> 3 -> 2 -> 1 -> 5`,`5 -> 1 -> 3 -> 2 -> 4`,`2 -> 3 -> 4 -> 1 -> 5`,`3 -> 5 -> 4 -> 1 -> 2`],a:3,e:`The tiers run Developer machines, Testing and accreditation, Registries, Orchestrators, then Hosts (Tier-1 to Tier-5).`},
-{id:95,src:`Prefinal #25`,q:`Mark, a professional hacker, has targeted a cloud service firm to gain access to critical data and remotely access its intellectual property. He initiates an attack on the MSPs and their customers by using spear-phishing emails with custom-made malware to compromise user accounts and obtain confidential information. Which of the following types of attack did Mark perform?`,o:[`Cloudborne Attack`,`Side-Channel Attack`,`Cloud Hopper Attack`,`Cross-Guest VM Breaches`],a:2,e:`Spear-phishing MSPs and their customers with custom malware is a Cloud Hopper attack.`},
-{id:96,src:`Prefinal #26`,q:`An organization finds it difficult to secure containers due to the numerous tools, images, and registries. Which of the following container security challenges explains this issue?`,o:[`Lack of Visibility`,`Ecosystem Complexity`,`Container Breakout to the Host`,`Noisy Neighboring Containers`],a:1,e:`The sheer number of tools, images, and registries is the Ecosystem Complexity challenge.`},
-{id:97,src:`Prefinal #27`,q:`An organization, CyberSol.org, has decided to develop a microservices application. As it is very difficult to build and maintain the necessary infrastructure for this operation, they purchased a cloud computing service that provides a platform for developing, running, and managing application functionalities. Which of the following cloud computing services is used in the above scenario?`,o:[`Security-as-a-service`,`Platform-as-a-service`,`Function-as-a-service`,`Infrastructure-as-a-service`],a:2,e:`A platform for developing, running, and managing application functionalities without handling infrastructure describes Function-as-a-service.`},
-{id:98,src:`Prefinal #28`,q:`Jane, a third-party security auditor, received an email from one of his client organizations seeking advice on securing corporate data in the cloud environment. Jane suggested a cloud deployment model that provides full control over corporate data and can be managed within the organization. Which of the following cloud deployment models has Jane suggested to the organization?`,o:[`Multi Cloud`,`Public Cloud`,`Private Cloud`,`Community Cloud`],a:2,e:`A Private Cloud gives the organization full control over its data and is managed internally.`},
-{id:99,src:`Prefinal #29`,q:`Which of the following cloud computing services enables subscribers to use on-demand fundamental IT resources, such as computing power, virtualization, data storage, and network?`,o:[`IaaS`,`PaaS`,`IDaaS`,`SECaaS`],a:0,e:`IaaS provides fundamental resources such as compute, virtualization, storage, and network on demand.`},
-{id:100,src:`Prefinal #30`,q:`James, a cloud security architect, was planning to automate the deployment, scaling, and management of containerized applications. He deployed a platform that groups different containers into several logical units for easy management and discovery. Which of the following container management platforms was employed by James?`,o:[`Burp Suite`,`Metasploit`,`Kubernetes`,`Fortify Web Inspect`],a:2,e:`Kubernetes automates deployment, scaling, and management of containerized applications; the others are security testing tools.`},
-{id:101,src:`Prefinal #31`,q:`Multiple teams share the same cloud infrastructure, and management wants resources to be dynamically assigned where needed. Which of the following actions BEST supports this goal?`,o:[`Adopt usage-based billing for cloud resources.`,`Pool and allocate computing resources dynamically.`,`Allow cloud resources to scale up and down automatically.`,`Use a managed platform that handles infrastructure automatically.`],a:1,e:`Resource pooling with dynamic allocation assigns shared resources to teams where they are needed.`},
-/* Prefinal #32 is missing from the source PDF. #33-35 below are copies of Midterm #32-34 (IoT/OT) as they appear in the PDF. */
-{id:102,src:`Prefinal #33`,q:`A smart manufacturing facility experiences multiple unauthorized access attempts through its IoT sensors because it still uses default login credentials. Which of the following should be implemented first to mitigate this issue?`,o:[`Disable the guest network access`,`Install additional temperature sensors`,`Encrypt all data transmissions between devices`,`Change all default usernames and passwords to strong credentials`],a:3,e:`The cause is default credentials, so replacing them with strong ones comes first.`},
-{id:103,src:`Prefinal #34`,q:`Attackers were able to discover and control IoT devices through automatic device discovery features on routers. Which countermeasure would have reduced this risk?`,o:[`Disable the UPnP port on routers`,`Implement IPS and IDS in the network`,`Use VPN architecture for secure communication`,`Patch vulnerabilities and update the device firmware regularly`],a:0,e:`UPnP provides automatic device discovery on routers, so disabling it closes that path.`},
-{id:104,src:`Prefinal #35`,q:`An OT environment contains multiple undocumented controllers, and security teams cannot determine which systems are outdated or unsupported. Which countermeasure should be prioritized first?`,o:[`Upgrade OT hardware`,`Perform periodic audits`,`Maintain an asset register`,`Regularly conduct a risk assessment`],a:2,e:`You cannot protect or assess what is not documented, so an asset register comes first.`},
-/* To add the missing items later, append objects here with ids 105 and up. */
-];
+    /* ===== PREFINAL EXAMINATION (ids 71-105) =====
+    Prefinal entries #32-35 are included below. */
+    {id:71,src:`Prefinal #1`,q:`It is the NIST cloud actor that manages and integrates cloud services for consumers.`,o:[`Cloud Broker`,`Cloud Carrier`,`Cloud Auditor`,`Cloud Provider`],a:0,e:`The Cloud Broker manages, integrates, and negotiates cloud services on behalf of consumers.`},
+    {id:72,src:`Prefinal #2`,q:`This is a feature of containers that allows applications to run across different environments.`,o:[`Security`,`Scalability`,`Robustness`,`Portability and Consistency`],a:3,e:`Portability and Consistency let containerized applications run the same way in different environments.`},
+    {id:73,src:`Prefinal #3`,q:`This is a cloud deployment model operated by a single organization within a corporate firewall.`,o:[`Multi Cloud`,`Public Cloud`,`Private Cloud`,`Community Cloud`],a:2,e:`A Private Cloud is operated by one organization, typically behind its corporate firewall.`},
+    {id:74,src:`Prefinal #4`,q:`This is triggered by managed service providers (MSPs) and their customers using spear-phishing emails with custom malware.`,o:[`Wrapping Attack`,`Cloud Hopper Attack`,`Cloud Cryptojacking`,`Cross-Guest VM Breaches`],a:1,e:`Cloud Hopper attacks target MSPs and their customers with spear-phishing emails and custom malware.`},
+    {id:75,src:`Prefinal #5`,q:`It is an attack where attackers can compromise the cloud by placing a malicious virtual machine near a target cloud server.`,o:[`MITM Attack`,`Cloud Cryptojacking`,`Cloud Hopper Attack`,`Side-channel Attacks`],a:3,e:`Side-channel attacks place a malicious VM next to the target server to extract information.`},
+    {id:76,src:`Prefinal #6`,q:`This cloud computing service provides a platform for developing, running, and managing application functionalities without the complexity of building and maintaining necessary infrastructure (serverless architecture).`,o:[`Security-as-a-service`,`Platform-as-a-service`,`Function-as-a-service`,`Infrastructure-as-a-service`],a:2,e:`"Serverless architecture" describes Function-as-a-service (FaaS), which runs application functions without managing infrastructure.`},
+    {id:77,src:`Prefinal #7`,q:`This occurs due to the vulnerability in a bare-metal cloud server that enables attackers to implant malicious backdoors in its firmware.`,o:[`MITM Attack`,`Cloudborne Attack`,`Cloud Hopper Attack`,`Side-channel Attacks`],a:1,e:`Cloudborne exploits a bare-metal server vulnerability to plant a backdoor in its firmware.`},
+    {id:78,src:`Prefinal #8`,q:`This tier in the container technology architecture operates and manages containers as instructed by the orchestrator.`,o:[`Tier-5: Hosts`,`Tier-3: Registries`,`Tier-1: Developing machines`,`Tier-2: Testing and accreditation systems`],a:0,e:`Tier-5 Hosts run and manage containers as instructed by the orchestrator.`},
+    {id:79,src:`Prefinal #9`,q:`This is a cloud environment that combines two or more cloud deployment models.`,o:[`Multi Cloud`,`Public Cloud`,`Hybrid Cloud`,`Private Cloud`],a:2,e:`A Hybrid Cloud combines two or more deployment models, such as private and public.`},
+    {id:80,src:`Prefinal #10`,q:`This is the unauthorized use of the victim's computer to stealthily mine digital currency.`,o:[`Cloudborne Attack`,`Cloud Cryptojacking`,`Cloud Hopper Attack`,`Cross-Guest VM Breaches`],a:1,e:`Cryptojacking secretly uses a victim's computing resources to mine cryptocurrency.`},
+    {id:81,src:`Prefinal #11`,q:`This is a package for an application that includes all its dependencies.`,o:[`Cluster`,`Container`,`Microservice`,`Virtual Machine`],a:1,e:`A container packages an application together with all its dependencies.`},
+    {id:82,src:`Prefinal #12`,q:`This is a container feature that allows rapid creation and destruction of containers.`,o:[`Security`,`Robustness`,`Cost Effectiveness`,`Portability and Consistency`],a:2,e:`Per the answer key, lightweight containers that can be created and destroyed rapidly make them cost effective.`},
+    {id:83,src:`Prefinal #13`,q:`This cloud-based attack involves an adversary interrupting the SOAP message in the TLS layer, duplicating the body of the message, and sending it to the server as a legitimate user, resulting in intrusion into the cloud and execution of malicious code.`,o:[`Wrapping Attack`,`Cloudborne Attack`,`Cloud Hopper Attack`,`Side-channel Attacks`],a:0,e:`A Wrapping attack duplicates and wraps the SOAP message body to be accepted as a legitimate request.`},
+    {id:84,src:`Prefinal #14`,q:`This tier in the container technology architecture transforms images into containers and deploys containers to hosts.`,o:[`Tier-5: Hosts`,`Tier-3: Registries`,`Tier-4: Orchestrators`,`Tier-2: Testing and accreditation systems`],a:2,e:`Tier-4 Orchestrators turn images into containers and deploy them to hosts; hosts only run the containers.`},
+    {id:85,src:`Prefinal #15`,q:`It is an on-demand delivery of IT capabilities, in which IT infrastructure and applications are provided to subscribers as metered services over networks.`,o:[`Web Hosting`,`Virtualization`,`Cloud Computing`,`Distributed Systems`],a:2,e:`Cloud computing delivers IT capabilities on demand as metered services over a network.`},
+    {id:86,src:`Prefinal #16`,q:`Applications run reliably on different operating systems and cloud platforms without modification. Which of the following container features enables this behavior?`,o:[`Security`,`Scalability`,`Robustness`,`Portability and Consistency`],a:3,e:`Running unchanged across operating systems and cloud platforms is Portability and Consistency.`},
+    {id:87,src:`Prefinal #17`,q:`Sam, a programmer, has developed an application himself and wants to host it in the cloud. He searches for the best cloud service providers to host his application at low-cost maintenance and make it available to users across the globe. Which of the following cloud deployment models would help Sam in the scenario above?`,o:[`Multi Cloud`,`Public Cloud`,`Private Cloud`,`Community Cloud`],a:1,e:`A Public Cloud offers low-cost hosting that is available to users worldwide.`},
+    {id:88,src:`Prefinal #18`,q:`Which of the following cloud services provides a platform for developing, running, and managing application functionality without the complexity of building and maintaining the necessary infrastructure (serverless architecture)?`,o:[`Identity-as-a-service`,`Security-as-a-service`,`Function-as-a-service`,`Infrastructure-as-a-service`],a:2,e:`Serverless architecture is Function-as-a-service (FaaS).`},
+    {id:89,src:`Prefinal #19`,q:`Which of the following countermeasures help administrators secure the cloud network from sidechannel attacks?`,o:[`Check for repeated access attempts to local memory.`,`Do not implement random encryption and decryption.`,`Never implement a virtual firewall in the cloud server backend.`,`Never code the applications and OS components to restrict access to shared resources.`],a:0,e:`Repeated access attempts to local memory can signal a side-channel probe; the other options weaken defenses.`},
+    {id:90,src:`Prefinal #20`,q:`Multiple containers running on the same host compete for CPU and memory resources, degrading performance. Which of the following container security challenges is illustrated?`,o:[`Bypassing Isolation`,`Ecosystem Complexity`,`Compromising secrets`,`Noisy Neighboring Containers`],a:3,e:`Containers competing for shared CPU and memory on one host are Noisy Neighboring Containers.`},
+    {id:91,src:`Prefinal #21`,q:`Which of the following practices can make cloud infrastructure susceptible to man-in-the-cloud attacks?`,o:[`Harden the policies of token expiration.`,`Implement a cloud access security broker (CASB).`,`Ensure encryption keys are stored within the same cloud service.`,`Monitor employee activity to detect any significant signs of abuse of the cloud synchronization token.`],a:2,e:`Storing encryption keys in the same cloud service means one compromise exposes both data and keys; the other options are defenses.`},
+    {id:92,src:`Prefinal #22`,q:`William, a professional hacker, has targeted a deprovisioned bare-metal cloud server that is being sanitized for the next allocation. He exploited a vulnerability in super-micro hardware that allowed him to overwrite the firmware. Then, Williams could directly access the hardware and bypass the security mechanisms whenever the server is deployed to different customers in the future. Which of the following attacks did William perform in the above scenario?`,o:[`MITC Attack`,`Cryptojacking`,`Cloudborne Attack`,`Cloud Hopper Attack`],a:2,e:`Overwriting firmware on a bare-metal server to persist across customers is a Cloudborne attack.`},
+    {id:93,src:`Prefinal #23`,q:`Smith, a professional hacker, was tasked with attacking a target company's cloud server. He placed a malicious virtual machine on the same physical host as the target cloud server. Then he launched timing, data remanence, acoustic cryptanalysis, and power-monitoring attacks to extract cryptographic keys and steal the victim's credentials. Which of the types of attack was performed by Smith?`,o:[`Wrapping Attack`,`Side-channel Attack`,`Cloud Hopper Attack`,`Man-in-the-Cloud attack`],a:1,e:`A co-located VM using timing and power monitoring to extract keys is a Side-channel attack.`},
+    {id:94,src:`Prefinal #24`,q:`Given below is the list of tiers present in container technology architecture:
+    1. Orchestrators
+    2. Hosts
+    3. Developer machines
+    4. Registries
+    5. Testing and accreditation systems
+    Identify the CORRECT order of the tiers.`,o:[`4 -> 3 -> 2 -> 1 -> 5`,`5 -> 1 -> 3 -> 2 -> 4`,`2 -> 3 -> 4 -> 1 -> 5`,`3 -> 5 -> 4 -> 1 -> 2`],a:3,e:`The tiers run Developer machines, Testing and accreditation, Registries, Orchestrators, then Hosts (Tier-1 to Tier-5).`},
+    {id:95,src:`Prefinal #25`,q:`Mark, a professional hacker, has targeted a cloud service firm to gain access to critical data and remotely access its intellectual property. He initiates an attack on the MSPs and their customers by using spear-phishing emails with custom-made malware to compromise user accounts and obtain confidential information. Which of the following types of attack did Mark perform?`,o:[`Cloudborne Attack`,`Side-Channel Attack`,`Cloud Hopper Attack`,`Cross-Guest VM Breaches`],a:2,e:`Spear-phishing MSPs and their customers with custom malware is a Cloud Hopper attack.`},
+    {id:96,src:`Prefinal #26`,q:`An organization finds it difficult to secure containers due to the numerous tools, images, and registries. Which of the following container security challenges explains this issue?`,o:[`Lack of Visibility`,`Ecosystem Complexity`,`Container Breakout to the Host`,`Noisy Neighboring Containers`],a:1,e:`The sheer number of tools, images, and registries is the Ecosystem Complexity challenge.`},
+    {id:97,src:`Prefinal #27`,q:`An organization, CyberSol.org, has decided to develop a microservices application. As it is very difficult to build and maintain the necessary infrastructure for this operation, they purchased a cloud computing service that provides a platform for developing, running, and managing application functionalities. Which of the following cloud computing services is used in the above scenario?`,o:[`Security-as-a-service`,`Platform-as-a-service`,`Function-as-a-service`,`Infrastructure-as-a-service`],a:2,e:`A platform for developing, running, and managing application functionalities without handling infrastructure describes Function-as-a-service.`},
+    {id:98,src:`Prefinal #28`,q:`Jane, a third-party security auditor, received an email from one of his client organizations seeking advice on securing corporate data in the cloud environment. Jane suggested a cloud deployment model that provides full control over corporate data and can be managed within the organization. Which of the following cloud deployment models has Jane suggested to the organization?`,o:[`Multi Cloud`,`Public Cloud`,`Private Cloud`,`Community Cloud`],a:2,e:`A Private Cloud gives the organization full control over its data and is managed internally.`},
+    {id:99,src:`Prefinal #29`,q:`Which of the following cloud computing services enables subscribers to use on-demand fundamental IT resources, such as computing power, virtualization, data storage, and network?`,o:[`IaaS`,`PaaS`,`IDaaS`,`SECaaS`],a:0,e:`IaaS provides fundamental resources such as compute, virtualization, storage, and network on demand.`},
+    {id:100,src:`Prefinal #30`,q:`James, a cloud security architect, was planning to automate the deployment, scaling, and management of containerized applications. He deployed a platform that groups different containers into several logical units for easy management and discovery. Which of the following container management platforms was employed by James?`,o:[`Burp Suite`,`Metasploit`,`Kubernetes`,`Fortify Web Inspect`],a:2,e:`Kubernetes automates deployment, scaling, and management of containerized applications; the others are security testing tools.`},
+    {id:101,src:`Prefinal #31`,q:`Multiple teams share the same cloud infrastructure, and management wants resources to be dynamically assigned where needed. Which of the following actions BEST supports this goal?`,o:[`Adopt usage-based billing for cloud resources.`,`Pool and allocate computing resources dynamically.`,`Allow cloud resources to scale up and down automatically.`,`Use a managed platform that handles infrastructure automatically.`],a:1,e:`Resource pooling with dynamic allocation assigns shared resources to teams where they are needed.`},
+    {id:102,src:`Prefinal #32`,q:`Several containers are deployed on the same host, and one compromised container gains access to the host operating system. Which of the following actions BEST resolves this security risk?`,o:[`Increase logging visibility.`,`Prevent container breakout to the host.`,`Strengthen container isolation mechanisms.`,`Avoid compromising secrets by removing credentials from images.`],a:2,e:`Stronger isolation is the action that stops a compromised container from reaching the host. "Container breakout" is the name of the risk.`},
+    {id:103,src:`Prefinal #33`,q:`A company's cloud-hosted web applications experience frequent outages due to dependency on a single public provider. Which action should the administrator take to minimize future disruptions?`,o:[`Use a private on-premise data center.`,`Increase bandwidth and RAM allocation.`,`Hire more IT personnel to monitor uptime.`,`Adopt a hybrid or multi-cloud deployment.`],a:3,e:`Hybrid or multi-cloud removes the dependency on a single provider.`},
+    {id:104,src:`Prefinal #34`,q:`Security teams cannot detect malicious activity inside containers due to insufficient monitoring tools. Which of the following resolutions BEST addresses this problem?`,o:[`Reduce container count.`,`Improve load balancing.`,`Increase container deployment speed.`,`Avoid compromising secrets by removing credentials from images.`],a:3,e:`Follows the circled answer. None of the choices directly adds monitoring.`},
+    {id:105,src:`Prefinal #35`,q:`Security logs reveal unauthorized access to corporate cloud dashboards due to a cloud hopper attack. Which of the following is the MOST effective immediate measure to secure authentication?`,o:[`Periodic audits`,`Patch web servers`,`Network perimeter security`,`Disable unused ports and services`],a:1,e:`Follows the circled answer. None of the choices directly secures authentication.`},
+    ];
 
-/* ================= ENGINE ================= */
-const STORE = 'it2511_quiz_v1';
-const PREF  = 'it2511_quiz_pref';
-const LET   = ['A','B','C','D','E','F'];
-const byId  = {}; quizData.forEach(q => byId[q.id] = q);
-const $app  = document.getElementById('app');
-let S = null;            // run state
-let screen = 'start';    // start | quiz | summary | review
-let filter = 'all';
-let shufPref = false;
-let timer = null;
+    /* ================= ENGINE ================= */
+    const STORE = 'it2511_quiz_v1';
+    const PREF  = 'it2511_quiz_pref';
+    const LET   = ['A','B','C','D','E','F'];
+    const byId  = {}; quizData.forEach(q => byId[q.id] = q);
+    const $app  = document.getElementById('app');
+    let S = null;            // run state
+    let screen = 'start';    // start | quiz | summary | review
+    let filter = 'all';
+    let shufPref = false;
+    let timer = null;
 
-function el(tag, attrs, ...kids){
-  const n = document.createElement(tag);
-  for (const k in (attrs||{})){
-    const v = attrs[k];
-    if (k === 'class') n.className = v;
-    else if (k === 'text') n.textContent = v;
-    else if (k.slice(0,2) === 'on') n.addEventListener(k.slice(2), v);
-    else if (v !== false && v != null) n.setAttribute(k, v === true ? '' : v);
-  }
-  kids.flat().forEach(c => { if (c != null) n.append(c.nodeType ? c : document.createTextNode(c)); });
-  return n;
-}
-function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
-function save(){ try{ localStorage.setItem(STORE, JSON.stringify(S)); }catch(e){} }
-function loadSaved(){ try{ const r = localStorage.getItem(STORE); return r ? JSON.parse(r) : null; }catch(e){ return null; } }
-function loadPref(){ try{ shufPref = localStorage.getItem(PREF) === 'shuffle'; }catch(e){} }
-function savePref(){ try{ localStorage.setItem(PREF, shufPref ? 'shuffle' : 'original'); }catch(e){} }
-function fmtTime(s){ const h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60; const p=n=>String(n).padStart(2,'0'); return (h?h+':':'') + p(m) + ':' + p(x); }
-function isRight(id){ return S.ans[id] === byId[id].a; }
+    function el(tag, attrs, ...kids){
+    const n = document.createElement(tag);
+    for (const k in (attrs||{})){
+        const v = attrs[k];
+        if (k === 'class') n.className = v;
+        else if (k === 'text') n.textContent = v;
+        else if (k.slice(0,2) === 'on') n.addEventListener(k.slice(2), v);
+        else if (v !== false && v != null) n.setAttribute(k, v === true ? '' : v);
+    }
+    kids.flat().forEach(c => { if (c != null) n.append(c.nodeType ? c : document.createTextNode(c)); });
+    return n;
+    }
+    function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+    function save(){ try{ localStorage.setItem(STORE, JSON.stringify(S)); }catch(e){} }
+    function loadSaved(){ try{ const r = localStorage.getItem(STORE); return r ? JSON.parse(r) : null; }catch(e){ return null; } }
+    function loadPref(){ try{ shufPref = localStorage.getItem(PREF) === 'shuffle'; }catch(e){} }
+    function savePref(){ try{ localStorage.setItem(PREF, shufPref ? 'shuffle' : 'original'); }catch(e){} }
+    function fmtTime(s){ const h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60; const p=n=>String(n).padStart(2,'0'); return (h?h+':':'') + p(m) + ':' + p(x); }
+    function isRight(id){ return S.ans[id] === byId[id].a; }
 
-function validSaved(s){
-  return s && Array.isArray(s.ids) && s.ids.length && s.ids.every(id => byId[id]);
-}
+    function validSaved(s){
+    return s && Array.isArray(s.ids) && s.ids.length && s.ids.every(id => byId[id]);
+    }
 
-function startRun(ids, shuf, label){
-  S = { ids: shuf ? shuffle(ids) : ids.slice(), opts:{}, ans:{}, cur:0, elapsed:0, done:false, shuf:shuf, label:label };
-  S.ids.forEach(id => {
-    const idx = byId[id].o.map((_,i)=>i);
-    S.opts[id] = shuf ? shuffle(idx) : idx;
-  });
-  save(); filter = 'all'; go('quiz');
-}
-
-function go(s){
-  screen = s; clearInterval(timer); timer = null;
-  window.scrollTo(0,0);
-  if (s === 'start') renderStart();
-  if (s === 'quiz'){ renderQuiz(); timer = setInterval(tick, 1000); }
-  if (s === 'summary') renderSummary();
-  if (s === 'review') renderReview();
-}
-function tick(){
-  if (document.hidden || !S || S.done) return;
-  S.elapsed++;
-  const t = document.getElementById('clock'); if (t) t.textContent = fmtTime(S.elapsed);
-  if (S.elapsed % 5 === 0) save();
-}
-
-/* ---------- Start ---------- */
-function renderStart(){
-  const saved = loadSaved();
-  const kids = [
-    el('div',{class:'card'},
-      el('h1',{text:'IT2511 Exam Practice Quiz'}),
-      el('p',{class:'muted',text:'Preliminary, Midterm and Prefinal items. Works offline. Progress saves automatically on this device.'}),
-      el('p',{class:'muted',text:'Items loaded: ' + quizData.length})
-    )
-  ];
-  if (validSaved(saved)){
-    const answered = Object.keys(saved.ans).length;
-    kids.push(el('div',{class:'card'},
-      el('h2',{text: saved.done ? 'Last attempt finished' : 'Quiz in progress'}),
-      el('p',{class:'muted',text: saved.label + ' · ' + answered + ' of ' + saved.ids.length + ' answered'}),
-      el('div',{class:'stack'},
-        saved.done
-          ? el('button',{class:'btn',onclick:()=>{ S=saved; go('summary'); }, text:'See results'})
-          : el('button',{class:'btn',onclick:()=>{ S=saved; go('quiz'); }, text:'Resume quiz'})
-      )
-    ));
-  }
-  const tg = el('div',{class:'toggle',role:'group','aria-label':'Question order'},
-    el('button',{'aria-pressed':String(!shufPref),onclick:()=>{shufPref=false;savePref();renderStart();},text:'Original order'}),
-    el('button',{'aria-pressed':String(shufPref),onclick:()=>{shufPref=true;savePref();renderStart();},text:'Shuffle questions & choices'})
-  );
-  kids.push(el('div',{class:'card'},
-    el('h2',{text:'Start a new quiz'}),
-    tg,
-    el('p',{class:'hint',text: shufPref ? 'Questions and answer choices are randomized so you cannot memorize by position.' : 'Questions and choices appear exactly as in your exam files.'}),
-    el('div',{class:'stack'},
-      el('button',{class:'btn',onclick:()=>{
-        if (validSaved(saved) && !saved.done && !confirm('This replaces your quiz in progress. Start over?')) return;
-        startRun(quizData.map(q=>q.id), shufPref, 'Full quiz');
-      }, text:'Start full quiz (' + quizData.length + ' items)'})
-    )
-  ));
-  $app.replaceChildren(...kids);
-}
-
-/* ---------- Quiz ---------- */
-function renderQuiz(){
-  const total = S.ids.length, id = S.ids[S.cur], q = byId[id];
-  const answered = Object.keys(S.ans).length;
-  const perm = S.opts[id];
-
-  const opts = perm.map((oi, pos) =>
-    el('button',{class:'opt','aria-pressed':String(S.ans[id] === oi),onclick:()=>{ S.ans[id]=oi; save(); renderQuiz(); }},
-      el('span',{class:'k',text:LET[pos]+'.'}), el('span',{text:q.o[oi]}))
-  );
-
-  const grid = el('div',{class:'grid'}, S.ids.map((qid,i)=>
-    el('button',{class:(S.ans[qid]!==undefined?'done ':'')+(i===S.cur?'cur':''),'aria-label':'Go to question '+(i+1),
-      'aria-current': i===S.cur ? 'true' : false, onclick:()=>{ S.cur=i; save(); renderQuiz(); window.scrollTo(0,0); }, text:String(i+1)})));
-
-  const last = S.cur === total-1;
-  const view = [
-    el('div',{class:'top'},
-      el('span',{text:'Question ' + (S.cur+1) + ' of ' + total}),
-      el('span',{text:answered + ' answered'}),
-      el('span',{id:'clock',text:fmtTime(S.elapsed)})),
-    el('div',{class:'bar',role:'progressbar','aria-valuemin':'0','aria-valuemax':String(total),'aria-valuenow':String(answered)},
-      el('div',{style:'width:'+Math.round(answered/total*100)+'%'})),
-    el('div',{class:'card'},
-      el('div',{class:'src',text:S.label + ' · ' + q.src}),
-      el('p',{class:'qtext',text:q.q}),
-      opts),
-    el('div',{class:'nav'},
-      el('button',{class:'btn alt',disabled:S.cur===0,onclick:()=>{S.cur--;save();renderQuiz();window.scrollTo(0,0);},text:'Previous'}),
-      last
-        ? el('button',{class:'btn',onclick:finish,text:'Finish quiz'})
-        : el('button',{class:'btn',onclick:()=>{S.cur++;save();renderQuiz();window.scrollTo(0,0);},text:'Next'})),
-    el('div',{class:'card',style:'margin-top:12px'},
-      el('details',{open:true}, el('summary',{text:'Jump to question'}), grid),
-      el('div',{class:'stack',style:'margin-top:10px'},
-        el('button',{class:'btn alt',onclick:finish,text:'Finish and see score'}),
-        el('button',{class:'btn alt',onclick:()=>go('start'),text:'Save and exit'})))
-  ];
-  $app.replaceChildren(...view);
-}
-function finish(){
-  const left = S.ids.length - Object.keys(S.ans).length;
-  if (left > 0 && !confirm(left + ' question(s) are unanswered and will count as wrong. Finish anyway?')) return;
-  S.done = true; save(); go('summary');
-}
-
-/* ---------- Summary ---------- */
-function renderSummary(){
-  const total = S.ids.length;
-  const right = S.ids.filter(isRight).length;
-  const missed = total - right;
-  const pct = total ? Math.round(right/total*1000)/10 : 0;
-  let cls='review', status='Needs More Review';
-  if (pct >= 80){ cls='ready'; status='Exam Ready'; }
-  else if (pct >= 65){ cls='almost'; status='Almost Ready'; }
-
-  $app.replaceChildren(
-    el('div',{class:'card'},
-      el('p',{class:'muted',text:S.label + ' · ' + (S.shuf ? 'shuffled' : 'original order')}),
-      el('div',{class:'score',text:right + '/' + total}),
-      el('p',{class:'muted',text:'Final raw score'}),
-      el('div',{class:'stats'},
-        el('div',{class:'stat'},el('b',{text:pct + '%'}),'Percentage'),
-        el('div',{class:'stat'},el('b',{text:fmtTime(S.elapsed)}),'Time taken'),
-        el('div',{class:'stat'},el('b',{text:String(missed)}),'Missed')),
-      el('p',{class:'muted',text:'Final Exam Readiness Status'}),
-      el('span',{class:'badge '+cls,text:status})),
-    el('div',{class:'card stack'},
-      el('button',{class:'btn',onclick:()=>{filter='all';go('review');},text:'Review Answers'}),
-      el('button',{class:'btn alt',onclick:()=>startRun(quizData.map(q=>q.id), S.shuf, 'Full quiz'),text:'Retake Full Quiz (' + quizData.length + ' Items)'}),
-      el('button',{class:'btn alt',disabled:missed===0,onclick:()=>startRun(S.ids.filter(id=>!isRight(id)), S.shuf, 'Missed items'),text:'Retake Missed Questions Only (' + missed + ')'}),
-      el('button',{class:'btn alt',onclick:()=>go('start'),text:'Back to start'}))
-  );
-}
-
-/* ---------- Review ---------- */
-function renderReview(){
-  const total = S.ids.length;
-  const right = S.ids.filter(isRight).length, wrong = total - right;
-  const list = S.ids.map((id,i)=>({id,i})).filter(x =>
-    filter==='all' ? true : filter==='wrong' ? !isRight(x.id) : isRight(x.id));
-
-  const fb = (key,label)=>el('button',{'aria-pressed':String(filter===key),onclick:()=>{filter=key;renderReview();},text:label});
-  const items = list.map(({id,i})=>{
-    const q = byId[id], ok = isRight(id), picked = S.ans[id];
-    const rows = S.opts[id].map((oi,pos)=>{
-      const cls = ['ro'];
-      const tags = [];
-      if (picked === oi){ cls.push(ok ? 'pick-ok' : 'pick-bad'); tags.push(el('span',{class:'tag',text:'Your answer'})); }
-      if (oi === q.a){ cls.push('is-ans'); tags.push(el('span',{class:'tag',text:'Correct answer'})); }
-      return el('div',{class:cls.join(' ')}, LET[pos]+'. '+q.o[oi], tags);
+    function startRun(ids, shuf, label){
+    S = { ids: shuf ? shuffle(ids) : ids.slice(), opts:{}, ans:{}, cur:0, elapsed:0, done:false, shuf:shuf, label:label };
+    S.ids.forEach(id => {
+        const idx = byId[id].o.map((_,i)=>i);
+        S.opts[id] = shuf ? shuffle(idx) : idx;
     });
-    return el('div',{class:'card ritem '+(ok?'right':'wrong')},
-      el('div',{class:'src',text:'Question ' + (i+1) + ' · ' + q.src + ' · ' + (picked===undefined ? 'Not answered' : ok ? 'Correct' : 'Wrong')}),
-      el('p',{class:'qtext',text:q.q}), rows,
-      el('div',{class:'why'},el('b',{text:'Why: '}), q.e));
-  });
+    save(); filter = 'all'; go('quiz');
+    }
 
-  $app.replaceChildren(
-    el('div',{class:'card'},
-      el('h2',{text:'Review answers'}),
-      el('div',{class:'filters'},
-        fb('all','All ' + total), fb('wrong','Wrong Only (' + wrong + ')'), fb('right','Correct Only (' + right + ')')),
-      el('button',{class:'btn alt',onclick:()=>go('summary'),text:'Back to results'})),
-    ...(items.length ? items : [el('div',{class:'card',text:'Nothing to show for this filter.'})]),
-    el('button',{class:'btn alt',onclick:()=>go('summary'),text:'Back to results'})
-  );
-}
+    function go(s){
+    screen = s; clearInterval(timer); timer = null;
+    window.scrollTo(0,0);
+    if (s === 'start') renderStart();
+    if (s === 'quiz'){ renderQuiz(); timer = setInterval(tick, 1000); }
+    if (s === 'summary') renderSummary();
+    if (s === 'review') renderReview();
+    }
+    function tick(){
+    if (document.hidden || !S || S.done) return;
+    S.elapsed++;
+    const t = document.getElementById('clock'); if (t) t.textContent = fmtTime(S.elapsed);
+    if (S.elapsed % 5 === 0) save();
+    }
 
-/* ---------- Boot ---------- */
-loadPref();
-(function boot(){
-  const saved = loadSaved();
-  if (validSaved(saved) && !saved.done){ S = saved; go('quiz'); }
-  else go('start');
-})();
-</script>
-</body>
-</html>
+    /* ---------- Start ---------- */
+    function renderStart(){
+    const saved = loadSaved();
+    const kids = [
+        el('div',{class:'card'},
+        el('h1',{text:'IT2511 Exam Practice Quiz'}),
+        el('p',{class:'muted',text:'Preliminary, Midterm and Prefinal items. Works offline. Progress saves automatically on this device.'}),
+        el('p',{class:'muted',text:'Items loaded: ' + quizData.length})
+        )
+    ];
+    if (validSaved(saved)){
+        const answered = Object.keys(saved.ans).length;
+        kids.push(el('div',{class:'card'},
+        el('h2',{text: saved.done ? 'Last attempt finished' : 'Quiz in progress'}),
+        el('p',{class:'muted',text: saved.label + ' · ' + answered + ' of ' + saved.ids.length + ' answered'}),
+        el('div',{class:'stack'},
+            saved.done
+            ? el('button',{class:'btn',onclick:()=>{ S=saved; go('summary'); }, text:'See results'})
+            : el('button',{class:'btn',onclick:()=>{ S=saved; go('quiz'); }, text:'Resume quiz'})
+        )
+        ));
+    }
+    const tg = el('div',{class:'toggle',role:'group','aria-label':'Question order'},
+        el('button',{'aria-pressed':String(!shufPref),onclick:()=>{shufPref=false;savePref();renderStart();},text:'Original order'}),
+        el('button',{'aria-pressed':String(shufPref),onclick:()=>{shufPref=true;savePref();renderStart();},text:'Shuffle questions & choices'})
+    );
+    kids.push(el('div',{class:'card'},
+        el('h2',{text:'Start a new quiz'}),
+        tg,
+        el('p',{class:'hint',text: shufPref ? 'Questions and answer choices are randomized so you cannot memorize by position.' : 'Questions and choices appear exactly as in your exam files.'}),
+        el('div',{class:'stack'},
+        el('button',{class:'btn',onclick:()=>{
+            if (validSaved(saved) && !saved.done && !confirm('This replaces your quiz in progress. Start over?')) return;
+            startRun(quizData.map(q=>q.id), shufPref, 'Full quiz');
+        }, text:'Start full quiz (' + quizData.length + ' items)'})
+        )
+    ));
+    $app.replaceChildren(...kids);
+    }
+
+    /* ---------- Quiz ---------- */
+    function renderQuiz(){
+    const total = S.ids.length, id = S.ids[S.cur], q = byId[id];
+    const answered = Object.keys(S.ans).length;
+    const perm = S.opts[id];
+
+    const opts = perm.map((oi, pos) =>
+        el('button',{class:'opt','aria-pressed':String(S.ans[id] === oi),onclick:()=>{ S.ans[id]=oi; save(); renderQuiz(); }},
+        el('span',{class:'k',text:LET[pos]+'.'}), el('span',{text:q.o[oi]}))
+    );
+
+    const grid = el('div',{class:'grid'}, S.ids.map((qid,i)=>
+        el('button',{class:(S.ans[qid]!==undefined?'done ':'')+(i===S.cur?'cur':''),'aria-label':'Go to question '+(i+1),
+        'aria-current': i===S.cur ? 'true' : false, onclick:()=>{ S.cur=i; save(); renderQuiz(); window.scrollTo(0,0); }, text:String(i+1)})));
+
+    const last = S.cur === total-1;
+    const view = [
+        el('div',{class:'top'},
+        el('span',{text:'Question ' + (S.cur+1) + ' of ' + total}),
+        el('span',{text:answered + ' answered'}),
+        el('span',{id:'clock',text:fmtTime(S.elapsed)})),
+        el('div',{class:'bar',role:'progressbar','aria-valuemin':'0','aria-valuemax':String(total),'aria-valuenow':String(answered)},
+        el('div',{style:'width:'+Math.round(answered/total*100)+'%'})),
+        el('div',{class:'card'},
+        el('div',{class:'src',text:S.label + ' · ' + q.src}),
+        el('p',{class:'qtext',text:q.q}),
+        opts),
+        el('div',{class:'nav'},
+        el('button',{class:'btn alt',disabled:S.cur===0,onclick:()=>{S.cur--;save();renderQuiz();window.scrollTo(0,0);},text:'Previous'}),
+        last
+            ? el('button',{class:'btn',onclick:finish,text:'Finish quiz'})
+            : el('button',{class:'btn',onclick:()=>{S.cur++;save();renderQuiz();window.scrollTo(0,0);},text:'Next'})),
+        el('div',{class:'card',style:'margin-top:12px'},
+        el('details',{open:true}, el('summary',{text:'Jump to question'}), grid),
+        el('div',{class:'stack',style:'margin-top:10px'},
+            el('button',{class:'btn alt',onclick:finish,text:'Finish and see score'}),
+            el('button',{class:'btn alt',onclick:()=>go('start'),text:'Save and exit'})))
+    ];
+    $app.replaceChildren(...view);
+    }
+    function finish(){
+    const left = S.ids.length - Object.keys(S.ans).length;
+    if (left > 0 && !confirm(left + ' question(s) are unanswered and will count as wrong. Finish anyway?')) return;
+    S.done = true; save(); go('summary');
+    }
+
+    /* ---------- Summary ---------- */
+    function renderSummary(){
+    const total = S.ids.length;
+    const right = S.ids.filter(isRight).length;
+    const missed = total - right;
+    const pct = total ? Math.round(right/total*1000)/10 : 0;
+    let cls='review', status='Needs More Review';
+    if (pct >= 80){ cls='ready'; status='Exam Ready'; }
+    else if (pct >= 65){ cls='almost'; status='Almost Ready'; }
+
+    $app.replaceChildren(
+        el('div',{class:'card'},
+        el('p',{class:'muted',text:S.label + ' · ' + (S.shuf ? 'shuffled' : 'original order')}),
+        el('div',{class:'score',text:right + '/' + total}),
+        el('p',{class:'muted',text:'Final raw score'}),
+        el('div',{class:'stats'},
+            el('div',{class:'stat'},el('b',{text:pct + '%'}),'Percentage'),
+            el('div',{class:'stat'},el('b',{text:fmtTime(S.elapsed)}),'Time taken'),
+            el('div',{class:'stat'},el('b',{text:String(missed)}),'Missed')),
+        el('p',{class:'muted',text:'Final Exam Readiness Status'}),
+        el('span',{class:'badge '+cls,text:status})),
+        el('div',{class:'card stack'},
+        el('button',{class:'btn',onclick:()=>{filter='all';go('review');},text:'Review Answers'}),
+        el('button',{class:'btn alt',onclick:()=>startRun(quizData.map(q=>q.id), S.shuf, 'Full quiz'),text:'Retake Full Quiz (' + quizData.length + ' Items)'}),
+        el('button',{class:'btn alt',disabled:missed===0,onclick:()=>startRun(S.ids.filter(id=>!isRight(id)), S.shuf, 'Missed items'),text:'Retake Missed Questions Only (' + missed + ')'}),
+        el('button',{class:'btn alt',onclick:()=>go('start'),text:'Back to start'}))
+    );
+    }
+
+    /* ---------- Review ---------- */
+    function renderReview(){
+    const total = S.ids.length;
+    const right = S.ids.filter(isRight).length, wrong = total - right;
+    const list = S.ids.map((id,i)=>({id,i})).filter(x =>
+        filter==='all' ? true : filter==='wrong' ? !isRight(x.id) : isRight(x.id));
+
+    const fb = (key,label)=>el('button',{'aria-pressed':String(filter===key),onclick:()=>{filter=key;renderReview();},text:label});
+    const items = list.map(({id,i})=>{
+        const q = byId[id], ok = isRight(id), picked = S.ans[id];
+        const rows = S.opts[id].map((oi,pos)=>{
+        const cls = ['ro'];
+        const tags = [];
+        if (picked === oi){ cls.push(ok ? 'pick-ok' : 'pick-bad'); tags.push(el('span',{class:'tag',text:'Your answer'})); }
+        if (oi === q.a){ cls.push('is-ans'); tags.push(el('span',{class:'tag',text:'Correct answer'})); }
+        return el('div',{class:cls.join(' ')}, LET[pos]+'. '+q.o[oi], tags);
+        });
+        return el('div',{class:'card ritem '+(ok?'right':'wrong')},
+        el('div',{class:'src',text:'Question ' + (i+1) + ' · ' + q.src + ' · ' + (picked===undefined ? 'Not answered' : ok ? 'Correct' : 'Wrong')}),
+        el('p',{class:'qtext',text:q.q}), rows,
+        el('div',{class:'why'},el('b',{text:'Why: '}), q.e));
+    });
+
+    $app.replaceChildren(
+        el('div',{class:'card'},
+        el('h2',{text:'Review answers'}),
+        el('div',{class:'filters'},
+            fb('all','All ' + total), fb('wrong','Wrong Only (' + wrong + ')'), fb('right','Correct Only (' + right + ')')),
+        el('button',{class:'btn alt',onclick:()=>go('summary'),text:'Back to results'})),
+        ...(items.length ? items : [el('div',{class:'card',text:'Nothing to show for this filter.'})]),
+        el('button',{class:'btn alt',onclick:()=>go('summary'),text:'Back to results'})
+    );
+    }
+
+    /* ---------- Boot ---------- */
+    loadPref();
+    (function boot(){
+    const saved = loadSaved();
+    if (validSaved(saved) && !saved.done){ S = saved; go('quiz'); }
+    else go('start');
+    })();
+    </script>
+    </body>
+    </html>
