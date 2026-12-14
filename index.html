@@ -107,7 +107,7 @@
 
     <script>
     /* Format: { id, src, q, o:[A,B,C,D], a:index of correct option (0=A,1=B,2=C,3=D), e:short rationale } */
-    const quizData = [
+    const infoAssuranceData = [
     /* ===== PRELIMINARY EXAMINATION (ids 1-35) ===== */
     {id:1,src:`Prelim #1`,q:`This is a Bluetooth attack where oversized ping packets crash the target system.`,o:[`BluePrinting`,`Bluesnarfing`,`Bluesmacking`,`Bluedebugging`],a:2,e:`Bluesmacking is a Bluetooth denial-of-service attack that floods a device with oversized ping packets until it crashes.`},
     {id:2,src:`Prelim #2`,q:`This is the amount of information broadcast over a connection and is measured in terms of "number of bits per second (bps)".`,o:[`Bandwidth`,`Association`,`Access Point`,`Basic Service Set Identifier`],a:0,e:`Bandwidth is the amount of data a connection can carry, measured in bits per second.`},
@@ -227,14 +227,131 @@
     {id:105,src:`Prefinal #35`,q:`Security logs reveal unauthorized access to corporate cloud dashboards due to a cloud hopper attack. Which of the following is the MOST effective immediate measure to secure authentication?`,o:[`Periodic audits`,`Patch web servers`,`Network perimeter security`,`Disable unused ports and services`],a:1,e:`Follows the circled answer. None of the choices directly secures authentication.`},
     ];
 
+    const itsmData = [
+    {id:201,src:`Prelim #1`,q:`These are used to characterize the features of services.`,o:[`ICT Tools`,`Value Chains`,`ITIL Characteristics`,`IHIP Characteristics`],a:3},
+    {id:202,src:`Prelim #2`,q:`This feature deals with the simultaneous nature of production and consumption of services.`,o:[`Intangibility`,`Exclusivity`,`Productivity`,`Inseparability`],a:3},
+    {id:203,src:`Prelim #3`,q:`It is a cloud-based ITSM software with change management tracking and self-generating knowledge base features.`,o:[`Zabbix`,`Zendesk Suite`,`SolarWinds Service Desk`,`SolarWinds Web Help Desk`],a:2},
+    {id:204,src:`Prelim #4`,q:`It is the process of plotting risk against reward.`,o:[`Risk Management`,`Problem Management`,`Service & Validation Testing`,`Service Portfolio Management`],a:0},
+    {id:205,src:`Prelim #5`,q:`It is wherein real action is taken to implement proposed services.`,o:[`Service Design`,`Service Strategy`,`Service Transition`,`Service Operation`],a:2},
+    {id:206,src:`Prelim #6`,q:`It is a popular IT server monitoring tool that is open source and free.`,o:[`Zabbix`,`Zendesk Suite`,`SolarWinds Service Desk`,`SolarWinds Web Help Desk`],a:0},
+    {id:207,src:`Prelim #7`,q:`It focuses on the qualitative capacity of an IT department.`,o:[`Availability Management`,`Supplier Management`,`Capacity Management`,`Request Fulfilment`],a:2},
+    {id:208,src:`Prelim #8`,q:`It comprises the digital and virtual realms of information to create value.`,o:[`Blockchain`,`Value Chain`,`Virtual Value Chain`,`Physical Value Chain`],a:2},
+    {id:209,src:`Prelim #9`,q:`It ensures that the organization knows all commitments, contracts, and other obligations.`,o:[`Risk Management`,`Capacity Management`,`Availability Management`,`Service Level Management`],a:3},
+    {id:210,src:`Prelim #10`,q:`These are communication centers with a single point of contact between a business and its customers.`,o:[`Chatbots`,`Helpdesks`,`Service Desks`,`Web Tool Helpers`],a:2},
+    {id:211,src:`Prelim #11`,q:`It assesses the market and how the organization plans to service it.`,o:[`Service Portfolio`,`Demand Management`,`Business Relationship Management`,`Strategy Management for IT Services`],a:3},
+    {id:212,src:`Prelim #12`,q:`This feature highlights the difficulty of standardizing services.`,o:[`Alignment`,`Compliance`,`Helplessness`,`Heterogeneity`],a:3},
+    {id:213,src:`Prelim #13`,q:`It focuses on identifying customers and understanding their expectations.`,o:[`Availability Management`,`Service Level Management`,`Definition of CSI Initiatives`,`Business Relationship Management`],a:3},
+    {id:214,src:`Prelim #14`,q:`This stage of the Virtual Value Chain opens opportunities for collaboration with customers.`,o:[`Stage 1`,`Stage 2`,`Stage 3`,`Stage 4`],a:2},
+    {id:215,src:`Prelim #15`,q:`It refers to the virtual world of information.`,o:[`Marketplace`,`Marketspace`,`Virtual Value Chain`,`Information Technology`],a:1},
+    {id:216,src:`Prelim #16`,q:`Which of the following statements best describes the break-fix model of a helpdesk tool?`,o:[`It works to prevent incidents in the future.`,`It lets users contact the team if something breaks.`,`It focuses on providing the right solution to the user's needs.`,`It focuses on how the entire support process can be improved.`],a:1},
+    {id:217,src:`Prelim #17`,q:`Which of the following best exemplifies the inseparability of service?`,o:[`An instructor discusses concepts as students listen.`,`Eating a burger in a fast-food restaurant during weekdays.`,`A patron of a massage salon occasionally changes their preferred massage type.`,`A hotel room not booked on Valentine's night has a different offer the next day.`],a:0},
+    {id:218,src:`Prelim #18`,q:`Which of the following implements new IT services while lessening disruptions to existing services?`,o:[`Risk Management`,`Change Management`,`Knowledge Management`,`Compliance Management`],a:1},
+    {id:219,src:`Prelim #19`,q:`Which of the following statements best deals with the reliability of information?`,o:[`Not selling information to third parties.`,`Assigning a team to ensure the validity of information.`,`Ensuring the cloud and data servers are monitored and protected.`,`Educating users of security risks using the Terms and Conditions agreement.`],a:1},
+    {id:220,src:`Prelim #20`,q:`Which of the following best exemplifies the New Services stage of the virtual value chain?`,o:[`PLDT upgrades its internal accounting software.`,`PLDT asks customers to create testimonials.`,`PLDT starts a Home Rewards program for online customers.`,`PLDT gathers more information using its website than physical locations.`],a:2},
+    {id:221,src:`Prelim #21`,q:`Which of the following statements best deals with data security?`,o:[`Not selling information to third parties.`,`Assigning a team to ensure the validity of information.`,`Ensuring the cloud and data servers are monitored and protected.`,`Educating users of security risks using the Terms and Conditions agreement.`],a:2},
+    {id:222,src:`Prelim #22`,q:`Which of the following statements best describes the task-oriented nature of a helpdesk tool?`,o:[`It works to prevent incidents in the future.`,`It lets users contact the team if something breaks.`,`It focuses on providing the right solution to the user's needs.`,`It focuses on how the entire support process can be improved.`],a:2},
+    {id:223,src:`Prelim #23`,q:`Which of the following best exemplifies the New Relationships stage of the virtual value chain?`,o:[`PLDT employs a paperless billing system.`,`PLDT asks customers to create testimonials.`,`PLDT starts a Home Rewards program for online customers.`,`PLDT gathers more information using its website than physical locations.`],a:1},
+    {id:224,src:`Prelim #24`,q:`Which of the following statements is considered a disadvantage of Zabbix?`,o:[`It is centralized.`,`It charges per agent.`,`It has a steep learning curve.`,`It charges per monitored device.`],a:2},
+    {id:225,src:`Prelim #25`,q:`Which of the following is NOT considered a component of the virtual value chain?`,o:[`Gather`,`Organize`,`Distribute`,`Sympathize`],a:3},
+    {id:226,src:`Prelim #26`,q:`Which of the following best exemplifies the heterogeneity of service?`,o:[`An instructor discusses concepts as students listen.`,`Eating a burger in a fast-food restaurant during weekdays.`,`A patron of a massage salon occasionally changes their preferred massage type.`,`A hotel room not booked on Valentine's night has a different offer the next day.`],a:2},
+    {id:227,src:`Prelim #27`,q:`Which of the following statements best describes service design?`,o:[`It defines the services to be offered.`,`It is when ideas begin to take form.`,`It includes substantial contingency plans.`,`It should always result in superior value and quality service.`],a:1},
+    {id:228,src:`Prelim #28`,q:`Which of the following statements best describes a helpdesk tool?`,o:[`It provides long-term solutions.`,`It considers the complete picture in preventing incidents.`,`It can effectively improve the rate of incident resolution.`,`It aims to streamline internal and external communication.`],a:2},
+    {id:229,src:`Prelim #29`,q:`Which of the following is NOT an example of service?`,o:[`Financial Advice`,`Restaurant Food`,`Theater Performance`,`Dentist Appointment`],a:1},
+    {id:230,src:`Prelim #30`,q:`Which of the following statements is NOT TRUE about continual service improvement?`,o:[`It provides a feedback loop.`,`It evaluates and improves all other ITSM processes.`,`It monitors IT infrastructures and supports basic day-to-day tasks.`,`Its initiatives should be defined through service review and process evaluation.`],a:2},
+    {id:231,src:`Prelim #31`,q:`Which of the following best exemplifies the New Knowledge stage of the virtual value chain?`,o:[`PLDT employs a paperless billing system.`,`PLDT asks customers to create testimonials.`,`PLDT starts a Home Rewards program for online customers.`,`PLDT gathers more information using its website than physical locations.`],a:3},
+    {id:232,src:`Prelim #32`,q:`Which of the following reviews all relevant internal and external regulations?`,o:[`Risk Management`,`Change Management`,`Knowledge Management`,`Compliance Management`],a:3},
+    {id:233,src:`Prelim #33`,q:`Which of the following statements best describes service operation?`,o:[`It defines the services to be offered.`,`It is when ideas begin to take form.`,`It is the day-to-day delivery of organization services.`,`It should always result in superior value and quality service.`],a:2},
+    {id:234,src:`Prelim #34`,q:`Which of the following statements is NOT TRUE about IT service management?`,o:[`It is more than day-to-day IT support.`,`It was developed by the Office of Government E-Commerce.`,`It allows organizations to maximize business value using information technology.`,`It demonstrates a set of practices or processes to establish a service management system.`],a:1},
+    {id:235,src:`Prelim #35`,q:`Which of the following statements is NOT a characteristic of a service desk?`,o:[`It is task-oriented.`,`It is process-oriented.`,`It is business-centric.`,`It is a proactive service.`],a:0},
+
+    {id:236,src:`Midterm #1`,q:`This guiding principle is about focusing on what is already available and improving that existing system.`,o:[`Focus on Value`,`Start Where You Are`,`Optimize and Automate`,`Keep it Simple and Practical`],a:1},
+    {id:237,src:`Midterm #2`,q:`This guiding principle reminds organizations not to accomplish everything at once as it can be overwhelming.`,o:[`Progress Iteratively with Feedback`,`Collaborate and Promote Visibility`,`Think and Work Holistically`,`Focus on Value`],a:0},
+    {id:238,src:`Midterm #3`,q:`This ITSM security KPI tracks the number of proactive steps taken that measure existing data security.`,o:[`KPI 1`,`KPI 3`,`KPI 5`,`KPI 6`],a:1},
+    {id:239,src:`Midterm #4`,q:`This guiding principle reminds organizations to not over-complicate anything to be done.`,o:[`Focus on Value`,`Start Where You Are`,`Optimize and Automate`,`Keep it Simple and Practical`],a:3},
+    {id:240,src:`Midterm #5`,q:`It is best described as the most popular framework centered on delivering IT services.`,o:[`DevOps`,`IT Service Management`,`Enterprise Management`,`Information Technology Infrastructure Library`],a:3},
+    {id:241,src:`Midterm #6`,q:`It is considered the heart of DevOps.`,o:[`People`,`Process`,`Operation`,`Technology`],a:0},
+    {id:242,src:`Midterm #7`,q:`It is a modern, cloud-based, and silo-busting IT service management solution.`,o:[`ServiceNow`,`Carolina ITSM`,`Star Group Services`,`Maryland Group Inc.`],a:0},
+    {id:243,src:`Midterm #8`,q:`It is the combination of development and operation teams to deliver an objective.`,o:[`DevOps`,`ITIL Management`,`Organization Structure`,`Development and Operation Management`],a:0},
+    {id:244,src:`Midterm #9`,q:`It aims to get code changes like fixes or configuration changes into production faster and safely.`,o:[`Continuous Delivery`,`Continuous Operation`,`Continuous Integration`,`Continuous Deployment`],a:0},
+    {id:245,src:`Midterm #10`,q:`This DevOps principle is about keeping things simple and not overcomplicating them.`,o:[`Lean`,`Culture`,`Sharing`,`Measurement`],a:0},
+    {id:246,src:`Midterm #11`,q:`This DevOps principle cannot be changed in an instant and would need an overhaul to do so.`,o:[`Culture`,`Sharing`,`Automation`,`Measurement`],a:0},
+    {id:247,src:`Midterm #12`,q:`This DevOps principle leads to collaboration instead of competition and skepticism.`,o:[`Lean`,`Culture`,`Sharing`,`Automation`],a:2},
+    {id:248,src:`Midterm #13`,q:`This guiding principle is about designing services with customer satisfaction in mind.`,o:[`Focus on Value`,`Start Where You Are`,`Optimize and Automate`,`Keep it Simple and Practical`],a:0},
+    {id:249,src:`Midterm #14`,q:`This ITSM security KPI charts the number of security measures that have been implemented.`,o:[`KPI 1`,`KPI 2`,`KPI 4`,`KPI 5`],a:0},
+    {id:250,src:`Midterm #15`,q:`This ITSM security KPI tracks the number of security incidents and them with a specific severity level.`,o:[`KPI 2`,`KPI 3`,`KPI 4`,`KPI 5`],a:2},
+    {id:251,src:`Midterm #16`,q:`Which of the following best strengthens the ITIL principle of progressing iteratively with feedback?`,o:[`Determining what the customers want precisely.`,`Eliminating any process, step, or action that does not add value.`,`Dividing tasks into smaller parts and focusing on each step to assess value.`,`Assessing the strengths of existing systems and using the result as the starting point.`],a:2},
+    {id:252,src:`Midterm #17`,q:`Which of the following is NOT included in the behavioral traits that DevOps seeks to change?`,o:[`Stepping out of the comfort zone to innovate.`,`Staying in control despite struggles with teams.`,`Communicating, collaborating, and developing an affinity with the teams.`,`Taking responsibility for the entire product and not just the task performed.`],a:1},
+    {id:253,src:`Midterm #18`,q:`Which of the following statements best exemplifies KPI 3 of ITSM security?`,o:[`Hiring white-hat hackers to purposely harm the system.`,`Documenting downtimes to explain and support quarterly reports.`,`Putting a higher priority on a malware attack than a blue screen monitor.`,`Recording the time when malware is detected until it is completely cleaned out of the server.`],a:0},
+    {id:254,src:`Midterm #19`,q:`Which of the following statements best exemplifies IT governance in budgetary matters?`,o:[`Setting a threshold for the specific number of trades needed on any given day.`,`Scrutinizing the money to be spent when purchasing new IT resources.`,`Setting a standard for backup redundancy to prevent data calamity.`,`Establishing evaluation points based on specific goals.`],a:1},
+    {id:255,src:`Midterm #20`,q:`Which of the following statements is TRUE about the ITIL V4?`,o:[`It takes different inputs to turn them into defined outputs.`,`ITIL processes and functions are replaced with practices.`,`It defines how the ITIL process is used.`,`Its principles can be likened to cooking.`],a:1},
+    {id:256,src:`Midterm #21`,q:`Which of the following statements best exemplifies IT governance in disaster planning?`,o:[`Setting a threshold for the specific number of trades needed on any given day.`,`Scrutinizing the money to be spent when purchasing new IT resources.`,`Setting a standard for backup redundancy to prevent data calamity.`,`Establishing evaluation points based on specific goals.`],a:2},
+    {id:257,src:`Midterm #22`,q:`Which of the following statements best describes sharing as a DevOps principle?`,o:[`It keeps tabs to feel the reception of the overall software delivery.`,`It enables faster delivery and is crucial for providing rapid feedback.`,`It allows teams to focus and work on things that are easy to comprehend.`,`It can be done through the collaboration of knowledge, experience, and ideas.`],a:3},
+    {id:258,src:`Midterm #23`,q:`Which of the following statements best describes continuous integration in the DevOps process?`,o:[`It focuses more on a complete end-to-end automated approach.`,`It designs the software and is shared across multiple DevOps teams.`,`It needs human intervention to deploy the tested builds into production.`,`It automates anything in the central repository to reduce errors and compile artifacts into organized builds.`],a:3},
+    {id:259,src:`Midterm #24`,q:`Which of the following statements best describes continuous deployment in the DevOps process?`,o:[`It focuses more on a complete end-to-end automated approach.`,`It designs the software and is shared across multiple DevOps teams.`,`It needs human intervention to deploy the tested builds into production.`,`It automates anything in the central repository to reduce errors and compile artifacts into organized builds.`],a:0},
+    {id:260,src:`Midterm #25`,q:`Which of the following benefits did Francis Crick Institute receive by using ServiceNow ITSM?`,o:[`Digitalizing over 80 paper-based processes.`,`Building a track-and-trace application for COVID-19 within 22 days.`,`Increased workflow by 22% and in number of customer requests by 48%.`,`Building a single platform for reporting issues whenever and wherever they want.`],a:0},
+    {id:261,src:`Midterm #26`,q:`Which of the following is NOT part of the ServiceNow ITSM?`,o:[`Communicating, collaborating, and developing an affinity with the teams.`,`Boosting employee satisfaction by enabling employees to solve issues 24/7.`,`Staying connected from anywhere to resolve risky incidents and improve agent productivity by 30%.`,`Making smarter decisions, automating services, and constantly enhancing services in role-based workspaces.`],a:0},
+    {id:262,src:`Midterm #27`,q:`Which of the following statements best exemplifies KPI 2 of ITSM security?`,o:[`Hiring white-hat hackers to purposely harm the system.`,`Documenting downtimes to explain and support quarterly reports.`,`Putting a higher priority on a malware attack than a blue screen monitor.`,`Recording the time when malware is detected until it is completely cleaned out of the server.`],a:1},
+    {id:263,src:`Midterm #28`,q:`Which of the following best strengthens the ITIL principle of keeping it simple and practical?`,o:[`Determining what the customers want precisely.`,`Eliminating any process, step, or action that does not add value.`,`Dividing tasks into smaller parts and focusing on each step to assess value.`,`Assessing the strengths of existing systems and using the result as the starting point.`],a:1},
+    {id:264,src:`Midterm #29`,q:`Which of the following statements best describes measurement as a DevOps principle?`,o:[`It keeps tabs to feel the reception of the overall software delivery.`,`It enables faster delivery and is crucial for providing rapid feedback.`,`It allows teams to focus and work on things that are easy to comprehend.`,`It can be done through the collaboration of knowledge, experience, and ideas.`],a:0},
+    {id:265,src:`Midterm #30`,q:`Which of the following statements best exemplifies KPI 4 of ITSM security?`,o:[`Hiring white-hat hackers to purposely harm the system.`,`Documenting downtimes to explain and support quarterly reports.`,`Putting a higher priority on a malware attack than a blue screen monitor.`,`Recording the time when malware is detected until it is completely cleaned out of the server.`],a:2},
+    {id:266,src:`Midterm #31`,q:`Which of the following statements best describes automation as a DevOps principle?`,o:[`It keeps tabs to feel the reception of the overall software delivery.`,`It enables faster delivery and is crucial for providing rapid feedback.`,`It allows teams to focus and work on things that are easy to comprehend.`,`It can be done through the collaboration of knowledge, experience, and ideas.`],a:1},
+    {id:267,src:`Midterm #32`,q:`Which of the following best strengthens the ITIL principle of focusing on value?`,o:[`Determining what the customers want precisely.`,`Eliminating any process, step, or action that does not add value.`,`Dividing tasks into smaller parts and focusing on each step to assess value.`,`Assessing the strengths of existing systems and using the result as the starting point.`],a:0},
+    {id:268,src:`Midterm #33`,q:`Which of the following statements is NOT TRUE about an ITIL process?`,o:[`It is part of ITIL V3.`,`It can run by itself.`,`It takes different inputs to turn them into defined outputs.`,`It is a set of activities performed after the other to achieve something.`],a:1},
+    {id:269,src:`Midterm #34`,q:`Which of the following statements is NOT TRUE about security in ITSM?`,o:[`It is a highly tricky facet of ITSM.`,`It is difficult to track if it is working or not.`,`It helps the triage and collaboration in ITSM.`,`It can unknowingly prevent various dangerous attacks.`],a:2},
+    {id:270,src:`Midterm #35`,q:`Which of the following statements best exemplifies KPI 5 of ITSM security?`,o:[`Hiring white-hat hackers to purposely harm the system.`,`Documenting downtimes to explain and support quarterly reports.`,`Putting a higher priority on a malware attack than a blue screen monitor.`,`Recording the time when malware is detected until it is completely cleaned out of the server.`],a:3},
+
+    {id:271,src:`Pre-final #1`,q:`It is considered a product for external customers of an IT service.`,o:[`Blackout Plan`,`Financial Report`,`Service Restoration`,`Customizable Webpage Design Palette`],a:3},
+    {id:272,src:`Pre-final #2`,q:`This service culture influence concerns the effort put into play in creating an organization's brand.`,o:[`Operation's Effectiveness`,`How an Organization Is Seen`,`How Operation Learns and Adapts`,`How Employees Feel About the Job`],a:1},
+    {id:273,src:`Pre-final #3`,q:`This IT service market concerns various IT areas including system integration and IT education and training.`,o:[`IT Outsourcing`,`Other IT Services`,`Business Process Outsourcing`,`IT Consulting and Implementation`],a:1},
+    {id:274,src:`Pre-final #4`,q:`This service culture influence concerns the reflection of an organization's core values.`,o:[`Operation's Effectiveness`,`How an Organization Is Seen`,`How Operation Learns and Adapts`,`How Employees Feel About the Job`],a:3},
+    {id:275,src:`Pre-final #5`,q:`This act supports the BPO industry in establishing ecozones and ICT hubs.`,o:[`Special Economic Zone Act`,`Electronic Commerce Law`,`BPO Protection Law`,`Consumer Act`],a:0},
+    {id:276,src:`Pre-final #6`,q:`It covers a range of services used by organizations to create, manage, and deliver information.`,o:[`Economy`,`Infrastructure`,`Business Function`,`IT Services Market`],a:3},
+    {id:277,src:`Pre-final #7`,q:`This company leads Campaign's Southeast Asia's Top 50 brands for 2023.`,o:[`Alorica`,`Lazada`,`Shopee`,`IBM Philippines`],a:2},
+    {id:278,src:`Pre-final #8`,q:`They are responsible for setting the budget for services, qualifying risks, and setting acceptable service levels.`,o:[`Prospects`,`Service Sponsors`,`Service Managers`,`External Customers`],a:1},
+    {id:279,src:`Pre-final #9`,q:`This IT service market is the leading industry in every IT service key player.`,o:[`IT Outsourcing`,`Other IT Services`,`Business Process Outsourcing`,`IT Consulting and Implementation`],a:0},
+    {id:280,src:`Pre-final #10`,q:`It refers to the positive consideration of the importance of understanding good service.`,o:[`Service Model`,`Service Culture`,`Cultural Motivation`,`Service Appreciation`],a:1},
+    {id:281,src:`Pre-final #11`,q:`It is the structure of the production, distribution, and utilization of goods and services.`,o:[`Economy`,`Infrastructure`,`Business Function`,`IT Services Market`],a:0},
+    {id:282,src:`Pre-final #12`,q:`This service culture influence concerns the willingness of an organization to adjust to sudden circumstances.`,o:[`Operation's Effectiveness`,`How an Organization Is Seen`,`How Operation Learns and Adapts`,`How Employees Feel About the Job`],a:2},
+    {id:283,src:`Pre-final #13`,q:`It is the external contracting of IT functions, services, and projects instead of relaying of company-owned resources.`,o:[`IT Outsourcing`,`Other IT Services`,`Business Process Outsourcing`,`IT Consulting and Implementation`],a:0},
+    {id:284,src:`Pre-final #14`,q:`They are all the people or organization units that use the IT services.`,o:[`Service Team`,`External Suppliers`,`Internal Customers`,`IT Service Customers`],a:3},
+    {id:285,src:`Pre-final #15`,q:`It is the transfer of the entire business process from a company to an IT-based third party.`,o:[`IT Outsourcing`,`Other IT Services`,`Business Process Outsourcing`,`IT Consulting and Implementation`],a:2},
+    {id:286,src:`Pre-final #16`,q:`Which of the following statements is best considered a benefit of IT outsourcing?`,o:[`It allows companies to respond to market trends.`,`It can create a workforce amounting to up to 1.44 million.`,`It allows organizations to save internal resources and costs in office space.`,`It covers services that are easily available such as software installation and support.`],a:2},
+    {id:287,src:`Pre-final #17`,q:`Which of the following statements best describes service managers?`,o:[`They are considered the bosses of the team.`,`They oversee advice and execution during a service change.`,`They are vital roles outside the employed people of an organization.`,`They are a party that is directly acquainted with the business side of the company.`],a:1},
+    {id:288,src:`Pre-final #18`,q:`Which of the following statements best exemplifies a supported service?`,o:[`When the IT department becomes aware of its service flaws.`,`When the IT department recognizes competition in the market.`,`When the IT department's resources are deployed to meet the customer's demands.`,`When the IT department produces a product or report that fulfills a customer's needs.`],a:2},
+    {id:289,src:`Pre-final #19`,q:`Which of the following situations best exemplifies business process outsourcing?`,o:[`SM Mall stalls offering phone repairs and password reset.`,`Teleperformance hiring agents for customer service support.`,`HP offshoring service providers in the Philippines for customer support.`,`Accenture offering cloud strategy and design to maximize a company's cloud investment.`],a:1},
+    {id:290,src:`Pre-final #20`,q:`Which of the following is NOT considered an external role in an IT service system?`,o:[`Prospects`,`Service Sponsor`,`External Suppliers`,`IT Service Consumers`],a:1},
+    {id:291,src:`Pre-final #21`,q:`Which of the following best shows the influence of service culture on an operation's effectiveness?`,o:[`A company keeping the core values at the forefront of its day-to-day operation activity.`,`More than 90% of Lazada employees recommend the company as a fantastic workplace.`,`IBM Philippines transitioning to a work-from-home setup during the height of the COVID-19 pandemic.`,`Shopee voted as the brand best optimized for customer experience across all its online and offline touchpoints.`],a:0},
+    {id:292,src:`Pre-final #22`,q:`Which of the following statements is NOT considered a responsibility of service teams?`,o:[`They are front-and-center in service design and delivery.`,`They must track metrics to determine service performance.`,`They must provide IT service contributions and outsourcing services.`,`They must be the first to suggest opportunities for service improvements.`],a:2},
+    {id:293,src:`Pre-final #23`,q:`Which of the following statements is best considered a benefit of IT consulting and implementation?`,o:[`It allows companies to respond to market trends.`,`It can create a workforce amounting to up to 1.44 million.`,`It allows organizations to save internal resources and costs in office space.`,`It covers services that are easily available such as software installation and support.`],a:0},
+    {id:294,src:`Pre-final #24`,q:`Which of the following situations best exemplifies IT outsourcing?`,o:[`SM Mall stalls offering phone repairs and password reset.`,`Teleperformance hiring agents for customer service support.`,`HP offshoring service providers in the Philippines for customer support.`,`Accenture offering cloud strategy and design to maximize a company's cloud investment.`],a:2},
+    {id:295,src:`Pre-final #25`,q:`Which of the following is NOT considered a BPO company?`,o:[`Sutherland Global Services`,`Concentrix`,`Alorica`,`HP`],a:3},
+    {id:296,src:`Pre-final #26`,q:`Which of the following statements is NOT TRUE about service culture?`,o:[`It is used to guide an ITIL inspection.`,`It is not just how customers are treated.`,`It allows organizations to think of how service can be improved.`,`It is the appreciation for giving good service to internal and external customers.`],a:0},
+    {id:297,src:`Pre-final #27`,q:`Which of the following statements is NOT considered a responsibility of service managers?`,o:[`They must know the IT department's capabilities.`,`They must understand business events beyond IT.`,`They must decide how ITIL guidance can be best integrated.`,`They must keep the prospects well-informed with relevant data.`],a:3},
+    {id:298,src:`Pre-final #28`,q:`Which of the following situations best exemplifies services under the Other IT Services industry?`,o:[`SM Mall stalls offering phone repairs and password reset.`,`Teleperformance hiring agents for customer service support.`,`HP offshoring service providers in the Philippines for customer support.`,`Accenture offering cloud strategy and design to maximize a company's cloud investment.`],a:0},
+    {id:299,src:`Pre-final #29`,q:`Which of the following best shows the influence of service culture on how an operation learns and adapts?`,o:[`A company keeping the core values at the forefront of its day-to-day operation activity.`,`More than 90% of Lazada employees recommend the company as a fantastic workplace.`,`IBM Philippines transitioning to a work-from-home setup during the height of the COVID-19 pandemic.`,`Shopee voted as the brand best optimized for customer experience across all its online and offline touchpoints.`],a:2},
+    {id:300,src:`Pre-final #30`,q:`Which of the following is NOT part of a service manager's understanding of customer experience?`,o:[`Knowing the service used`,`Knowing the service cost`,`Knowing the people involved`,`Knowing the expected service and its delivery`],a:1},
+    {id:301,src:`Pre-final #31`,q:`Which of the Top 5 Global IT Service Players has the least projected revenue in the BPO industry for 2023, according to Statista?`,o:[`Japan`,`China`,`Germany`,`United Kingdom`],a:2},
+    {id:302,src:`Pre-final #32`,q:`Which of the following best shows the influence of service culture on how an organization is seen?`,o:[`A company keeping the core values at the forefront of its day-to-day operation activity.`,`More than 90% of Lazada employees recommend the company as a fantastic workplace.`,`IBM Philippines transitioning to a work-from-home setup during the height of the COVID-19 pandemic.`,`Shopee voted as the brand best optimized for customer experience across all its online and offline touchpoints.`],a:3},
+    {id:303,src:`Pre-final #33`,q:`Which of the following statements best displays the role of service managers in incident management?`,o:[`They are responsible for qualifying associated risks.`,`They restore the service as soon as incidents happen.`,`They ensure that the service remains effective after implementation.`,`They ensure a blackout plan in case the changes begin to compromise existing services.`],a:1},
+    {id:304,src:`Pre-final #34`,q:`Which of the Top 5 Global IT Service Players have the same project revenues in the IT consulting and implementation industry for 2023 according to Statista?`,o:[`Japan and China`,`Japan and Germany`,`United Kingdom and China`,`United States and Philippines`],a:1},
+    {id:305,src:`Pre-final #35`,q:`Which of the following situations best exemplifies IT consulting and implementation?`,o:[`SM Mall stalls offering phone repairs and password reset.`,`Teleperformance hiring agents for customer service support.`,`HP offshoring service providers in the Philippines for customer support.`,`Accenture offering cloud strategy and design to maximize a company's cloud investment.`],a:3}
+    ];
+    itsmData.forEach(q => q.e = `Correct answer: ${q.o[q.a]}`);
+
     /* ================= ENGINE ================= */
     const STORE = 'it2511_quiz_v1';
     const PREF  = 'it2511_quiz_pref';
     const LET   = ['A','B','C','D','E','F'];
-    const byId  = {}; quizData.forEach(q => byId[q.id] = q);
+    const units = {
+        'Info Assurance': infoAssuranceData,
+        'ITSM': itsmData
+    };
+    const byId = {};
+    Object.values(units).flat().forEach(q => byId[q.id] = q);
     const $app  = document.getElementById('app');
     let S = null;            // run state
     let screen = 'start';    // start | quiz | summary | review
+    let activeUnit = '';
     let filter = 'all';
     let shufPref = false;
     let timer = null;
@@ -252,19 +369,23 @@
     return n;
     }
     function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
-    function save(){ try{ localStorage.setItem(STORE, JSON.stringify(S)); }catch(e){} }
-    function loadSaved(){ try{ const r = localStorage.getItem(STORE); return r ? JSON.parse(r) : null; }catch(e){ return null; } }
+    function save(){ try{ localStorage.setItem(S.unit === 'ITSM' ? STORE + '_itsm_v2' : STORE, JSON.stringify(S)); }catch(e){} }
+    function loadSaved(unit){ try{ const r = localStorage.getItem(unit === 'ITSM' ? STORE + '_itsm_v2' : STORE); return r ? JSON.parse(r) : null; }catch(e){ return null; } }
     function loadPref(){ try{ shufPref = localStorage.getItem(PREF) === 'shuffle'; }catch(e){} }
     function savePref(){ try{ localStorage.setItem(PREF, shufPref ? 'shuffle' : 'original'); }catch(e){} }
     function fmtTime(s){ const h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60; const p=n=>String(n).padStart(2,'0'); return (h?h+':':'') + p(m) + ':' + p(x); }
     function isRight(id){ return S.ans[id] === byId[id].a; }
 
     function validSaved(s){
-    return s && Array.isArray(s.ids) && s.ids.length && s.ids.every(id => byId[id]);
+    if (!s || typeof s.unit !== 'string' || !Object.prototype.hasOwnProperty.call(units,s.unit)) return false;
+    const data = units[s.unit];
+    return Array.isArray(s.ids) && s.ids.length &&
+        (s.unit !== 'ITSM' || s.dataVersion === 2) &&
+        s.ids.every(id => data.some(q => q.id === id));
     }
 
     function startRun(ids, shuf, label){
-    S = { ids: shuf ? shuffle(ids) : ids.slice(), opts:{}, ans:{}, cur:0, elapsed:0, done:false, shuf:shuf, label:label };
+    S = { unit:activeUnit, dataVersion:activeUnit === 'ITSM' ? 2 : 1, ids: shuf ? shuffle(ids) : ids.slice(), opts:{}, ans:{}, cur:0, elapsed:0, done:false, shuf:shuf, label:label };
     S.ids.forEach(id => {
         const idx = byId[id].o.map((_,i)=>i);
         S.opts[id] = shuf ? shuffle(idx) : idx;
@@ -289,40 +410,55 @@
 
     /* ---------- Start ---------- */
     function renderStart(){
-    const saved = loadSaved();
-    const kids = [
-        el('div',{class:'card'},
+    const saved = activeUnit ? loadSaved(activeUnit) : null;
+    const kids = [el('div',{class:'card'},
         el('h1',{text:'IT2511 Exam Practice Quiz'}),
-        el('p',{class:'muted',text:'Preliminary, Midterm and Prefinal items. Works offline. Progress saves automatically on this device.'}),
-        el('p',{class:'muted',text:'Items loaded: ' + quizData.length})
-        )
-    ];
-    if (validSaved(saved)){
+        el('p',{class:'muted',text:'Select a unit to begin. Works offline and saves progress on this device.'})
+    )];
+
+    if (!activeUnit){
+        kids.push(el('div',{class:'card'},
+            el('h2',{text:'Choose a unit'}),
+            el('div',{class:'stack'},
+                el('button',{class:'btn',onclick:()=>{activeUnit='Info Assurance';renderStart();},text:'Info Assurance'}),
+                el('button',{class:'btn alt',onclick:()=>{activeUnit='ITSM';renderStart();},text:'ITSM'}))
+        ));
+        $app.replaceChildren(...kids);
+        return;
+    }
+
+    kids.push(el('div',{class:'card'},
+        el('h2',{text:activeUnit}),
+        el('p',{class:'muted',text:'Items loaded: ' + units[activeUnit].length})
+    ));
+
+    if (validSaved(saved) && saved.unit === activeUnit){
         const answered = Object.keys(saved.ans).length;
         kids.push(el('div',{class:'card'},
-        el('h2',{text: saved.done ? 'Last attempt finished' : 'Quiz in progress'}),
-        el('p',{class:'muted',text: saved.label + ' · ' + answered + ' of ' + saved.ids.length + ' answered'}),
-        el('div',{class:'stack'},
-            saved.done
-            ? el('button',{class:'btn',onclick:()=>{ S=saved; go('summary'); }, text:'See results'})
-            : el('button',{class:'btn',onclick:()=>{ S=saved; go('quiz'); }, text:'Resume quiz'})
-        )
+            el('h2',{text:saved.done ? 'Last attempt finished' : 'Quiz in progress'}),
+            el('p',{class:'muted',text:saved.label + ' · ' + answered + ' of ' + saved.ids.length + ' answered'}),
+            el('div',{class:'stack'},
+                saved.done
+                    ? el('button',{class:'btn',onclick:()=>{S=saved;go('summary');},text:'See results'})
+                    : el('button',{class:'btn',onclick:()=>{S=saved;go('quiz');},text:'Resume quiz'}))
         ));
     }
+
     const tg = el('div',{class:'toggle',role:'group','aria-label':'Question order'},
         el('button',{'aria-pressed':String(!shufPref),onclick:()=>{shufPref=false;savePref();renderStart();},text:'Original order'}),
         el('button',{'aria-pressed':String(shufPref),onclick:()=>{shufPref=true;savePref();renderStart();},text:'Shuffle questions & choices'})
     );
+    const data = units[activeUnit];
     kids.push(el('div',{class:'card'},
         el('h2',{text:'Start a new quiz'}),
         tg,
-        el('p',{class:'hint',text: shufPref ? 'Questions and answer choices are randomized so you cannot memorize by position.' : 'Questions and choices appear exactly as in your exam files.'}),
+        el('p',{class:'hint',text:shufPref ? 'Questions and answer choices are randomized so you cannot memorize by position.' : 'Questions and choices appear exactly as in your exam files.'}),
         el('div',{class:'stack'},
-        el('button',{class:'btn',onclick:()=>{
-            if (validSaved(saved) && !saved.done && !confirm('This replaces your quiz in progress. Start over?')) return;
-            startRun(quizData.map(q=>q.id), shufPref, 'Full quiz');
-        }, text:'Start full quiz (' + quizData.length + ' items)'})
-        )
+            el('button',{class:'btn',onclick:()=>{
+                if (validSaved(saved) && saved.unit === activeUnit && !saved.done && !confirm('This replaces your quiz in progress. Start over?')) return;
+                startRun(data.map(q=>q.id), shufPref, activeUnit + ' · Full quiz');
+            },text:'Start full quiz (' + data.length + ' items)'}),
+            el('button',{class:'btn alt',onclick:()=>{activeUnit='';renderStart();},text:'Back to units'}))
     ));
     $app.replaceChildren(...kids);
     }
@@ -360,13 +496,13 @@
     const last = S.cur === total-1;
     const view = [
         el('div',{class:'top'},
-        el('span',{text:'Question ' + (S.cur+1) + ' of ' + total}),
+        el('span',{text:S.unit + ' · Question ' + (S.cur+1) + ' of ' + total}),
         el('span',{text:answered + ' answered'}),
         el('span',{id:'clock',text:fmtTime(S.elapsed)})),
         el('div',{class:'bar',role:'progressbar','aria-valuemin':'0','aria-valuemax':String(total),'aria-valuenow':String(answered)},
         el('div',{style:'width:'+Math.round(answered/total*100)+'%'})),
         el('div',{class:'card'},
-        el('div',{class:'src',text:S.label + ' · ' + q.src}),
+        el('div',{class:'src',text:S.unit + ' · ' + q.src}),
         el('p',{class:'qtext',text:q.q}),
         opts,
         feedback),
@@ -401,7 +537,7 @@
 
     $app.replaceChildren(
         el('div',{class:'card'},
-        el('p',{class:'muted',text:S.label + ' · ' + (S.shuf ? 'shuffled' : 'original order')}),
+        el('p',{class:'muted',text:S.unit + ' · ' + (S.shuf ? 'shuffled' : 'original order')}),
         el('div',{class:'score',text:right + '/' + total}),
         el('p',{class:'muted',text:'Final raw score'}),
         el('div',{class:'stats'},
@@ -412,9 +548,9 @@
         el('span',{class:'badge '+cls,text:status})),
         el('div',{class:'card stack'},
         el('button',{class:'btn',onclick:()=>{filter='all';go('review');},text:'Review Answers'}),
-        el('button',{class:'btn alt',onclick:()=>startRun(quizData.map(q=>q.id), S.shuf, 'Full quiz'),text:'Retake Full Quiz (' + quizData.length + ' Items)'}),
-        el('button',{class:'btn alt',disabled:missed===0,onclick:()=>startRun(S.ids.filter(id=>!isRight(id)), S.shuf, 'Missed items'),text:'Retake Missed Questions Only (' + missed + ')'}),
-        el('button',{class:'btn alt',onclick:()=>go('start'),text:'Back to start'}))
+        el('button',{class:'btn alt',onclick:()=>startRun(units[S.unit].map(q=>q.id), S.shuf, S.unit + ' · Full quiz'),text:'Retake Full Quiz (' + units[S.unit].length + ' Items)'}),
+        el('button',{class:'btn alt',disabled:missed===0,onclick:()=>startRun(S.ids.filter(id=>!isRight(id)), S.shuf, S.unit + ' · Missed items'),text:'Retake Missed Questions Only (' + missed + ')'}),
+        el('button',{class:'btn alt',onclick:()=>{activeUnit='';go('start');},text:'Back to Units'}))
     );
     }
 
@@ -455,9 +591,8 @@
     /* ---------- Boot ---------- */
     loadPref();
     (function boot(){
-    const saved = loadSaved();
-    if (validSaved(saved) && !saved.done){ S = saved; go('quiz'); }
-    else go('start');
+    activeUnit = '';
+    go('start');
     })();
     </script>
     </body>
