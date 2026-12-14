@@ -227,6 +227,52 @@
     {id:105,src:`Prefinal #35`,q:`Security logs reveal unauthorized access to corporate cloud dashboards due to a cloud hopper attack. Which of the following is the MOST effective immediate measure to secure authentication?`,o:[`Periodic audits`,`Patch web servers`,`Network perimeter security`,`Disable unused ports and services`],a:1,e:`Follows the circled answer. None of the choices directly secures authentication.`},
     ];
 
+    const REVIEWER_TITLE = 'Reviewer for EC-Council Example Questions';
+    const infoAssuranceReviewerAnswers = [
+    {id:106,src:`Quiz Summary #1`,q:`Communication standard also known as WiMAX designed to provide multiple PHY and MAC options.`,answer:`802.16`},
+    {id:107,src:`Quiz Summary #2`,q:`Bluetooth attack where Miguel exploited Bluetooth features to gain remote access without the victim's knowledge and performed a backdoor attack.`,answer:`Bluesnarfing`},
+    {id:108,src:`Quiz Summary #3`,q:`Web application vulnerability involving a logic flaw that provided visibility into the source code.`,answer:`Command Injection`},
+    {id:109,src:`Quiz Summary #4`,q:`Attack where Lee sent one character at a time and measured password authentication completion time to recover the target password.`,answer:`Side-channel attack`},
+    {id:110,src:`Quiz Summary #5`,q:`Attack in which an attacker gains remote access to a target Bluetooth-enabled device without the victim's awareness.`,answer:`Bluebugging`},
+    {id:111,src:`Quiz Summary #6`,q:`Malware type employed by Millie that consumes server memory and network bandwidth when triggered, overloading the target server.`,answer:`Worm`},
+    {id:112,src:`Quiz Summary #7`,q:`Attack where Toby sent specially crafted requests to a public server to bypass a local firewall and access an internal server.`,answer:`SSRF attack`},
+    {id:113,src:`Quiz Summary #8`,q:`Phase of hacking where Anthony added a malicious script in production that holds persistence on the network.`,answer:`Maintaining access`},
+    {id:114,src:`Quiz Summary #9`,q:`Insider category for Patricia, a fired ex-employee who sought revenge against the company using her knowledge of its network topology.`,answer:`Malicious insider`},
+    {id:115,src:`Quiz Summary #10`,q:`Penetration testing strategy followed by Mario when provided with network topology documents, asset inventory, and valuation information.`,answer:`White-box testing`},
+    {id:116,src:`Quiz Summary #11`,q:`IoT architecture layer responsible for delivering services to users across sectors such as building, industrial, manufacturing, automobile, security, and healthcare.`,answer:`Application layer`},
+    {id:117,src:`Quiz Summary #12`,q:`Attack where Cole flooded a DHCP server with spoofed MAC addresses to exhaust IP address allocation for valid users.`,answer:`DHCP starvation attack`},
+    {id:118,src:`Quiz Summary #13`,q:`Attack where Taylor set up a wireless router advertising a spoofed SSID on an organization's premises to lure victims and sniff their traffic.`,answer:`Rogue AP attack`},
+    {id:119,src:`Quiz Summary #14`,q:`Attack where Chris used a predefined word list file and an automated tool to test password combinations against a target web server.`,answer:`Dictionary attack`},
+    {id:120,src:`Quiz Summary #15`,q:`Attack where an attacker injects an additional malicious SQL query into an original query so the DBMS executes multiple queries.`,answer:`Piggybacked query`},
+    {id:121,src:`Quiz Summary #16`,q:`Attack where Gab ranked possible passwords from high to low probability for valid customer accounts and keyed them in until finding a match.`,answer:`Password guessing`},
+    {id:122,src:`Quiz Summary #17`,q:`Cloud computing threat arising from authentication vulnerabilities, user-provisioning/de-provisioning flaws, hypervisor vulnerabilities, unclear roles, and misconfigurations.`,answer:`Privilege escalation`},
+    {id:123,src:`Quiz Summary #18`,q:`Web application threat that Stevie mitigated by implementing multi-factor authentication and storing credentials as hashes.`,answer:`Broken authentication`},
+    {id:124,src:`Quiz Summary #19`,q:`Bluetooth attack where Trevor exploited a vulnerability in the Object EXchange (OBEX) protocol to steal stored data from a victim's device.`,answer:`Bluesnarfing`},
+    {id:125,src:`Quiz Summary #20`,q:`Practice that makes web applications vulnerable to SQL injection attacks.`,answer:`Accept entries that contain binary data, escape sequences, and comment characters`},
+    {id:126,src:`Quiz Summary #21`,q:`Mobile risk category covering binary patching, local resource modification, method hooking, method swizzling, and dynamic memory modification.`,answer:`Code tampering`},
+    {id:127,src:`Quiz Summary #22`,q:`Encryption algorithm used in the WPA2 protocol for wireless communication.`,answer:`AES-CCMP`},
+    {id:128,src:`Quiz Summary #23`,q:`Countermeasure that helps security professionals defend against IoT attacks.`,answer:`Disable Telnet (port 23)`},
+    {id:129,src:`Quiz Summary #24`,q:`Bluetooth attack where an attacker sends unsolicited messages without the recipient's consent, similar to email spamming.`,answer:`Bluejacking`},
+    {id:130,src:`Quiz Summary #25`,q:`DoS/DDoS attack where John sent fraudulent hardware updates containing malicious code to take over Steve's machine.`,answer:`Permanent DoS (PDoS)`},
+    {id:131,src:`Quiz Summary #26`,q:`Target employee role from whom a social engineer can gather critical information such as admin passwords and OS versions.`,answer:`System administrators`},
+    {id:132,src:`Quiz Summary #27`,q:`BYOD risk demonstrated when Alexa connected to public Wi-Fi at a cafeteria and emailed project modification files.`,answer:`Sharing confidential data on unsecured networks`},
+    {id:133,src:`Quiz Summary #28`,q:`Identity theft where a perpetrator combines a stolen Social Security number with fake names, birth dates, and addresses to build a new identity.`,answer:`Synthetic Identity Theft`},
+    {id:134,src:`Quiz Summary #29`,q:`Attack performed on Rina when clicking an online link triggered numerous unclosable virus warning pop-up windows.`,answer:`Hoax Letter`},
+    {id:135,src:`Quiz Summary #30`,q:`Human behavior exploited when customers downloaded Ross's malicious anti-malware after reading fake testimonials on his website.`,answer:`Social Proof`}
+    ];
+    const reviewerAnswerPool = infoAssuranceReviewerAnswers.map(q => q.answer);
+    const infoAssuranceReviewerData = infoAssuranceReviewerAnswers.map((q,index) => {
+        const distractors = [];
+        for (let offset=1; distractors.length<3 && offset<reviewerAnswerPool.length; offset++){
+            const distractor = reviewerAnswerPool[(index+offset)%reviewerAnswerPool.length];
+            if (distractor !== q.answer && !distractors.includes(distractor)) distractors.push(distractor);
+        }
+        const answerIndex = (index*7 + q.answer.length*3)%4;
+        const options = distractors.slice();
+        options.splice(answerIndex,0,q.answer);
+        return {...q,o:options,a:answerIndex,e:`Correct answer: ${q.answer}`};
+    });
+
     const itsmData = [
     {id:201,src:`Prelim #1`,q:`These are used to characterize the features of services.`,o:[`ICT Tools`,`Value Chains`,`ITIL Characteristics`,`IHIP Characteristics`],a:3},
     {id:202,src:`Prelim #2`,q:`This feature deals with the simultaneous nature of production and consumption of services.`,o:[`Intangibility`,`Exclusivity`,`Productivity`,`Inseparability`],a:3},
@@ -347,7 +393,7 @@
         'ITSM': itsmData
     };
     const byId = {};
-    Object.values(units).flat().forEach(q => byId[q.id] = q);
+    [...Object.values(units).flat(), ...infoAssuranceReviewerData].forEach(q => byId[q.id] = q);
     const $app  = document.getElementById('app');
     let S = null;            // run state
     let screen = 'start';    // start | quiz | summary | review
@@ -369,23 +415,32 @@
     return n;
     }
     function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
-    function save(){ try{ localStorage.setItem(S.unit === 'ITSM' ? STORE + '_itsm_v2' : STORE, JSON.stringify(S)); }catch(e){} }
-    function loadSaved(unit){ try{ const r = localStorage.getItem(unit === 'ITSM' ? STORE + '_itsm_v2' : STORE); return r ? JSON.parse(r) : null; }catch(e){ return null; } }
+    function storageKey(unit,quizKey){
+    if (unit === 'ITSM') return STORE + '_itsm_v2';
+    if (quizKey === 'reviewer') return STORE + '_ia_eccouncil_v1';
+    return STORE;
+    }
+    function save(){ try{ localStorage.setItem(storageKey(S.unit,S.quizKey), JSON.stringify(S)); }catch(e){} }
+    function loadSaved(unit,quizKey){ try{ const r = localStorage.getItem(storageKey(unit,quizKey)); return r ? JSON.parse(r) : null; }catch(e){ return null; } }
     function loadPref(){ try{ shufPref = localStorage.getItem(PREF) === 'shuffle'; }catch(e){} }
     function savePref(){ try{ localStorage.setItem(PREF, shufPref ? 'shuffle' : 'original'); }catch(e){} }
     function fmtTime(s){ const h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60; const p=n=>String(n).padStart(2,'0'); return (h?h+':':'') + p(m) + ':' + p(x); }
     function isRight(id){ return S.ans[id] === byId[id].a; }
+    function dataFor(unit,quizKey){ return unit === 'Info Assurance' && quizKey === 'reviewer' ? infoAssuranceReviewerData : units[unit]; }
+    function quizTitle(run){ return run.quizKey === 'reviewer' ? REVIEWER_TITLE : run.unit; }
 
     function validSaved(s){
     if (!s || typeof s.unit !== 'string' || !Object.prototype.hasOwnProperty.call(units,s.unit)) return false;
-    const data = units[s.unit];
+    const quizKey = s.quizKey || 'main';
+    if ((quizKey !== 'main' && quizKey !== 'reviewer') || (quizKey === 'reviewer' && s.unit !== 'Info Assurance') || (s.unit === 'ITSM' && quizKey !== 'main')) return false;
+    const data = dataFor(s.unit,quizKey);
     return Array.isArray(s.ids) && s.ids.length &&
         (s.unit !== 'ITSM' || s.dataVersion === 2) &&
         s.ids.every(id => data.some(q => q.id === id));
     }
 
-    function startRun(ids, shuf, label){
-    S = { unit:activeUnit, dataVersion:activeUnit === 'ITSM' ? 2 : 1, ids: shuf ? shuffle(ids) : ids.slice(), opts:{}, ans:{}, cur:0, elapsed:0, done:false, shuf:shuf, label:label };
+    function startRun(ids, shuf, label,quizKey='main'){
+    S = { unit:activeUnit, quizKey:quizKey, dataVersion:activeUnit === 'ITSM' ? 2 : 1, ids: shuf ? shuffle(ids) : ids.slice(), opts:{}, ans:{}, cur:0, elapsed:0, done:false, shuf:shuf, label:label };
     S.ids.forEach(id => {
         const idx = byId[id].o.map((_,i)=>i);
         S.opts[id] = shuf ? shuffle(idx) : idx;
@@ -410,7 +465,6 @@
 
     /* ---------- Start ---------- */
     function renderStart(){
-    const saved = activeUnit ? loadSaved(activeUnit) : null;
     const kids = [el('div',{class:'card'},
         el('h1',{text:'IT2511 Exam Practice Quiz'}),
         el('p',{class:'muted',text:'Select a unit to begin. Works offline and saves progress on this device.'})
@@ -427,37 +481,52 @@
         return;
     }
 
+    const choices = activeUnit === 'Info Assurance'
+        ? [
+            {key:'main',title:'Info Assurance',data:infoAssuranceData},
+            {key:'reviewer',title:REVIEWER_TITLE,data:infoAssuranceReviewerData}
+        ]
+        : [{key:'main',title:activeUnit,data:units[activeUnit]}];
     kids.push(el('div',{class:'card'},
         el('h2',{text:activeUnit}),
-        el('p',{class:'muted',text:'Items loaded: ' + units[activeUnit].length})
+        el('p',{class:'muted',text:activeUnit === 'Info Assurance'
+            ? 'Info Assurance quiz: ' + infoAssuranceData.length + ' items · EC-Council reviewer: ' + infoAssuranceReviewerData.length + ' items'
+            : 'Items loaded: ' + units[activeUnit].length})
     ));
 
-    if (validSaved(saved) && saved.unit === activeUnit){
+    choices.forEach(choice => {
+        const saved = loadSaved(activeUnit,choice.key);
+        if (!validSaved(saved) || saved.unit !== activeUnit || (saved.quizKey || 'main') !== choice.key) return;
         const answered = Object.keys(saved.ans).length;
         kids.push(el('div',{class:'card'},
-            el('h2',{text:saved.done ? 'Last attempt finished' : 'Quiz in progress'}),
+            el('h2',{text:choice.title + ' · ' + (saved.done ? 'Last attempt finished' : 'Quiz in progress')}),
             el('p',{class:'muted',text:saved.label + ' · ' + answered + ' of ' + saved.ids.length + ' answered'}),
             el('div',{class:'stack'},
                 saved.done
                     ? el('button',{class:'btn',onclick:()=>{S=saved;go('summary');},text:'See results'})
                     : el('button',{class:'btn',onclick:()=>{S=saved;go('quiz');},text:'Resume quiz'}))
         ));
-    }
+    });
 
     const tg = el('div',{class:'toggle',role:'group','aria-label':'Question order'},
         el('button',{'aria-pressed':String(!shufPref),onclick:()=>{shufPref=false;savePref();renderStart();},text:'Original order'}),
         el('button',{'aria-pressed':String(shufPref),onclick:()=>{shufPref=true;savePref();renderStart();},text:'Shuffle questions & choices'})
     );
-    const data = units[activeUnit];
     kids.push(el('div',{class:'card'},
         el('h2',{text:'Start a new quiz'}),
         tg,
-        el('p',{class:'hint',text:shufPref ? 'Questions and answer choices are randomized so you cannot memorize by position.' : 'Questions and choices appear exactly as in your exam files.'}),
+        el('p',{class:'hint',text:shufPref
+            ? 'Questions and answer choices are randomized so you cannot memorize by position.'
+            : activeUnit === 'Info Assurance'
+                ? 'Existing Info Assurance choices are preserved; reviewer distractors come from the Quiz Summary answer list.'
+                : 'Questions and choices appear exactly as in your exam files.'}),
         el('div',{class:'stack'},
-            el('button',{class:'btn',onclick:()=>{
+            choices.map((choice,index) => el('button',{class:index ? 'btn alt' : 'btn',onclick:()=>{
+                const saved = loadSaved(activeUnit,choice.key);
                 if (validSaved(saved) && saved.unit === activeUnit && !saved.done && !confirm('This replaces your quiz in progress. Start over?')) return;
-                startRun(data.map(q=>q.id), shufPref, activeUnit + ' · Full quiz');
-            },text:'Start full quiz (' + data.length + ' items)'}),
+                const label = choice.key === 'reviewer' ? activeUnit + ' · ' + choice.title : activeUnit + ' · Full quiz';
+                startRun(choice.data.map(q=>q.id), shufPref, label, choice.key);
+            },text:(choice.key === 'reviewer' ? 'Start ' + choice.title : 'Start full quiz') + ' (' + choice.data.length + ' items)'})),
             el('button',{class:'btn alt',onclick:()=>{activeUnit='';renderStart();},text:'Back to units'}))
     ));
     $app.replaceChildren(...kids);
@@ -496,13 +565,13 @@
     const last = S.cur === total-1;
     const view = [
         el('div',{class:'top'},
-        el('span',{text:S.unit + ' · Question ' + (S.cur+1) + ' of ' + total}),
+        el('span',{text:quizTitle(S) + ' · Question ' + (S.cur+1) + ' of ' + total}),
         el('span',{text:answered + ' answered'}),
         el('span',{id:'clock',text:fmtTime(S.elapsed)})),
         el('div',{class:'bar',role:'progressbar','aria-valuemin':'0','aria-valuemax':String(total),'aria-valuenow':String(answered)},
         el('div',{style:'width:'+Math.round(answered/total*100)+'%'})),
         el('div',{class:'card'},
-        el('div',{class:'src',text:S.unit + ' · ' + q.src}),
+        el('div',{class:'src',text:quizTitle(S) + ' · ' + q.src}),
         el('p',{class:'qtext',text:q.q}),
         opts,
         feedback),
@@ -531,13 +600,16 @@
     const right = S.ids.filter(isRight).length;
     const missed = total - right;
     const pct = total ? Math.round(right/total*1000)/10 : 0;
+    const data = dataFor(S.unit,S.quizKey);
+    const retakeLabel = S.quizKey === 'reviewer' ? REVIEWER_TITLE : 'Full Quiz';
+    const runLabel = S.quizKey === 'reviewer' ? S.unit + ' · ' + REVIEWER_TITLE : S.unit + ' · Full quiz';
     let cls='review', status='Needs More Review';
     if (pct >= 80){ cls='ready'; status='Exam Ready'; }
     else if (pct >= 65){ cls='almost'; status='Almost Ready'; }
 
     $app.replaceChildren(
         el('div',{class:'card'},
-        el('p',{class:'muted',text:S.unit + ' · ' + (S.shuf ? 'shuffled' : 'original order')}),
+        el('p',{class:'muted',text:quizTitle(S) + ' · ' + (S.shuf ? 'shuffled' : 'original order')}),
         el('div',{class:'score',text:right + '/' + total}),
         el('p',{class:'muted',text:'Final raw score'}),
         el('div',{class:'stats'},
@@ -548,8 +620,8 @@
         el('span',{class:'badge '+cls,text:status})),
         el('div',{class:'card stack'},
         el('button',{class:'btn',onclick:()=>{filter='all';go('review');},text:'Review Answers'}),
-        el('button',{class:'btn alt',onclick:()=>startRun(units[S.unit].map(q=>q.id), S.shuf, S.unit + ' · Full quiz'),text:'Retake Full Quiz (' + units[S.unit].length + ' Items)'}),
-        el('button',{class:'btn alt',disabled:missed===0,onclick:()=>startRun(S.ids.filter(id=>!isRight(id)), S.shuf, S.unit + ' · Missed items'),text:'Retake Missed Questions Only (' + missed + ')'}),
+        el('button',{class:'btn alt',onclick:()=>startRun(data.map(q=>q.id), S.shuf, runLabel, S.quizKey),text:'Retake ' + retakeLabel + ' (' + data.length + ' Items)'}),
+        el('button',{class:'btn alt',disabled:missed===0,onclick:()=>startRun(S.ids.filter(id=>!isRight(id)), S.shuf, runLabel + ' · Missed items', S.quizKey),text:'Retake Missed Questions Only (' + missed + ')'}),
         el('button',{class:'btn alt',onclick:()=>{activeUnit='';go('start');},text:'Back to Units'}))
     );
     }
@@ -579,7 +651,7 @@
 
     $app.replaceChildren(
         el('div',{class:'card'},
-        el('h2',{text:'Review answers'}),
+        el('h2',{text:'Review answers · ' + quizTitle(S)}),
         el('div',{class:'filters'},
             fb('all','All ' + total), fb('wrong','Wrong Only (' + wrong + ')'), fb('right','Correct Only (' + right + ')')),
         el('button',{class:'btn alt',onclick:()=>go('summary'),text:'Back to results'})),
