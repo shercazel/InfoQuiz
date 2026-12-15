@@ -1158,9 +1158,9 @@
                     el('h2', { text: 'Choose a unit' }),
                     el('div', { class: 'stack' },
                         el('button', { class: 'btn', onclick: () => { activeUnit = 'Info Assurance'; renderStart(); }, text: 'Info Assurance' }),
-                        el('button', { class: 'btn alt', onclick: () => { activeUnit = 'ITSM'; renderStart(); }, text: 'ITSM' }),
-                        el('button',{class:'btn alt',onclick:()=>{activeUnit='NetTech';renderStart();},text:'NetTech'}),
-                        el('button',{class:'btn alt',onclick:()=>{activeUnit='Comgraph';renderStart();},text:'Comgraph'}))
+                        el('button',{class:'btn',onclick:()=>{activeUnit='ITSM';renderStart();},text:'ITSM'}),
+                        el('button',{class:'btn',onclick:()=>{activeUnit='NetTech';renderStart();},text:'NetTech'}),
+                        el('button',{class:'btn',onclick:()=>{activeUnit='Comgraph';renderStart();},text:'Comgraph'}))
                 ));
                 $app.replaceChildren(...kids);
                 return;
