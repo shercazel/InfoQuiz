@@ -68,7 +68,14 @@
     .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;margin-top:6px}
     .grid button{min-height:38px;padding:0;border-radius:6px;border:1px solid var(--line);background:var(--card);font-size:.85rem}
     .grid button.done{background:var(--accent-soft);border-color:var(--accent)}
+    .grid button.done.right{background:var(--ok-soft);border:2px solid var(--ok);color:var(--ok)}
+    .grid button.done.wrong{background:var(--bad-soft);border:3px solid var(--bad);color:var(--bad);font-weight:800}
     .grid button.cur{outline:3px solid var(--ink);outline-offset:1px;font-weight:700}
+    .grid-legend{display:flex;gap:14px;flex-wrap:wrap;margin:2px 0 8px;font-size:.82rem;color:var(--muted)}
+    .grid-legend span{display:flex;align-items:center;gap:5px}
+    .grid-key{width:12px;height:12px;border-radius:3px;border:2px solid currentColor}
+    .grid-key.correct{color:var(--ok)}
+    .grid-key.wrong{color:var(--bad)}
     details summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:center}
 
     /* summary */
@@ -384,13 +391,126 @@
     ];
     itsmData.forEach(q => q.e = `Correct answer: ${q.o[q.a]}`);
 
+    const netTechData = [
+    {id:401,src:`Prelim #1`,q:`Which factor should be considered when choosing an AWS Region to help reduce network latency for end users?`,o:[`Number of data centers`,`Proximity to users`,`Number of AWS accounts`,`Type of operating system`],a:1},
+    {id:402,src:`Prelim #2`,q:`Which support resource reviews an AWS environment and provides recommendations related to cost, performance, security, fault tolerance, and service limits?`,o:[`AWS Trusted Advisor`,`AWS Support Concierge`,`Technical Account Manager`,`AWS Cost Explorer`],a:0},
+    {id:403,src:`Prelim #3`,q:`Which AWS infrastructure component is a separate geographic area containing multiple Availability Zones?`,o:[`AWS Region`,`Data center`,`Point of Presence`,`Edge Location`],a:0},
+    {id:404,src:`Prelim #4`,q:`Which cloud service model provides customers with virtual servers, networking resources, and data storage while allowing them to manage their own operating systems and applications?`,o:[`SaaS`,`PaaS`,`Hybrid`,`IaaS`],a:3},
+    {id:405,src:`Prelim #5`,q:`Which Reserved Instance option generally provides the largest discount?`,o:[`No Upfront Reserved Instance`,`Partial Upfront Reserved Instance`,`On-Demand usage`,`All Upfront Reserved Instance`],a:3},
+    {id:406,src:`Prelim #6`,q:`Which AWS Support plan is intended for business- and mission-critical workloads requiring proactive management and a Technical Account Manager?`,o:[`Basic Support`,`Enterprise Support`,`Developer Support`,`Business Support`],a:1},
+    {id:407,src:`Prelim #7`,q:`Which three factors commonly influence AWS cloud costs?`,o:[`Compute, storage, and outbound data transfer`,`Security, databases, and technical support`,`Hardware, software, and facilities`,`Accounts, Regions, and Availability Zones`],a:0},
+    {id:408,src:`Prelim #8`,q:`Which pricing principle describes a decrease in cost per unit as usage increases?`,o:[`Pay Less When You Use More`,`Pay for What You Use`,`Pay Less When You Reserve`,`Pay Even Less as AWS Grows`],a:0},
+    {id:409,src:`Prelim #9`,q:`In AWS Organizations, what is used as a container for grouping accounts?`,o:[`Region`,`Root account`,`Organizational unit (OU)`,`Availability Zone`],a:2},
+    {id:410,src:`Prelim #10`,q:`Which AWS service category is primarily used to run virtual machines, containers, applications, and serverless code?`,o:[`Storage`,`Database`,`Compute`,`Cost Management`],a:2},
+    {id:411,src:`Prelim #11`,q:`Under AWS pricing, how is storage typically charged?`,o:[`According to the number of users`,`According to the amount of data stored`,`According to the number of AWS accounts`,`According to the number of applications`],a:1},
+    {id:412,src:`Prelim #12`,q:`Which AWS service category provides object, block, file, and archival options for storing and protecting data?`,o:[`Storage`,`Compute`,`Database`,`Cost Management`],a:0},
+    {id:413,src:`Prelim #13`,q:`Which statement best defines cloud computing?`,o:[`The on-demand delivery of computing resources over the internet using pay-as-you-go pricing`,`The permanent installation of computing resources in a company-owned data center`,`The process of replacing software applications with physical hardware`,`The exclusive use of private networks to access computing resources`],a:0},
+    {id:414,src:`Prelim #14`,q:`Which AWS service category focuses on controlling access, managing encryption, obtaining compliance information, and protecting applications?`,o:[`Database`,`Management and Governance`,`Networking and Content Delivery`,`Security, Identity, and Compliance`],a:3},
+    {id:415,src:`Prelim #15`,q:`Which deployment model combines cloud resources with an organization's existing on-premises infrastructure?`,o:[`Cloud`,`Hybrid`,`SaaS`,`On-Premises`],a:1},
+    {id:416,src:`Prelim #16`,q:`An architect wants to compare different AWS configurations and contract terms before deploying any resources. Which tool would best support this task?`,o:[`AWS Budgets`,`AWS Pricing Calculator`,`AWS Support Concierge`,`AWS Cost and Usage Reports`],a:1},
+    {id:417,src:`Prelim #17`,q:`An organization discovers that its cloud expenses have steadily increased. Management wants to examine spending patterns and establish thresholds to help control future expenses. Which service category should the organization prioritize?`,o:[`Management and Governance`,`Cost Management`,`Compute`,`Storage`],a:1},
+    {id:418,src:`Prelim #18`,q:`A development team wants to concentrate on building and deploying applications while avoiding responsibility for maintaining hardware, operating systems, and supporting software. Which cloud service model should the organization choose?`,o:[`IaaS`,`PaaS`,`SaaS`,`On-Premises`],a:1},
+    {id:419,src:`Prelim #19`,q:`An application is deployed in only one Availability Zone. The organization wants to reduce the possibility that a failure in that location will make the application unavailable. What should it do?`,o:[`Deploy the workload in a lower-cost Region.`,`Distribute the resources across multiple Availability Zones.`,`Select a specific data center for the application.`,`Replicate the resources to a Point of Presence.`],a:1},
+    {id:420,src:`Prelim #20`,q:`A company is running production applications that use several AWS services. The applications must remain available, scalable, and secure, but the workloads are not classified as mission-critical. Which support plan best matches these needs?`,o:[`Basic Support`,`Developer Support`,`Business Support`,`Enterprise Support`],a:2},
+    {id:421,src:`Prelim #21`,q:`An online store experiences a large increase in traffic during holiday sales but much lower traffic afterward. Which approach would best prevent both wasted resources and insufficient capacity?`,o:[`Purchase enough permanent hardware for the highest possible demand.`,`Maintain the same computing capacity throughout the year.`,`Increase cloud resources during high demand and reduce them afterward.`,`Replace the infrastructure whenever demand decreases.`],a:2},
+    {id:422,src:`Prelim #22`,q:`A development team is designing an application that requires processing capacity and a relational data store. Which two service categories are most directly needed?`,o:[`Compute and Database`,`Storage and Cost Management`,`Networking and Content Delivery and Storage`,`Security, Identity, and Compliance and Cost Management`],a:0},
+    {id:423,src:`Prelim #23`,q:`A company wants comprehensive billing data containing hourly or daily line items delivered to an Amazon S3 bucket for further analysis. Which option best meets this requirement?`,o:[`AWS Budgets`,`AWS Cost and Usage Reports`,`AWS Billing Dashboard`,`AWS Pricing Calculator`],a:1},
+    {id:424,src:`Prelim #24`,q:`A company has a predictable workload that will operate for an extended period. It is willing to make the largest upfront payment in exchange for the greatest available Reserved Instance discount. Which option best meets its requirement?`,o:[`No Upfront Reserved Instance`,`Partial Upfront Reserved Instance`,`All Upfront Reserved Instance`,`On-Demand usage`],a:2},
+    {id:425,src:`Prelim #25`,q:`A new AWS customer is experimenting with an eligible service under the AWS Free Tier. The customer exceeds the specified usage limit. What should the customer expect?`,o:[`AWS may automatically terminate the service.`,`All usage will remain free until the offer ends.`,`The account will move to a Reserved Instance.`,`Usage beyond the eligible limit may result in charges.`],a:3},
+    {id:426,src:`Prelim #26`,q:`A startup wants to launch an application but cannot afford a large upfront investment in servers that might be underutilized. Which approach would best address this concern?`,o:[`Use cloud resources and pay only for the resources consumed.`,`Purchase enough servers to accommodate several years of growth.`,`Build a private data center before deploying the application.`,`Maintain excess computing capacity for unexpected workloads.`],a:0},
+    {id:427,src:`Prelim #27`,q:`A company has several AWS accounts for different departments. Management wants to group related accounts and apply the same access restrictions consistently across each group. Which approach should it use?`,o:[`Create separate IAM users for every department.`,`Create separate billing dashboards for every account.`,`Place the accounts in OUs and apply appropriate service control policies.`,`Assign each department to a different AWS Region.`],a:2},
+    {id:428,src:`Prelim #28`,q:`A company regularly experiences changes in application demand. Administrators currently have to increase or decrease resources manually whenever demand changes. Which capability would best improve this process?`,o:[`Moving resources between Regions`,`Increasing archival storage capacity`,`Adding additional compliance controls`,`Automatically scaling resources according to changing demand`],a:3},
+    {id:429,src:`Prelim #29`,q:`An IT administrator performs the same AWS resource-management tasks every day and wants to automate them through scripts instead of using visual controls. Which method is most appropriate?`,o:[`AWS Management Console`,`AWS SDKs`,`Amazon EC2`,`AWS CLI`],a:3},
+    {id:430,src:`Prelim #30`,q:`A customer needs assistance with billing and account-level questions rather than a technical architecture problem. Which AWS support resource should the customer use?`,o:[`AWS Trusted Advisor`,`Technical Account Manager`,`AWS Cost Explorer`,`AWS Support Concierge`],a:3},
+    {id:431,src:`Prelim #31`,q:`A company has multiple AWS accounts organized by department. Management wants to restrict selected AWS services for an entire department while allowing administrators to manage permissions for users within individual accounts. Which solution best satisfies these requirements?`,o:[`Apply an SCP to the department's OU and use IAM policies within each account.`,`Apply IAM policies to the department's OU and use SCPs for individual users.`,`Apply an SCP to each IAM user and manage account permissions through the root.`,`Apply IAM policies to the organization root and remove controls from individual accounts.`],a:0},
+    {id:432,src:`Prelim #32`,q:`An organization has already established its business case for cloud adoption. It now needs to define its target cloud architecture, determine how compute, storage, networks, and databases will be provisioned, and plan the migration of existing workloads. Which course of action best addresses these needs?`,o:[`Apply the Platform Perspective to design the target architecture and migration approach.`,`Apply the People Perspective to prioritize workforce training and career management.`,`Apply the Security Perspective to establish detective controls and incident response.`,`Apply the Governance Perspective to focus on portfolio and license management.`],a:0},
+    {id:433,src:`Prelim #33`,q:`An organization is evaluating migration from an on-premises environment to AWS. Its initial comparison considers server purchase prices and projected AWS compute charges. What should be added to produce a more accurate cost comparison?`,o:[`Expected developer productivity and improved customer satisfaction`,`Facilities, administration, maintenance, networking, storage, and other supporting costs`,`Reserved pricing discounts, Free Tier limits, and custom pricing arrangements`,`Account structures, service control policies, billing reports, and support plans`],a:1},
+    {id:434,src:`Prelim #34`,q:`A company wants to migrate to the cloud but must retain responsibility for configuring its operating systems and applications. At the same time, it wants the cloud provider to manage the physical servers and underlying infrastructure. Which approach best satisfies this requirement?`,o:[`Use SaaS so the provider manages the applications and infrastructure.`,`Use PaaS so the provider manages the operating systems.`,`Use IaaS so the company retains control above the physical infrastructure.`,`Use an on-premises deployment so the company manages all infrastructure.`],a:2},
+    {id:435,src:`Prelim #35`,q:`A company must select an AWS Region for a new workload. The Region closest to its customers would provide lower latency, but a capability required by the workload is unavailable there. Another Region provides the required capability but is farther from users. Which Region-selection factor should take priority for the workload to operate as intended?`,o:[`Cost`,`Proximity to users`,`Service availability`,`Number of data centers`],a:2},
+
+    {id:436,src:`Midterm #1`,q:`AWS Shield protects applications against what type of attack?`,o:[`Credential-sharing attack`,`Configuration-change attack`,`Distributed denial-of-service attack`,`Unauthorized encryption attack`],a:2},
+    {id:437,src:`Midterm #2`,q:`What does a VPC provide for AWS resources?`,o:[`A worldwide content distribution system`,`A domain name registration system`,`A centralized identity management system`,`An isolated networking environment`],a:3},
+    {id:438,src:`Midterm #3`,q:`What type of permissions can IAM roles provide when access is needed?`,o:[`Permanent account permissions`,`Centralized billing permissions`,`Temporary permissions`,`Public resource permissions`],a:2},
+    {id:439,src:`Midterm #4`,q:`AWS is responsible for protecting which part of the cloud environment?`,o:[`Customer application settings`,`Customer account passwords`,`Guest operating systems`,`Underlying AWS infrastructure`],a:3},
+    {id:440,src:`Midterm #5`,q:`Security groups operate at what level within a VPC?`,o:[`Availability Zone level`,`AWS Region level`,`Subnet level`,`Instance/resource level`],a:3},
+    {id:441,src:`Midterm #6`,q:`What does the prefix length in CIDR notation indicate?`,o:[`The number of available subnets`,`The number of bits identifying the network portion`,`The number of devices connected to the network`,`The number of routes available to network traffic`],a:1},
+    {id:442,src:`Midterm #7`,q:`Granting only the permissions necessary to perform required tasks follows what security principle?`,o:[`Explicit denial`,`Least privilege`,`Shared responsibility`,`Centralized management`],a:1},
+    {id:443,src:`Midterm #8`,q:`What route is automatically included in every VPC route table for communication within the VPC?`,o:[`Local route`,`Internet route`,`NAT route`,`External route`],a:0},
+    {id:444,src:`Midterm #9`,q:`What does Network Address Translation modify when network traffic passes through it?`,o:[`Domain names`,`Routing policies`,`IP addresses`,`Security rules`],a:2},
+    {id:445,src:`Midterm #10`,q:`How many bits are used in an IPv4 address?`,o:[`16 bits`,`32 bits`,`64 bits`,`128 bits`],a:1},
+    {id:446,src:`Midterm #11`,q:`What security model divides cloud security responsibilities between AWS and its customers?`,o:[`AWS access management model`,`AWS shared responsibility model`,`AWS compliance management model`,`AWS infrastructure protection model`],a:1},
+    {id:447,src:`Midterm #12`,q:`What is the term for data that is actively moving between systems, applications, or network locations?`,o:[`Data at rest`,`Data in transit`,`Data at storage`,`Data in reserve`],a:1},
+    {id:448,src:`Midterm #13`,q:`Which IAM identity is intended for a person or application that interacts with AWS?`,o:[`IAM group`,`IAM user`,`IAM policy`,`IAM permission`],a:1},
+    {id:449,src:`Midterm #14`,q:`What type of subnet has a route to an internet gateway in its route table?`,o:[`Public subnet`,`Private subnet`,`Regional subnet`,`Isolated subnet`],a:0},
+    {id:450,src:`Midterm #15`,q:`What AWS service translates human-readable domain names into IP addresses?`,o:[`Amazon Route 53`,`Amazon CloudFront`,`Amazon VPC`,`Amazon EC2`],a:0},
+    {id:451,src:`Midterm #16`,q:`An administrator is preparing a newly created AWS account for regular use. How should the root user be handled?`,o:[`Share its credentials with administrators who manage AWS resources.`,`Create access keys so it can perform routine administrative tasks.`,`Protect it with MFA and reserve it for tasks that require root access.`,`Assign it to an IAM group with permissions for everyday operations.`],a:2},
+    {id:452,src:`Midterm #17`,q:`Users in different locations access an application deployed across several AWS Regions. The administrator wants each user directed to the Region that provides the best network response time. What Route 53 routing policy should be configured?`,o:[`Latency routing`,`Weighted routing`,`Geolocation routing`,`Failover routing`],a:0},
+    {id:453,src:`Midterm #18`,q:`An online service provides different application resources for users in the Philippines and users in the United States. The administrator wants DNS requests from each group to be directed to the resource designated for that group. Which Route 53 routing policy should be configured?`,o:[`Latency routing`,`Weighted routing`,`Geolocation routing`,`Failover routing`],a:2},
+    {id:454,src:`Midterm #19`,q:`An EC2 instance is placed in a public subnet, but it still cannot communicate with the internet. Which of the following best explains why being in a public subnet alone is insufficient?`,o:[`Every resource in a public subnet must use an Elastic IP address.`,`Public subnets support only communication between resources inside the VPC.`,`Routing, IP addressing, and security settings must also support internet communication.`,`Resources require a NAT gateway before they can communicate through an internet gateway.`],a:2},
+    {id:455,src:`Midterm #20`,q:`Several employees perform the same job function and need identical AWS permissions. What is the most efficient way to manage their access?`,o:[`Place the employees in an IAM group with the required permissions.`,`Create separate IAM roles with different permissions for each employee.`,`Provide the employees with the AWS account root user credentials.`,`Configure individual access policies separately for every employee.`],a:0},
+    {id:456,src:`Midterm #21`,q:`An administrator needs a VPC security control that operates at the subnet level and can explicitly deny selected traffic. What should be configured?`,o:[`Route table`,`Security group`,`Network ACL`,`Internet gateway`],a:2},
+    {id:457,src:`Midterm #22`,q:`Requested content is not available in a CloudFront edge location's cache. What happens next?`,o:[`CloudFront retrieves the content from the configured origin.`,`CloudFront redirects the request to a private VPC subnet.`,`CloudFront creates a new origin at the edge location.`,`CloudFront sends the request through a NAT gateway.`],a:0},
+    {id:458,src:`Midterm #23`,q:`Administrators want to establish the maximum permissions available to several member accounts without directly granting permissions to those accounts. What should they implement?`,o:[`Service control policies`,`IAM user credentials`,`S3 bucket policies`,`Access control lists`],a:0},
+    {id:459,src:`Midterm #24`,q:`An administrator wants different Amazon EC2 instances in the same subnet to have different inbound and outbound traffic rules. What control best meets this requirement?`,o:[`Security groups`,`Network ACLs`,`Route tables`,`Internet gateways`],a:0},
+    {id:460,src:`Midterm #25`,q:`An Amazon S3 administrator wants to reduce the possibility of accidentally exposing stored objects to the public. What should be configured?`,o:[`AWS Certificate Manager`,`S3 Block Public Access`,`AWS Organizations`,`Amazon Cognito`],a:1},
+    {id:461,src:`Midterm #26`,q:`Sensitive information must be protected while traveling between a client and an AWS service. What security mechanism directly addresses this requirement?`,o:[`S3 Block Public Access`,`Service control policies`,`IAM group permissions`,`SSL/TLS encryption`],a:3},
+    {id:462,src:`Midterm #27`,q:`Developers are building a mobile application that requires users to create accounts and sign in before accessing its features. What AWS service addresses this requirement?`,o:[`AWS Organizations`,`AWS Shield`,`Amazon Cognito`,`AWS CloudTrail`],a:2},
+    {id:463,src:`Midterm #28`,q:`A web server needs direct internet connectivity, while a database should remain without direct internet access. How should these resources be arranged?`,o:[`Place both resources in the same public subnet.`,`Place both resources in the same private subnet.`,`Place the web server in a private subnet and the database in a public subnet.`,`Place the web server in a public subnet and the database in a private subnet.`],a:3},
+    {id:464,src:`Midterm #29`,q:`An administrator needs a public IPv4 address that can remain allocated to the AWS account instead of relying on an automatically assigned public address. What should be used?`,o:[`Private IPv4 address`,`Elastic IP address`,`VPC CIDR block`,`Internet gateway`],a:1},
+    {id:465,src:`Midterm #30`,q:`An auditor needs to determine whether AWS resources continue to meet established organizational requirements and identify changes that may have affected compliance. Which AWS service should the auditor use?`,o:[`AWS Config`,`AWS Artifact`,`AWS Shield`,`AWS CloudTrail`],a:0},
+    {id:466,src:`Midterm #31`,q:`A public-facing EC2 web server has a public IPv4 address and security rules that permit web traffic, but users still cannot reach it from the internet. Its subnet route table contains only the local VPC route. What configuration best resolves the connectivity problem?`,o:[`Place a NAT gateway in the same subnet and remove the public IPv4 address.`,`Attach an internet gateway and add a route that directs internet-bound traffic to it.`,`Replace the security group with a network ACL that permits only outbound traffic.`,`Assign a private IPv4 address and direct internet traffic through the local VPC route.`],a:1},
+    {id:467,src:`Midterm #32`,q:`Confidential records stored in Amazon S3 must remain accessible only to authorized identities. The security team also wants the contents protected even if unauthorized access to the underlying stored data occurs. Which security design addresses both requirements?`,o:[`Apply S3 access controls and AWS CloudTrail to restrict access and record activities involving the objects.`,`Apply S3 Block Public Access and AWS Shield to restrict public access and protect the application from attacks.`,`Apply appropriate S3 access controls and encryption to restrict access and protect the contents of the stored objects.`,`Apply IAM permissions and multi-factor authentication to restrict access and strengthen identity authentication.`],a:2},
+    {id:468,src:`Midterm #33`,q:`An IAM user has a policy that allows access to an AWS resource. Another applicable policy explicitly denies the same action. The user attempts to perform the action. Which of the following explains how AWS evaluates the request?`,o:[`AWS permits the action because an allow takes priority when two policies conflict.`,`AWS denies the action because an explicit deny overrides an explicit allow.`,`AWS permits the action because permissions from separate policies are combined automatically.`,`AWS denies the action because an identity can receive permissions from only one policy.`],a:1},
+    {id:469,src:`Midterm #34`,q:`An application operates in multiple AWS Regions. Users normally access a primary deployment, but they should automatically be redirected to a secondary deployment when the primary resource becomes unavailable. What configuration best meets this requirement?`,o:[`Use weighted routing to distribute fixed proportions of requests between both deployments.`,`Use simple routing to return the address of only the primary application deployment.`,`Use geolocation routing to select deployments according to the users' geographic locations.`,`Use Route 53 health checks with failover routing to redirect queries when the primary fails.`],a:3},
+    {id:470,src:`Midterm #35`,q:`An application serves frequently requested files to users around the world. Every request currently travels to the original source, increasing latency and repeatedly generating traffic to that source. What approach best addresses both concerns?`,o:[`Use CloudFront to cache frequently requested content at locations closer to users.`,`Use Route 53 to store copies of the files at authoritative DNS servers worldwide.`,`Use Amazon VPC to distribute copies of the files across its private network subnets.`,`Use a NAT gateway to cache the files before forwarding them to external users.`],a:0},
+
+    {id:471,src:`Pre-final #1`,q:`Which AWS service collects performance metrics for monitoring EC2 instances?`,o:[`Amazon ECR`,`Amazon CloudWatch`,`Amazon EKS`,`AWS Elastic Beanstalk`],a:1},
+    {id:472,src:`Pre-final #2`,q:`What is the primary purpose of an Amazon Machine Image (AMI)?`,o:[`To monitor instance performance`,`To provide a template for launching instances`,`To control inbound network traffic`,`To adjust the number of running instances`],a:1},
+    {id:473,src:`Pre-final #3`,q:`In Amazon S3, what component serves as a container for storing objects?`,o:[`Volume`,`Snapshot`,`File system`,`Bucket`],a:3},
+    {id:474,src:`Pre-final #4`,q:`What event can invoke an AWS Lambda function?`,o:[`Uploading an object to an Amazon S3 bucket`,`Changing the physical location of a server`,`Replacing the processor of a physical computer`,`Installing additional memory in a workstation`],a:0},
+    {id:475,src:`Pre-final #5`,q:`Which AWS compute service provides resizable virtual machines called instances?`,o:[`AWS Lambda`,`Amazon ECS`,`Amazon EC2`,`AWS Elastic Beanstalk`],a:2},
+    {id:476,src:`Pre-final #6`,q:`What is the primary purpose of an Amazon EBS snapshot?`,o:[`To create a point-in-time backup of an EBS volume`,`To share files among multiple EC2 instances`,`To automatically move objects between storage classes`,`To control access to Amazon S3 buckets`],a:0},
+    {id:477,src:`Pre-final #7`,q:`Which characteristic distinguishes containers from virtual machines?`,o:[`Containers require separate guest operating systems`,`Containers share the operating system of the host`,`Containers require dedicated physical servers`,`Containers operate without application dependencies`],a:1},
+    {id:478,src:`Pre-final #8`,q:`Which AWS storage service provides block-level storage for Amazon EC2 instances?`,o:[`Amazon S3`,`Amazon EFS`,`Amazon EBS`,`Amazon S3 Glacier`],a:2},
+    {id:479,src:`Pre-final #9`,q:`Which Amazon S3 feature allows multiple versions of an object to be maintained within the same bucket?`,o:[`S3 Lifecycle`,`S3 Versioning`,`S3 Block Public Access`,`S3 Intelligent-Tiering`],a:1},
+    {id:480,src:`Pre-final #10`,q:`What is the primary purpose of right-sizing EC2 instances?`,o:[`To maximize the number of active instances`,`To maintain maximum capacity at all times`,`To match instance resources to workload requirements`,`To assign identical configurations to all instances`],a:2},
+    {id:481,src:`Pre-final #11`,q:`What configuration setting determines the maximum execution duration of an AWS Lambda function?`,o:[`Runtime environment`,`Memory allocation`,`Timeout`,`Permissions`],a:2},
+    {id:482,src:`Pre-final #12`,q:`Which AWS storage service allows multiple compatible computing resources to access the same file system simultaneously?`,o:[`Amazon EBS`,`Amazon S3 Glacier`,`Amazon EFS`,`Amazon S3`],a:2},
+    {id:483,src:`Pre-final #13`,q:`Which EC2 pricing option uses spare computing capacity that AWS may interrupt when needed?`,o:[`Spot Instances`,`Reserved Instances`,`On-Demand Instances`,`Dedicated Hosts`],a:0},
+    {id:484,src:`Pre-final #14`,q:`Which computing approach allows applications to run without requiring customers to provision or manage servers?`,o:[`Serverless computing`,`Virtual machine computing`,`Dedicated hosting`,`Local server computing`],a:0},
+    {id:485,src:`Pre-final #15`,q:`What EC2 configuration defines the permitted inbound and outbound network traffic?`,o:[`Security group`,`Instance tag`,`User data`,`IAM role`],a:0},
+    {id:486,src:`Pre-final #16`,q:`Which pricing option is appropriate for a company running predictable EC2 workloads and willing to make a one- or three-year commitment in exchange for a billing discount on eligible instance usage?`,o:[`Spot Instances`,`On-Demand Instances`,`Reserved Instances`,`Dedicated Hosts`],a:2},
+    {id:487,src:`Pre-final #17`,q:`Following deployment of a web application through AWS Elastic Beanstalk, developers need to modify its configuration. Which approach BEST supports this requirement?`,o:[`Update the application code without changing the environment configuration.`,`Modify the EC2 instance metadata to apply the application's configuration changes.`,`Modify the configuration settings of the Elastic Beanstalk environment.`,`Replace the application platform before changing its configuration settings.`],a:2},
+    {id:488,src:`Pre-final #18`,q:`Multiple Linux-based EC2 instances need to access the same application files without maintaining separate copies. Which storage solution BEST meets this requirement?`,o:[`Attach separate EBS volumes to each instance.`,`Store the files in S3 Glacier Deep Archive.`,`Mount an Amazon EFS file system on the instances.`,`Create individual EBS snapshots for each instance.`],a:2},
+    {id:489,src:`Pre-final #19`,q:`Following an EC2 instance replacement, an organization wants to maintain the same public IPv4 address. Which AWS feature BEST supports this requirement?`,o:[`Instance metadata`,`Elastic IP address`,`Instance tagging`,`Amazon CloudWatch`],a:1},
+    {id:490,src:`Pre-final #20`,q:`To deploy containers using Amazon ECS without provisioning or managing the underlying servers, which compute option should a development team select?`,o:[`Amazon EC2`,`AWS Fargate`,`Dedicated Hosts`,`Reserved Instances`],a:1},
+    {id:491,src:`Pre-final #21`,q:`Developers want to deploy a web application without manually configuring each supporting AWS resource. Which Elastic Beanstalk capability addresses this requirement?`,o:[`Simplified deployment`,`Container image storage`,`Instance metadata retrieval`,`Public IPv4 reassociation`],a:0},
+    {id:492,src:`Pre-final #22`,q:`Which storage configuration is MOST appropriate for a transactional database running on Amazon EC2 that requires frequent read and write operations with low latency?`,o:[`Amazon EBS with HDD volumes`,`Amazon EBS with SSD volumes`,`Amazon S3 with Standard storage`,`Amazon EFS with Archive storage`],a:1},
+    {id:493,src:`Pre-final #23`,q:`Which AWS compute service is MOST appropriate for an organization that needs to deploy an application requiring direct control over its operating system, installed software, and networking configuration?`,o:[`AWS Lambda`,`AWS Fargate`,`AWS Elastic Beanstalk`,`Amazon EC2`],a:3},
+    {id:494,src:`Pre-final #24`,q:`Which configuration should an administrator use to execute initialization commands automatically when an EC2 instance launches?`,o:[`Instance metadata`,`Security group`,`User data`,`Elastic IP address`],a:2},
+    {id:495,src:`Pre-final #25`,q:`Monitoring reveals that an EC2 instance consistently provides more computing resources than its workload requires. Which action would BEST support cost optimization?`,o:[`Increase the instance's memory allocation.`,`Maintain the instance at its current size.`,`Add another instance to distribute the workload.`,`Change to an instance size that matches actual demand.`],a:3},
+    {id:496,src:`Pre-final #26`,q:`Following an accidental overwrite of an object in an S3 bucket, an administrator needs to retrieve its previous version. Which feature must have been enabled to support this recovery?`,o:[`S3 Lifecycle Management`,`S3 Block Public Access`,`S3 Intelligent-Tiering`,`S3 Versioning`],a:3},
+    {id:497,src:`Pre-final #27`,q:`Which service should an organization use to deploy Kubernetes applications while reducing the effort required to maintain the Kubernetes control plane?`,o:[`Amazon EKS`,`Amazon ECS`,`Amazon ECR`,`AWS Elastic Beanstalk`],a:0},
+    {id:498,src:`Pre-final #28`,q:`Whenever a new image is uploaded to an Amazon S3 bucket, the application must automatically generate a thumbnail. Which solution BEST meets this requirement?`,o:[`Launch an EC2 instance manually for each image.`,`Invoke an AWS Lambda function when an upload occurs.`,`Store each uploaded image in Amazon ECR.`,`Configure an EC2 security group for image processing.`],a:1},
+    {id:499,src:`Pre-final #29`,q:`While launching an EC2 instance, an administrator needs the instance to access other AWS services using appropriate permissions. Which configuration should be selected?`,o:[`Assign an IAM role`,`Configure a key pair`,`Add instance tags`,`Specify user data`],a:0},
+    {id:500,src:`Pre-final #30`,q:`When an AWS Lambda function receives an increasing number of requests, which statement BEST describes how its computing capacity is managed?`,o:[`The function requires users to increase its assigned server capacity manually.`,`The function uses EC2 Auto Scaling to add virtual machine instances.`,`The function increases the storage capacity allocated to its execution environment.`,`AWS Lambda automatically scales execution capacity based on incoming requests.`],a:3},
+    {id:501,src:`Pre-final #31`,q:`To store container images, deploy them through a managed container orchestration service, and avoid managing the underlying servers, which combination BEST addresses all three requirements?`,o:[`Amazon EKS, Amazon CloudWatch, and Dedicated Hosts`,`Amazon EC2, AWS Lambda, and Amazon CloudWatch`,`Amazon ECR, Amazon ECS, and AWS Fargate`,`AWS Elastic Beanstalk, Amazon EC2, and Reserved Instances`],a:2},
+    {id:502,src:`Pre-final #32`,q:`Which combination of AWS services BEST supports a web application requiring operating system control and a scheduled task that executes briefly each day while reducing unnecessary server management?`,o:[`AWS Lambda for both workloads because neither requires operating system control.`,`Amazon EC2 for the web application and AWS Lambda for the scheduled task.`,`AWS Fargate for the web application and Amazon ECR for the scheduled task.`,`Amazon EKS for the web application and Amazon ECS for the scheduled task.`],a:1},
+    {id:503,src:`Pre-final #33`,q:`Which combination of Amazon S3 features BEST protects objects against accidental overwriting while automatically moving older data to lower-cost storage classes?`,o:[`S3 Versioning and S3 Lifecycle Management`,`S3 Block Public Access and S3 access logging`,`S3 Intelligent-Tiering and bucket policies`,`S3 encryption and object metadata`],a:0},
+    {id:504,src:`Pre-final #34`,q:`Historical records must be retained for several years at a low storage cost. The organization rarely accesses these records and can tolerate retrieval times measured in hours. Which storage class BEST meets these requirements?`,o:[`S3 Standard`,`S3 Glacier Deep Archive`,`S3 Standard-Infrequent Access`,`S3 Glacier Instant Retrieval`],a:1},
+    {id:505,src:`Pre-final #35`,q:`Which combination BEST allows an organization to deploy Kubernetes applications while AWS manages both the Kubernetes control plane and the underlying servers used to run containers?`,o:[`Amazon EKS with AWS Fargate`,`Amazon ECS with Amazon EC2`,`Amazon ECR with Dedicated Hosts`,`AWS Elastic Beanstalk with Amazon EC2`],a:0}
+    ];
+    netTechData.forEach(q => q.e = `Correct answer: ${q.o[q.a]}`);
+
     /* ================= ENGINE ================= */
     const STORE = 'it2511_quiz_v1';
     const PREF  = 'it2511_quiz_pref';
+    const SCOPE_PREF = 'it2511_quiz_scope';
     const LET   = ['A','B','C','D','E','F'];
     const units = {
         'Info Assurance': infoAssuranceData,
-        'ITSM': itsmData
+        'ITSM': itsmData,
+        'NetTech': netTechData
     };
     const byId = {};
     [...Object.values(units).flat(), ...infoAssuranceReviewerData].forEach(q => byId[q.id] = q);
@@ -400,6 +520,7 @@
     let activeUnit = '';
     let filter = 'all';
     let shufPref = false;
+    let scopePref = 'full';
     let timer = null;
 
     function el(tag, attrs, ...kids){
@@ -415,32 +536,63 @@
     return n;
     }
     function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
-    function storageKey(unit,quizKey){
-    if (unit === 'ITSM') return STORE + '_itsm_v2';
-    if (quizKey === 'reviewer') return STORE + '_ia_eccouncil_v1';
-    return STORE;
+    function storageKey(unit,quizKey,scope='full'){
+    let base;
+    if (unit === 'ITSM') base = STORE + '_itsm_v2';
+    else if (unit === 'NetTech') base = STORE + '_nettech_v1';
+    else if (quizKey === 'reviewer') base = STORE + '_ia_eccouncil_v1';
+    else base = STORE;
+    return scope && scope !== 'full' ? base + '_' + scope : base;
     }
-    function save(){ try{ localStorage.setItem(storageKey(S.unit,S.quizKey), JSON.stringify(S)); }catch(e){} }
-    function loadSaved(unit,quizKey){ try{ const r = localStorage.getItem(storageKey(unit,quizKey)); return r ? JSON.parse(r) : null; }catch(e){ return null; } }
-    function loadPref(){ try{ shufPref = localStorage.getItem(PREF) === 'shuffle'; }catch(e){} }
+    function save(){ try{ localStorage.setItem(storageKey(S.unit,S.quizKey,S.scope || 'full'), JSON.stringify(S)); }catch(e){} }
+    function loadSaved(unit,quizKey,scope='full'){ try{ const r = localStorage.getItem(storageKey(unit,quizKey,scope)); return r ? JSON.parse(r) : null; }catch(e){ return null; } }
+    function loadPref(){
+    try{ shufPref = localStorage.getItem(PREF) === 'shuffle'; }catch(e){}
+    try{
+        const scope = localStorage.getItem(SCOPE_PREF);
+        scopePref = ['full','midterm','prelim','prefinal'].includes(scope) ? scope : 'full';
+    }catch(e){ scopePref='full'; }
+    }
     function savePref(){ try{ localStorage.setItem(PREF, shufPref ? 'shuffle' : 'original'); }catch(e){} }
+    function saveScopePref(){ try{ localStorage.setItem(SCOPE_PREF, scopePref); }catch(e){} }
     function fmtTime(s){ const h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60; const p=n=>String(n).padStart(2,'0'); return (h?h+':':'') + p(m) + ':' + p(x); }
     function isRight(id){ return S.ans[id] === byId[id].a; }
-    function dataFor(unit,quizKey){ return unit === 'Info Assurance' && quizKey === 'reviewer' ? infoAssuranceReviewerData : units[unit]; }
+    function scopedData(data,scope){
+    if (scope === 'full') return data;
+    return data.filter(q => {
+        const tag = (q.src || '').toLowerCase().replace(/[^a-z]/g,'');
+        if (scope === 'midterm') return tag.startsWith('midterm');
+        if (scope === 'prelim') return tag.startsWith('prelim');
+        if (scope === 'prefinal') return tag.startsWith('prefinal');
+        return true;
+    });
+    }
+    function scopeLabel(scope){
+    if (scope === 'midterm') return 'Midterm only';
+    if (scope === 'prelim') return 'Prelim only';
+    if (scope === 'prefinal') return 'Prefinal only';
+    return 'Full quiz';
+    }
+    function dataFor(unit,quizKey,scope='full'){
+    const data = unit === 'Info Assurance' && quizKey === 'reviewer' ? infoAssuranceReviewerData : units[unit];
+    return quizKey === 'reviewer' ? data : scopedData(data,scope);
+    }
     function quizTitle(run){ return run.quizKey === 'reviewer' ? REVIEWER_TITLE : run.unit; }
 
     function validSaved(s){
     if (!s || typeof s.unit !== 'string' || !Object.prototype.hasOwnProperty.call(units,s.unit)) return false;
     const quizKey = s.quizKey || 'main';
     if ((quizKey !== 'main' && quizKey !== 'reviewer') || (quizKey === 'reviewer' && s.unit !== 'Info Assurance') || (s.unit === 'ITSM' && quizKey !== 'main')) return false;
-    const data = dataFor(s.unit,quizKey);
+    const scope = s.scope || 'full';
+    if (!['full','midterm','prelim','prefinal'].includes(scope)) return false;
+    const data = dataFor(s.unit,quizKey,scope);
     return Array.isArray(s.ids) && s.ids.length &&
         (s.unit !== 'ITSM' || s.dataVersion === 2) &&
         s.ids.every(id => data.some(q => q.id === id));
     }
 
-    function startRun(ids, shuf, label,quizKey='main'){
-    S = { unit:activeUnit, quizKey:quizKey, dataVersion:activeUnit === 'ITSM' ? 2 : 1, ids: shuf ? shuffle(ids) : ids.slice(), opts:{}, ans:{}, cur:0, elapsed:0, done:false, shuf:shuf, label:label };
+    function startRun(ids, shuf, label,quizKey='main',scope='full'){
+    S = { unit:activeUnit, quizKey:quizKey, scope:scope, dataVersion:activeUnit === 'ITSM' ? 2 : 1, ids: shuf ? shuffle(ids) : ids.slice(), opts:{}, ans:{}, cur:0, elapsed:0, done:false, shuf:shuf, label:label };
     S.ids.forEach(id => {
         const idx = byId[id].o.map((_,i)=>i);
         S.opts[id] = shuf ? shuffle(idx) : idx;
@@ -475,7 +627,8 @@
             el('h2',{text:'Choose a unit'}),
             el('div',{class:'stack'},
                 el('button',{class:'btn',onclick:()=>{activeUnit='Info Assurance';renderStart();},text:'Info Assurance'}),
-                el('button',{class:'btn alt',onclick:()=>{activeUnit='ITSM';renderStart();},text:'ITSM'}))
+                el('button',{class:'btn alt',onclick:()=>{activeUnit='ITSM';renderStart();},text:'ITSM'}),
+                el('button',{class:'btn alt',onclick:()=>{activeUnit='NetTech';renderStart();},text:'NetTech'}))
         ));
         $app.replaceChildren(...kids);
         return;
@@ -491,22 +644,35 @@
         el('h2',{text:activeUnit}),
         el('p',{class:'muted',text:activeUnit === 'Info Assurance'
             ? 'Info Assurance quiz: ' + infoAssuranceData.length + ' items · EC-Council reviewer: ' + infoAssuranceReviewerData.length + ' items'
-            : 'Items loaded: ' + units[activeUnit].length})
+            : 'Items loaded: ' + units[activeUnit].length}),
+        el('p',{class:'hint',text:'Note: Please double-check the answers against your official modules/notes, as some system quiz answer keys may contain errors.'})
     ));
 
     choices.forEach(choice => {
-        const saved = loadSaved(activeUnit,choice.key);
-        if (!validSaved(saved) || saved.unit !== activeUnit || (saved.quizKey || 'main') !== choice.key) return;
-        const answered = Object.keys(saved.ans).length;
-        kids.push(el('div',{class:'card'},
-            el('h2',{text:choice.title + ' · ' + (saved.done ? 'Last attempt finished' : 'Quiz in progress')}),
-            el('p',{class:'muted',text:saved.label + ' · ' + answered + ' of ' + saved.ids.length + ' answered'}),
-            el('div',{class:'stack'},
-                saved.done
-                    ? el('button',{class:'btn',onclick:()=>{S=saved;go('summary');},text:'See results'})
-                    : el('button',{class:'btn',onclick:()=>{S=saved;go('quiz');},text:'Resume quiz'}))
-        ));
+        const scopes = choice.key === 'reviewer' ? ['full'] : ['full','midterm','prelim','prefinal'];
+        scopes.forEach(scope => {
+            const saved = loadSaved(activeUnit,choice.key,scope);
+            if (!validSaved(saved) || saved.unit !== activeUnit || (saved.quizKey || 'main') !== choice.key) return;
+            const savedScope = saved.scope || 'full';
+            const scopeText = choice.key === 'reviewer' ? choice.title : scopeLabel(savedScope);
+            const answered = Object.keys(saved.ans).length;
+            kids.push(el('div',{class:'card'},
+                el('h2',{text:scopeText + ' · ' + (saved.done ? 'Last attempt finished' : 'Quiz in progress')}),
+                el('p',{class:'muted',text:activeUnit + ' • ' + scopeText + ' • ' + answered + ' of ' + saved.ids.length + ' answered'}),
+                el('div',{class:'stack'},
+                    saved.done
+                        ? el('button',{class:'btn',onclick:()=>{S=saved;go('summary');},text:'See results'})
+                        : el('button',{class:'btn',onclick:()=>{S=saved;go('quiz');},text:'Resume quiz'}))
+            ));
+        });
     });
+
+    const scopeToggle = el('div',{class:'toggle',role:'group','aria-label':'Quiz scope'},
+        el('button',{'aria-pressed':String(scopePref==='full'),onclick:()=>{scopePref='full';saveScopePref();renderStart();},text:'Full quiz'}),
+        el('button',{'aria-pressed':String(scopePref==='midterm'),onclick:()=>{scopePref='midterm';saveScopePref();renderStart();},text:'Midterm only'}),
+        el('button',{'aria-pressed':String(scopePref==='prelim'),onclick:()=>{scopePref='prelim';saveScopePref();renderStart();},text:'Prelim only'}),
+        el('button',{'aria-pressed':String(scopePref==='prefinal'),onclick:()=>{scopePref='prefinal';saveScopePref();renderStart();},text:'Prefinal only'})
+    );
 
     const tg = el('div',{class:'toggle',role:'group','aria-label':'Question order'},
         el('button',{'aria-pressed':String(!shufPref),onclick:()=>{shufPref=false;savePref();renderStart();},text:'Original order'}),
@@ -514,6 +680,7 @@
     );
     kids.push(el('div',{class:'card'},
         el('h2',{text:'Start a new quiz'}),
+        scopeToggle,
         tg,
         el('p',{class:'hint',text:shufPref
             ? 'Questions and answer choices are randomized so you cannot memorize by position.'
@@ -522,11 +689,18 @@
                 : 'Questions and choices appear exactly as in your exam files.'}),
         el('div',{class:'stack'},
             choices.map((choice,index) => el('button',{class:index ? 'btn alt' : 'btn',onclick:()=>{
-                const saved = loadSaved(activeUnit,choice.key);
+            const runScope = choice.key === 'reviewer' ? 'full' : scopePref;
+            const scoped = choice.key === 'reviewer' ? choice.data : scopedData(choice.data,runScope);
+            const saved = loadSaved(activeUnit,choice.key,runScope);
                 if (validSaved(saved) && saved.unit === activeUnit && !saved.done && !confirm('This replaces your quiz in progress. Start over?')) return;
-                const label = choice.key === 'reviewer' ? activeUnit + ' · ' + choice.title : activeUnit + ' · Full quiz';
-                startRun(choice.data.map(q=>q.id), shufPref, label, choice.key);
-            },text:(choice.key === 'reviewer' ? 'Start ' + choice.title : 'Start full quiz') + ' (' + choice.data.length + ' items)'})),
+            const label = choice.key === 'reviewer'
+                ? activeUnit + ' · ' + choice.title
+                : activeUnit + ' · ' + scopeLabel(runScope);
+            startRun(scoped.map(q=>q.id), shufPref, label, choice.key,runScope);
+        },text:(choice.key === 'reviewer'
+            ? 'Start ' + choice.title
+            : 'Start ' + (scopePref === 'full' ? 'full quiz' : scopePref === 'midterm' ? 'midterm quiz' : scopePref === 'prelim' ? 'prelim quiz' : 'prefinal quiz'))
+            + ' (' + (choice.key === 'reviewer' ? choice.data.length : scopedData(choice.data,scopePref).length) + ' items)'})),
             el('button',{class:'btn alt',onclick:()=>{activeUnit='';renderStart();},text:'Back to units'}))
     ));
     $app.replaceChildren(...kids);
@@ -558,9 +732,23 @@
             el('small',{text:q.e}))
         : null;
 
-    const grid = el('div',{class:'grid'}, S.ids.map((qid,i)=>
-        el('button',{class:(S.ans[qid]!==undefined?'done ':'')+(i===S.cur?'cur':''),'aria-label':'Go to question '+(i+1),
-        'aria-current': i===S.cur ? 'true' : false, onclick:()=>{ S.cur=i; save(); renderQuiz(); window.scrollTo(0,0); }, text:String(i+1)})));
+    const grid = el('div',{class:'grid'}, S.ids.map((qid,i)=>{
+        const answered = S.ans[qid] !== undefined;
+        const status = answered ? (isRight(qid) ? ' right' : ' wrong') : '';
+        const stateLabel = !answered ? 'Not answered' : isRight(qid) ? 'Correct' : 'Wrong';
+        return el('button',{
+            class:(answered?'done ':'')+status+(i===S.cur?' cur':''),
+            'aria-label':'Go to question '+(i+1)+': '+stateLabel+(i===S.cur?', current question':''),
+            'aria-current': i===S.cur ? 'true' : false,
+            title:'Question '+(i+1)+': '+stateLabel,
+            onclick:()=>{ S.cur=i; save(); renderQuiz(); window.scrollTo(0,0); },
+            text:String(i+1)
+        });
+    }));
+    const gridLegend = el('div',{class:'grid-legend'},
+        el('span',null,el('i',{class:'grid-key correct'}),'Correct'),
+        el('span',null,el('i',{class:'grid-key wrong'}),'Wrong'),
+        el('span',null,'White = Not answered'));
 
     const last = S.cur === total-1;
     const view = [
@@ -581,7 +769,10 @@
             ? el('button',{class:'btn',onclick:finish,text:'Finish quiz'})
             : el('button',{class:'btn',onclick:()=>{S.cur++;save();renderQuiz();window.scrollTo(0,0);},text:'Next'})),
         el('div',{class:'card',style:'margin-top:12px'},
-        el('details',{open:true}, el('summary',{text:'Jump to question'}), grid),
+        el('details',{open:true},
+            el('summary',{text:'Jump to question'}),
+            gridLegend,
+            grid),
         el('div',{class:'stack',style:'margin-top:10px'},
             el('button',{class:'btn alt',onclick:finish,text:'Finish and see score'}),
             el('button',{class:'btn alt',onclick:()=>go('start'),text:'Save and exit'})))
@@ -600,9 +791,14 @@
     const right = S.ids.filter(isRight).length;
     const missed = total - right;
     const pct = total ? Math.round(right/total*1000)/10 : 0;
-    const data = dataFor(S.unit,S.quizKey);
-    const retakeLabel = S.quizKey === 'reviewer' ? REVIEWER_TITLE : 'Full Quiz';
-    const runLabel = S.quizKey === 'reviewer' ? S.unit + ' · ' + REVIEWER_TITLE : S.unit + ' · Full quiz';
+    const runScope = S.scope || 'full';
+    const data = dataFor(S.unit,S.quizKey,runScope);
+    const retakeLabel = S.quizKey === 'reviewer'
+        ? REVIEWER_TITLE
+        : scopeLabel(runScope);
+    const runLabel = S.quizKey === 'reviewer'
+        ? S.unit + ' · ' + REVIEWER_TITLE
+        : S.unit + ' · ' + scopeLabel(runScope);
     let cls='review', status='Needs More Review';
     if (pct >= 80){ cls='ready'; status='Exam Ready'; }
     else if (pct >= 65){ cls='almost'; status='Almost Ready'; }
@@ -620,8 +816,8 @@
         el('span',{class:'badge '+cls,text:status})),
         el('div',{class:'card stack'},
         el('button',{class:'btn',onclick:()=>{filter='all';go('review');},text:'Review Answers'}),
-        el('button',{class:'btn alt',onclick:()=>startRun(data.map(q=>q.id), S.shuf, runLabel, S.quizKey),text:'Retake ' + retakeLabel + ' (' + data.length + ' Items)'}),
-        el('button',{class:'btn alt',disabled:missed===0,onclick:()=>startRun(S.ids.filter(id=>!isRight(id)), S.shuf, runLabel + ' · Missed items', S.quizKey),text:'Retake Missed Questions Only (' + missed + ')'}),
+        el('button',{class:'btn alt',onclick:()=>startRun(data.map(q=>q.id), S.shuf, runLabel, S.quizKey,runScope),text:'Retake ' + retakeLabel + ' (' + data.length + ' Items)'}),
+        el('button',{class:'btn alt',disabled:missed===0,onclick:()=>startRun(S.ids.filter(id=>!isRight(id)), S.shuf, runLabel + ' · Missed items', S.quizKey,runScope),text:'Retake Missed Questions Only (' + missed + ')'}),
         el('button',{class:'btn alt',onclick:()=>{activeUnit='';go('start');},text:'Back to Units'}))
     );
     }
