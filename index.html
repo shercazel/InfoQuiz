@@ -1031,6 +1031,41 @@
         ];
         comgraphData.forEach(q => q.e = `Correct answer: ${q.o[q.a]}`);
 
+        const HANDOUTS_TITLE = 'Final 08&09 Handouts';
+        const netTechHandoutsData = [
+            { id:706, src:`Handout 08 #1`, q:`Which managed database service allows users to set up, operate, and scale relational databases in the AWS Cloud while automating provisioning, patching, backups, and failure detection?`, o:[`Amazon DynamoDB`,`Amazon Redshift`,`Amazon Relational Database Service (Amazon RDS)`,`AWS Trusted Advisor`], a:2 },
+            { id:707, src:`Handout 08 #2`, q:`It is an isolated database environment in the AWS Cloud that provides computing resources, memory, and storage to run one or more user-created relational databases.`, o:[`Database instance (DB instance)`,`Cluster volume`,`Leader node`,`Global table`], a:0 },
+            { id:708, src:`Handout 08 #3`, q:`Which open-source relational database engine in Amazon RDS supports advanced data types and complex queries, alongside MySQL and MariaDB?`, o:[`PostgreSQL`,`IBM Db2`,`Oracle Database`,`Microsoft SQL Server`], a:0 },
+            { id:709, src:`Handout 08 #4`, q:`Which Amazon RDS backup option automatically backs up a database, retains data for a configured period, and supports point-in-time recovery?`, o:[`Manual DB snapshots`,`Automated backups`,`Read replicas`,`Multi-AZ deployments`], a:1 },
+            { id:710, src:`Handout 08 #5`, q:`Which Amazon RDS feature maintains a standby database in another Availability Zone and supports automatic failover to improve database availability?`, o:[`Read replicas`,`Multi-AZ deployments`,`VPC security groups`,`Manual DB snapshots`], a:1 },
+            { id:711, src:`Handout 08 #6`, q:`In Amazon RDS, which security feature protects stored database information using AWS KMS, and which secures connections using SSL/TLS?`, o:[`Encryption at rest and Encryption in transit`,`IAM policies and VPC security groups`,`Automated backups and Manual DB snapshots`,`Multi-AZ deployments and Read replicas`], a:0 },
+            { id:712, src:`Handout 08 #7`, q:`Which fully managed NoSQL database service supports key-value and document data models with consistent, single-digit millisecond response times?`, o:[`Amazon Aurora`,`Amazon Redshift`,`Amazon DynamoDB`,`Amazon RDS`], a:2 },
+            { id:713, src:`Handout 08 #8`, q:`In Amazon DynamoDB, what are the individual records stored within a table that contain one or more attributes and are uniquely identified by a primary key?`, o:[`Tables`,`Items`,`Partitions`,`Columns`], a:1 },
+            { id:714, src:`Handout 08 #9`, q:`Which DynamoDB primary key type combines a partition key and a sort key to uniquely identify each item?`, o:[`Simple primary key`,`Composite primary key`,`Secondary index key`,`Global table key`], a:1 },
+            { id:715, src:`Handout 08 #10`, q:`Which DynamoDB capacity mode automatically adjusts to unpredictable application traffic without requiring users to specify read and write capacity in advance?`, o:[`Provisioned capacity`,`On-demand capacity`,`Reserved capacity`,`Cluster capacity`], a:1 },
+            { id:716, src:`Handout 08 #11`, q:`Which Amazon DynamoDB feature provides continuous backups that allow a table to be restored to a selected point within up to 35 days?`, o:[`On-demand backups`,`Global tables`,`Point-in-time recovery (PITR)`,`Fine-grained access control`], a:2 },
+            { id:717, src:`Handout 08 #12`, q:`Which fully managed cloud data warehouse service uses columnar storage and massively parallel processing (MPP) to analyze large amounts of data?`, o:[`Amazon Redshift`,`Amazon DynamoDB`,`Amazon Aurora`,`Amazon RDS`], a:0 },
+            { id:718, src:`Handout 08 #13`, q:`In a provisioned Amazon Redshift cluster, which node receives queries, develops execution plans, coordinates processing, and returns results to client applications?`, o:[`Compute node`,`Leader node`,`Primary DB instance`,`Aurora Replica`], a:1 },
+            { id:719, src:`Handout 08 #14`, q:`Which fully managed relational database service is compatible with MySQL and PostgreSQL and uses a shared cluster volume across instances?`, o:[`Amazon DynamoDB`,`Amazon Redshift`,`Amazon Aurora`,`AWS Trusted Advisor`], a:2 },
+            { id:720, src:`Handout 08 #15`, q:`How many copies of data does an Amazon Aurora DB cluster store by default across three Availability Zones, and what feature automatically repairs storage failures?`, o:[`Six copies; Storage self-healing`,`Three copies; Automatic failover`,`Two copies; Multi-AZ replication`,`Four copies; Point-in-time recovery`], a:0 },
+            { id:721, src:`Handout 09 #16`, q:`Which framework provides architectural principles and best practices for designing, operating, and evaluating individual workloads in the AWS Cloud?`, o:[`AWS Cloud Adoption Framework (AWS CAF)`,`AWS Well-Architected Framework`,`AWS Trusted Advisor`,`Amazon Redshift Serverless`], a:1 },
+            { id:722, src:`Handout 09 #17`, q:`It is a collection of resources and application components that work together to deliver a particular business capability.`, o:[`Service quota`,`Workload`,`Cluster volume`,`Game day`], a:1 },
+            { id:723, src:`Handout 09 #18`, q:`Which general design principle of the AWS Well-Architected Framework involves conducting controlled simulations of operational incidents and failures?`, o:[`Stop guessing capacity needs`,`Test systems at production scale`,`Improve through game days`,`Consider evolutionary architectures`], a:2 },
+            { id:724, src:`Handout 09 #19`, q:`Which pillar of the AWS Well-Architected Framework focuses on performing operations through code, making frequent, small, reversible changes, and learning from operational events?`, o:[`Operational Excellence`,`Security`,`Reliability`,`Sustainability`], a:0 },
+            { id:725, src:`Handout 09 #20`, q:`Which pillar emphasizes establishing a strong identity foundation based on least privilege, maintaining traceability, and protecting data during storage and transmission?`, o:[`Cost Optimization`,`Reliability`,`Security`,`Performance Efficiency`], a:2 },
+            { id:726, src:`Handout 09 #21`, q:`Which pillar evaluates whether workload expenses are appropriate for the business value delivered?`, o:[`Sustainability`,`Operational Excellence`,`Cost Optimization`,`Performance Efficiency`], a:2 },
+            { id:727, src:`Handout 09 #22`, q:`Which pillar minimizes the environmental impact of cloud workloads through resource efficiency and reduced consumption?`, o:[`Sustainability`,`Reliability`,`Cost Optimization`,`Security`], a:0 },
+            { id:728, src:`Handout 09 #23`, q:`Which free AWS Management Console service guides users through defining a workload, conducting an architectural review, identifying risks, developing an improvement plan, and tracking progress?`, o:[`AWS Trusted Advisor`,`AWS Well-Architected Tool (AWS WA Tool)`,`AWS Cloud Adoption Framework`,`Amazon Redshift`], a:1 },
+            { id:729, src:`Handout 09 #24`, q:`Which reliability metric represents average operating time between failures and is calculated as Total Operating Time divided by Number of Failures?`, o:[`Recovery Time Objective (RTO)`,`Mean Time Between Failures (MTBF)`,`Recovery Point Objective (RPO)`,`Availability percentage`], a:1 },
+            { id:730, src:`Handout 09 #25`, q:`According to the Number of Nines table, what are the approximate annual downtimes for 99.99% and 99.999% availability?`, o:[`52 minutes, 34 seconds and 5 minutes, 15 seconds`,`8 hours, 46 minutes and 4 hours, 23 minutes`,`3 days, 15 hours, 36 minutes and 8 hours, 46 minutes`,`4 hours, 23 minutes and 52 minutes, 34 seconds`], a:0 },
+            { id:731, src:`Handout 09 #26`, q:`What are the three important factors that influence the overall availability of an application?`, o:[`Fault tolerance, scalability, and recoverability`,`Uptime, downtime, and MTBF`,`Confidentiality, integrity, and availability`,`Redundancy, health checks, and failover`], a:0 },
+            { id:732, src:`Handout 09 #27`, q:`Which recoverability objective defines the maximum acceptable period of service interruption following a disruptive event?`, o:[`Recovery Point Objective (RPO)`,`Recovery Time Objective (RTO)`,`Mean Time Between Failures (MTBF)`,`Service quota`], a:1 },
+            { id:733, src:`Handout 09 #28`, q:`Which AWS service evaluates existing AWS resources against established best practices across six check categories and provides actionable recommendations?`, o:[`AWS Trusted Advisor`,`AWS Well-Architected Tool`,`Amazon Redshift`,`Amazon Aurora`], a:0 },
+            { id:734, src:`Handout 09 #29`, q:`What are the six check categories in AWS Trusted Advisor?`, o:[`Cost Optimization, Performance, Security, Fault Tolerance, Service Limits, and Operational Excellence`,`Operational Excellence, Security, Reliability, Performance Efficiency, Cost Optimization, and Sustainability`,`Availability, Scalability, Recoverability, Redundancy, Failover, and Health Checks`,`Compute, Storage, Database, Networking, Security, and Analytics`], a:0 },
+            { id:735, src:`Handout 09 #30`, q:`What are the four check status descriptions corresponding to the Green, Yellow, Red, and Gray indicators in AWS Trusted Advisor?`, o:[`No problems detected, Investigation recommended, Action recommended, and Excluded items`,`Operational, Degraded, Failed, and Offline`,`Basic Support, Developer Support, Business Support, and Enterprise Support`,`Active, Pending, Terminated, and Excluded`], a:0 }
+        ];
+        netTechHandoutsData.forEach(q => q.e = `Correct answer: ${q.o[q.a]}`);
+
         /* ================= ENGINE ================= */
         const STORE = 'it2511_quiz_v1';
         const PREF = 'it2511_quiz_pref';
@@ -1043,7 +1078,7 @@
             'Comgraph': comgraphData
         };
         const byId = {};
-        [...Object.values(units).flat(), ...infoAssuranceReviewerData].forEach(q => byId[q.id] = q);
+        [...Object.values(units).flat(), ...infoAssuranceReviewerData, ...netTechHandoutsData].forEach(q => byId[q.id] = q);
         const $app = document.getElementById('app');
         let S = null;            // run state
         let screen = 'start';    // start | quiz | summary | review
@@ -1073,6 +1108,7 @@
             else if (unit === 'Comgraph') base = STORE + '_comgraph_v1';
             else if (quizKey === 'reviewer') base = STORE + '_ia_eccouncil_v1';
             else base = STORE;
+            if (unit === 'NetTech' && quizKey === 'handouts') return STORE + '_nettech_handouts_v1';
             return scope && scope !== 'full' ? base + '_' + scope : base;
         }
         function save() { try { localStorage.setItem(storageKey(S.unit, S.quizKey, S.scope || 'full'), JSON.stringify(S)); } catch (e) { } }
@@ -1105,15 +1141,24 @@
             return 'Full quiz';
         }
         function dataFor(unit, quizKey, scope = 'full') {
-            const data = unit === 'Info Assurance' && quizKey === 'reviewer' ? infoAssuranceReviewerData : units[unit];
-            return quizKey === 'reviewer' ? data : scopedData(data, scope);
+            if (unit === 'Info Assurance' && quizKey === 'reviewer') return infoAssuranceReviewerData;
+            if (unit === 'NetTech' && quizKey === 'handouts') return netTechHandoutsData;
+            const data = units[unit];
+            return quizKey === 'reviewer' || quizKey === 'handouts' ? data : scopedData(data, scope);
         }
-        function quizTitle(run) { return run.quizKey === 'reviewer' ? REVIEWER_TITLE : run.unit; }
+        function quizTitle(run) {
+            if (run.quizKey === 'reviewer') return REVIEWER_TITLE;
+            if (run.quizKey === 'handouts') return HANDOUTS_TITLE;
+            return run.unit;
+        }
 
         function validSaved(s) {
             if (!s || typeof s.unit !== 'string' || !Object.prototype.hasOwnProperty.call(units, s.unit)) return false;
             const quizKey = s.quizKey || 'main';
-            if ((quizKey !== 'main' && quizKey !== 'reviewer') || (quizKey === 'reviewer' && s.unit !== 'Info Assurance') || (s.unit === 'ITSM' && quizKey !== 'main')) return false;
+            if ((quizKey !== 'main' && quizKey !== 'reviewer' && quizKey !== 'handouts') ||
+                (quizKey === 'reviewer' && s.unit !== 'Info Assurance') ||
+                (quizKey === 'handouts' && s.unit !== 'NetTech') ||
+                (s.unit === 'ITSM' && quizKey !== 'main')) return false;
             const scope = s.scope || 'full';
             if (!['full', 'midterm', 'prelim', 'prefinal'].includes(scope)) return false;
             const data = dataFor(s.unit, quizKey, scope);
@@ -1171,7 +1216,12 @@
                     { key: 'main', title: 'Info Assurance', data: infoAssuranceData },
                     { key: 'reviewer', title: REVIEWER_TITLE, data: infoAssuranceReviewerData }
                 ]
-                : [{ key: 'main', title: activeUnit, data: units[activeUnit] }];
+                : activeUnit === 'NetTech'
+                    ? [
+                        { key: 'main', title: 'NetTech', data: netTechData },
+                        { key: 'handouts', title: HANDOUTS_TITLE, data: netTechHandoutsData }
+                    ]
+                    : [{ key: 'main', title: activeUnit, data: units[activeUnit] }];
             kids.push(el('div', { class: 'card' },
                 el('h2', { text: activeUnit }),
                 el('p', {
@@ -1183,12 +1233,14 @@
             ));
 
             choices.forEach(choice => {
-                const scopes = choice.key === 'reviewer' ? ['full'] : ['full', 'midterm', 'prelim', 'prefinal'];
+                const scopes = choice.key === 'main'
+                    ? ['full', 'midterm', 'prelim', 'prefinal']
+                    : ['full'];
                 scopes.forEach(scope => {
                     const saved = loadSaved(activeUnit, choice.key, scope);
                     if (!validSaved(saved) || saved.unit !== activeUnit || (saved.quizKey || 'main') !== choice.key) return;
                     const savedScope = saved.scope || 'full';
-                    const scopeText = choice.key === 'reviewer' ? choice.title : scopeLabel(savedScope);
+                    const scopeText = choice.key === 'main' ? scopeLabel(savedScope) : choice.title;
                     const answered = Object.keys(saved.ans).length;
                     kids.push(el('div', { class: 'card' },
                         el('h2', { text: scopeText + ' · ' + (saved.done ? 'Last attempt finished' : 'Quiz in progress') }),
@@ -1226,18 +1278,19 @@
                 el('div', { class: 'stack' },
                     choices.map((choice, index) => el('button', {
                         class: index ? 'btn alt' : 'btn', onclick: () => {
-                            const runScope = choice.key === 'reviewer' ? 'full' : scopePref;
-                            const scoped = choice.key === 'reviewer' ? choice.data : scopedData(choice.data, runScope);
+                            const subquiz = choice.key === 'reviewer' || choice.key === 'handouts';
+                            const runScope = subquiz ? 'full' : scopePref;
+                            const scoped = subquiz ? choice.data : scopedData(choice.data, runScope);
                             const saved = loadSaved(activeUnit, choice.key, runScope);
                             if (validSaved(saved) && saved.unit === activeUnit && !saved.done && !confirm('This replaces your quiz in progress. Start over?')) return;
-                            const label = choice.key === 'reviewer'
+                            const label = subquiz
                                 ? activeUnit + ' · ' + choice.title
                                 : activeUnit + ' · ' + scopeLabel(runScope);
                             startRun(scoped.map(q => q.id), shufPref, label, choice.key, runScope);
-                        }, text: (choice.key === 'reviewer'
+                        }, text: ((choice.key === 'reviewer' || choice.key === 'handouts')
                             ? 'Start ' + choice.title
                             : 'Start ' + (scopePref === 'full' ? 'full quiz' : scopePref === 'midterm' ? 'midterm quiz' : scopePref === 'prelim' ? 'prelim quiz' : 'prefinal quiz'))
-                            + ' (' + (choice.key === 'reviewer' ? choice.data.length : scopedData(choice.data, scopePref).length) + ' items)'
+                            + ' (' + ((choice.key === 'reviewer' || choice.key === 'handouts') ? choice.data.length : scopedData(choice.data, scopePref).length) + ' items)'
                     })),
                     el('button', { class: 'btn alt', onclick: () => { activeUnit = ''; renderStart(); }, text: 'Back to units' }))
             ));
@@ -1333,12 +1386,9 @@
             const pct = total ? Math.round(right / total * 1000) / 10 : 0;
             const runScope = S.scope || 'full';
             const data = dataFor(S.unit, S.quizKey, runScope);
-            const retakeLabel = S.quizKey === 'reviewer'
-                ? REVIEWER_TITLE
-                : scopeLabel(runScope);
-            const runLabel = S.quizKey === 'reviewer'
-                ? S.unit + ' · ' + REVIEWER_TITLE
-                : S.unit + ' · ' + scopeLabel(runScope);
+            const subquiz = S.quizKey === 'reviewer' || S.quizKey === 'handouts';
+            const retakeLabel = subquiz ? quizTitle(S) : scopeLabel(runScope);
+            const runLabel = subquiz ? S.unit + ' · ' + quizTitle(S) : S.unit + ' · ' + scopeLabel(runScope);
             let cls = 'review', status = 'Needs More Review';
             if (pct >= 80) { cls = 'ready'; status = 'Exam Ready'; }
             else if (pct >= 65) { cls = 'almost'; status = 'Almost Ready'; }
