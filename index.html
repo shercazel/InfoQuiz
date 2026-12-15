@@ -1066,6 +1066,41 @@
         ];
         netTechHandoutsData.forEach(q => q.e = `Correct answer: ${q.o[q.a]}`);
 
+        const COMGRAPH_HANDOUT_TITLE = 'Final 06 Handout';
+        const comgraphHandoutData = [
+            { id:736, src:`Handout 06 #1`, q:`What term refers to images applied to surfaces of geometric shapes in three-dimensional scenes?`, o:[`Shaders`,`Textures`,`Normal vectors`,`Mipmaps`], a:1 },
+            { id:737, src:`Handout 06 #2`, q:`To map a texture to a geometric shape, what must each vertex have to specify which part of the texture image to sample from?`, o:[`A normal vector`,`A shadow pass`,`A texture coordinate`,`An attenuation factor`], a:2 },
+            { id:738, src:`Handout 06 #3`, q:`What is the standard numerical range for texture coordinates along both axes?`, o:[`-1 to 1`,`0 to 1`,`0 to 255`,`1 to 100`], a:1 },
+            { id:739, src:`Handout 06 #4`, q:`What is retrieving the texture color using texture coordinates called?`, o:[`Shading`,`Sampling`,`Attenuation`,`Shadow mapping`], a:1 },
+            { id:740, src:`Handout 06 #5`, q:`In texture coordinate space, which coordinates correspond to the lower-left and upper-right corners?`, o:[`(0, 0) and (1, 1)`,`(0, 1) and (1, 0)`,`(0.5, 1) and (1, 1)`,`(-1, -1) and (1, 1)`], a:0 },
+            { id:741, src:`Handout 06 #6`, q:`When mapping a texture onto a triangle, which texture coordinates correspond to the bottom-left, bottom-right, and top-center vertices?`, o:[`(0, 0), (1, 0), and (0.5, 1.0)`,`(0, 1), (1, 1), and (0.5, 0.0)`,`(0, 0), (0, 1), and (1, 1)`,`(0.5, 0), (1, 0.5), and (0, 1)`], a:0 },
+            { id:742, src:`Handout 06 #7`, q:`In the graphics pipeline for texturing a triangle, which shader receives and interpolates the texture coordinates for each fragment?`, o:[`Geometry shader`,`Compute shader`,`Fragment shader`,`Shadow shader`], a:2 },
+            { id:743, src:`Handout 06 #8`, q:`What is the default OpenGL behavior when texture coordinates are outside the 0 to 1 range?`, o:[`Clamp to a border color`,`Repeat the texture images`,`Discard out-of-range fragments`,`Mirror the texture vertically once`], a:1 },
+            { id:744, src:`Handout 06 #9`, q:`What are the individual pixels of a texture called?`, o:[`Voxels`,`Texels`,`Fragments`,`Vertices`], a:1 },
+            { id:745, src:`Handout 06 #10`, q:`Which technique does OpenGL use when texels do not precisely match rendered pixels?`, o:[`Shadow mapping`,`Mipmapping`,`Phong shading`,`Attenuation`], a:1 },
+            { id:746, src:`Handout 06 #11`, q:`What is a collection of texture images where each subsequent texture is twice as small as the previous one?`, o:[`A texture object`,`A mipmap`,`A shadow pass`,`An illumination model`], a:1 },
+            { id:747, src:`Handout 06 #12`, q:`In OpenGL, what structure stores pixel data and information about algorithms used when texture and surface sizes differ?`, o:[`Vertex array object`,`Texture object`,`Normal vector`,`Directional light`], a:1 },
+            { id:748, src:`Handout 06 #13`, q:`What refers to placing lights in a scene and simulating how their emitted light interacts with objects?`, o:[`Texturing`,`Lighting`,`Sampling`,`Mipmapping`], a:1 },
+            { id:749, src:`Handout 06 #14`, q:`Which lighting affects all points on all geometric surfaces by the exact same amount?`, o:[`Diffuse lighting`,`Specular lighting`,`Ambient lighting`,`Directional lighting`], a:2 },
+            { id:750, src:`Handout 06 #15`, q:`Which lighting represents light that has been scattered and appears lighter or darker depending on the angle of incoming light?`, o:[`Ambient lighting`,`Diffuse lighting`,`Specular lighting`,`Point lighting`], a:1 },
+            { id:751, src:`Handout 06 #16`, q:`Which lighting creates bright spots and highlights to simulate a shiny surface?`, o:[`Specular lighting`,`Ambient lighting`,`Diffuse lighting`,`Shadow lighting`], a:0 },
+            { id:752, src:`Handout 06 #17`, q:`What is a combination of lighting types used to determine the color at each point on a surface called?`, o:[`A texture coordinate`,`An illumination model`,`A shadow pass`,`A mipmap`], a:1 },
+            { id:753, src:`Handout 06 #18`, q:`Which commonly used illumination model combines ambient, diffuse, and specular lighting and suits reflective surfaces?`, o:[`The Gouraud model`,`The Phong model`,`The Lambertian model`,`The Mipmap model`], a:1 },
+            { id:754, src:`Handout 06 #19`, q:`The magnitude of a light source's effect depends on the angle between which two vectors?`, o:[`The camera vector and texture coordinate vector`,`The direction vector of the light ray and the normal vector`,`The ambient vector and specular vector`,`The shadow vector and attenuation vector`], a:1 },
+            { id:755, src:`Handout 06 #20`, q:`What is the vector perpendicular to a surface used in calculating incoming light angles?`, o:[`Tangent vector`,`Normal vector`,`Texel vector`,`Light direction vector`], a:1 },
+            { id:756, src:`Handout 06 #21`, q:`Which light object simulates rays emitted from a single point in all directions and incorporates attenuation?`, o:[`Directional light`,`Point light`,`Ambient light`,`Parallel light`], a:1 },
+            { id:757, src:`Handout 06 #22`, q:`What is the decrease in light intensity as distance from the source increases called?`, o:[`Sampling`,`Attenuation`,`Shading`,`Interpolation`], a:1 },
+            { id:758, src:`Handout 06 #23`, q:`Which light object simulates a distant source such as the sun with rays in the same direction and no attenuation?`, o:[`Point light`,`Directional light`,`Specular light`,`Local light`], a:1 },
+            { id:759, src:`Handout 06 #24`, q:`What is the effect called when surface colors appear brighter or dimmer depending on the angle of light rays?`, o:[`Shading`,`Shadow mapping`,`Mipmapping`,`Texture repeating`], a:0 },
+            { id:760, src:`Handout 06 #25`, q:`What are areas hidden from the light source that add realism and depth called?`, o:[`Highlights`,`Shadows`,`Texels`,`Normals`], a:1 },
+            { id:761, src:`Handout 06 #26`, q:`In Figure 5, what spatial relationship between the cubes only becomes noticeable when shadows are enabled?`, o:[`One cube is transparent`,`One cube is floating above the others`,`All cubes rotate in opposite directions`,`The floor texture is repeating`], a:1 },
+            { id:762, src:`Handout 06 #27`, q:`What is the rendering pass called that gathers data for shadows by rendering the scene from the light source?`, o:[`A texture pass`,`A shadow pass`,`A mipmap pass`,`A specular pass`], a:1 },
+            { id:763, src:`Handout 06 #28`, q:`What is the primary purpose of a shadow pass?`, o:[`To interpolate texture coordinates`,`To determine what points are visible to the light`,`To calculate directional-light attenuation`,`To generate smaller mipmap textures`], a:1 },
+            { id:764, src:`Handout 06 #29`, q:`Which technique implements shadows by rendering the scene from the light's point of view?`, o:[`Shadow mapping`,`Mipmapping`,`Phong illumination`,`Texture sampling`], a:0 },
+            { id:765, src:`Handout 06 #30`, q:`In shadow mapping, how are points classified when rendered from the light's perspective?`, o:[`Everything seen is lit; unseen points are in shadow`,`Everything seen is ambient; unseen points are specular`,`Everything seen is attenuated; unseen points are shaded`,`Everything seen is textured; unseen points are repeated`], a:0 }
+        ];
+        comgraphHandoutData.forEach(q => q.e = `Correct answer: ${q.o[q.a]}`);
+
         /* ================= ENGINE ================= */
         const STORE = 'it2511_quiz_v1';
         const PREF = 'it2511_quiz_pref';
@@ -1078,7 +1113,7 @@
             'Comgraph': comgraphData
         };
         const byId = {};
-        [...Object.values(units).flat(), ...infoAssuranceReviewerData, ...netTechHandoutsData].forEach(q => byId[q.id] = q);
+        [...Object.values(units).flat(), ...infoAssuranceReviewerData, ...netTechHandoutsData, ...comgraphHandoutData].forEach(q => byId[q.id] = q);
         const $app = document.getElementById('app');
         let S = null;            // run state
         let screen = 'start';    // start | quiz | summary | review
@@ -1109,6 +1144,7 @@
             else if (quizKey === 'reviewer') base = STORE + '_ia_eccouncil_v1';
             else base = STORE;
             if (unit === 'NetTech' && quizKey === 'handouts') return STORE + '_nettech_handouts_v1';
+            if (unit === 'Comgraph' && quizKey === 'comgraph06') return STORE + '_comgraph_handout06_v1';
             return scope && scope !== 'full' ? base + '_' + scope : base;
         }
         function save() { try { localStorage.setItem(storageKey(S.unit, S.quizKey, S.scope || 'full'), JSON.stringify(S)); } catch (e) { } }
@@ -1143,21 +1179,24 @@
         function dataFor(unit, quizKey, scope = 'full') {
             if (unit === 'Info Assurance' && quizKey === 'reviewer') return infoAssuranceReviewerData;
             if (unit === 'NetTech' && quizKey === 'handouts') return netTechHandoutsData;
+            if (unit === 'Comgraph' && quizKey === 'comgraph06') return comgraphHandoutData;
             const data = units[unit];
-            return quizKey === 'reviewer' || quizKey === 'handouts' ? data : scopedData(data, scope);
+            return quizKey === 'reviewer' || quizKey === 'handouts' || quizKey === 'comgraph06' ? data : scopedData(data, scope);
         }
         function quizTitle(run) {
             if (run.quizKey === 'reviewer') return REVIEWER_TITLE;
             if (run.quizKey === 'handouts') return HANDOUTS_TITLE;
+            if (run.quizKey === 'comgraph06') return COMGRAPH_HANDOUT_TITLE;
             return run.unit;
         }
 
         function validSaved(s) {
             if (!s || typeof s.unit !== 'string' || !Object.prototype.hasOwnProperty.call(units, s.unit)) return false;
             const quizKey = s.quizKey || 'main';
-            if ((quizKey !== 'main' && quizKey !== 'reviewer' && quizKey !== 'handouts') ||
+            if ((quizKey !== 'main' && quizKey !== 'reviewer' && quizKey !== 'handouts' && quizKey !== 'comgraph06') ||
                 (quizKey === 'reviewer' && s.unit !== 'Info Assurance') ||
                 (quizKey === 'handouts' && s.unit !== 'NetTech') ||
+                (quizKey === 'comgraph06' && s.unit !== 'Comgraph') ||
                 (s.unit === 'ITSM' && quizKey !== 'main')) return false;
             const scope = s.scope || 'full';
             if (!['full', 'midterm', 'prelim', 'prefinal'].includes(scope)) return false;
@@ -1221,6 +1260,11 @@
                         { key: 'main', title: 'NetTech', data: netTechData },
                         { key: 'handouts', title: HANDOUTS_TITLE, data: netTechHandoutsData }
                     ]
+                    : activeUnit === 'Comgraph'
+                    ? [
+                        { key: 'main', title: 'Comgraph', data: comgraphData },
+                        { key: 'comgraph06', title: COMGRAPH_HANDOUT_TITLE, data: comgraphHandoutData }
+                    ]
                     : [{ key: 'main', title: activeUnit, data: units[activeUnit] }];
             kids.push(el('div', { class: 'card' },
                 el('h2', { text: activeUnit }),
@@ -1278,7 +1322,7 @@
                 el('div', { class: 'stack' },
                     choices.map((choice, index) => el('button', {
                         class: index ? 'btn alt' : 'btn', onclick: () => {
-                            const subquiz = choice.key === 'reviewer' || choice.key === 'handouts';
+                            const subquiz = choice.key === 'reviewer' || choice.key === 'handouts' || choice.key === 'comgraph06';
                             const runScope = subquiz ? 'full' : scopePref;
                             const scoped = subquiz ? choice.data : scopedData(choice.data, runScope);
                             const saved = loadSaved(activeUnit, choice.key, runScope);
@@ -1287,10 +1331,10 @@
                                 ? activeUnit + ' · ' + choice.title
                                 : activeUnit + ' · ' + scopeLabel(runScope);
                             startRun(scoped.map(q => q.id), shufPref, label, choice.key, runScope);
-                        }, text: ((choice.key === 'reviewer' || choice.key === 'handouts')
+                        }, text: ((choice.key === 'reviewer' || choice.key === 'handouts' || choice.key === 'comgraph06')
                             ? 'Start ' + choice.title
                             : 'Start ' + (scopePref === 'full' ? 'full quiz' : scopePref === 'midterm' ? 'midterm quiz' : scopePref === 'prelim' ? 'prelim quiz' : 'prefinal quiz'))
-                            + ' (' + ((choice.key === 'reviewer' || choice.key === 'handouts') ? choice.data.length : scopedData(choice.data, scopePref).length) + ' items)'
+                            + ' (' + ((choice.key === 'reviewer' || choice.key === 'handouts' || choice.key === 'comgraph06') ? choice.data.length : scopedData(choice.data, scopePref).length) + ' items)'
                     })),
                     el('button', { class: 'btn alt', onclick: () => { activeUnit = ''; renderStart(); }, text: 'Back to units' }))
             ));
@@ -1386,7 +1430,7 @@
             const pct = total ? Math.round(right / total * 1000) / 10 : 0;
             const runScope = S.scope || 'full';
             const data = dataFor(S.unit, S.quizKey, runScope);
-            const subquiz = S.quizKey === 'reviewer' || S.quizKey === 'handouts';
+            const subquiz = S.quizKey === 'reviewer' || S.quizKey === 'handouts' || S.quizKey === 'comgraph06';
             const retakeLabel = subquiz ? quizTitle(S) : scopeLabel(runScope);
             const runLabel = subquiz ? S.unit + ' · ' + quizTitle(S) : S.unit + ' · ' + scopeLabel(runScope);
             let cls = 'review', status = 'Needs More Review';
